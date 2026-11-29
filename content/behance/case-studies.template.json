@@ -1,0 +1,24 @@
+{
+  "projects": [
+    {
+      "slug": "nd1-project",
+      "behanceUrl": "https://www.behance.net/gallery/259077491/ND1-PROJECT",
+      "title": "ND1 PROJECT",
+      "year": "[YEAR]",
+      "hook": "[PASTE 1-LINE HOOK FROM BEHANCE]",
+      "brief": "[PASTE BRIEF / PROBLEM STATEMENT]",
+      "concept": "[PASTE CONCEPT & VISUAL DIRECTION]",
+      "process": "[PASTE PROCESS NOTES]",
+      "outcome": "[PASTE OUTCOME]",
+      "tools": ["[TOOL 1]", "[TOOL 2]"],
+      "credits": ["[CLIENT / COLLABORATOR CREDITS — CONFIRM RIGHTS]"],
+      "paletteHexes": ["#1C2230", "#4A6FA5", "#C9A25E", "#F4F2EE"],
+      "typefaces": ["[DISPLAY FONT]", "[BODY FONT]"],
+      "images": [
+        "/behance/nd1-cover.webp",
+        "/behance/nd1-01.webp",
+        "/behance/nd1-02.webp"
+      ]
+    }
+  ]
+}

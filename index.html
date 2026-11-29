@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Autridge B. Morris — Graphic Designer &amp; Backend Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Autridge B. Morris — a graphic designer who engineers, and a backend engineer who designs. NestJS, Node.js, Java, TypeScript, and brand identity systems."
+    />
+    <meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Autridge B. Morris — Graphic Designer &amp; Backend Engineer" />
+    <meta
+      property="og:description"
+      content="A graphic designer who engineers, and a backend engineer who designs. Branding, visual systems, NestJS, Node.js, and Java APIs."
+    />
+    <meta property="og:url" content="https://[YOUR-DOMAIN.COM]/" />
+
+    <!-- Fonts: Editorial Grotesk Display + Clean Sans + Technical Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flash before first paint -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('abm-theme');
+          if (stored === 'light' || stored === 'dark') {
+            document.documentElement.setAttribute('data-theme', stored);
+            return;
+          }
+          if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+            document.documentElement.setAttribute('data-theme', 'light');
+          } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
+    <!-- Structured Data: Person JSON-LD -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Autridge B. Morris",
+        "email": "mailto:talktoautridge@gmail.com",
+        "jobTitle": "Backend Engineer & Graphic Designer",
+        "description": "A graphic designer who engineers, and a backend engineer who designs.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Kigali",
+          "addressCountry": "RW"
+        },
+        "sameAs": [
+          "https://www.behance.net/autridgemorris"
+        ],
+        "knowsAbout": [
+          "NestJS",
+          "Node.js",
+          "Express",
+          "Java",
+          "TypeScript",
+          "JavaScript",
+          "Graphic Design",
+          "Brand Identity",
+          "Visual Systems"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
