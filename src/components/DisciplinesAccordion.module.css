@@ -28,7 +28,9 @@
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.2;
-  transition: transform var(--dur-med) var(--ease-out-expo), color var(--dur-fast) ease;
+  transition:
+    transform var(--dur-med) var(--ease-out-expo),
+    color var(--dur-fast) ease;
 }
 
 .trigger:hover .triggerTitle {
@@ -86,7 +88,7 @@
 }
 
 .panel {
-  padding: 0 0 2rem 72px;
+  padding: 0.75rem 0 2rem 72px;
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: 1.5rem 2.5rem;
@@ -107,8 +109,9 @@
 
 .thumbStack {
   position: relative;
-  width: 82px;
-  height: 62px;
+  width: 86px;
+  height: 64px;
+  margin: 8px 8px 6px 8px;
   flex-shrink: 0;
 }
 
@@ -136,7 +139,7 @@
 }
 
 .panelShellOpen .thumbFront {
-  transform: translate(5px, -3px) rotate(3deg);
+  transform: translate(4px, -2px) rotate(2.5deg);
 }
 
 .summary {
@@ -155,6 +158,7 @@
 .catBlock {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 0.65rem;
 }
 
@@ -169,7 +173,10 @@
 .pillWrap {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
   gap: 0.45rem;
+  width: 100%;
 }
 
 .pill {
