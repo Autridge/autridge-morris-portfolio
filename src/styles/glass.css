@@ -79,22 +79,63 @@
 }
 
 /* ==========================================================================
-   MetalText Alignment Guard
-   Keep letter-spacing at 0 and font-kerning normal/none without making the
-   host text transparent or isolated, so metal-fx can sample and composite it.
+   Razor-Sharp Editorial Liquid-Chrome Text (replaces WebGL MetalText)
+   Crisp 1:1 vector typography with brushed metallic sheen in dark & light modes
    ========================================================================== */
-.metal-text-host {
-  display: inline-block;
-  position: relative;
-  letter-spacing: 0;
-  line-height: 1.08;
-  color: var(--ink-primary);
-  vertical-align: baseline;
+@keyframes chrome-sheen-sweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
-.metal-text-host--active {
-  color: transparent !important;
-  -webkit-text-fill-color: transparent !important;
+.chrome-display-text {
+  display: inline-block;
+  position: relative;
+  background-size: 220% 100%;
+  background-position: 15% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: chrome-sheen-sweep 11s ease-in-out infinite;
+}
+
+[data-theme="dark"] .chrome-display-text {
+  background-image: linear-gradient(
+    110deg,
+    #8d9cb8 0%,
+    #f6f9ff 24%,
+    #8ebaff 48%,
+    #e5d6ff 68%,
+    #ffffff 84%,
+    #8a99b5 100%
+  );
+  filter: drop-shadow(0 6px 24px rgba(130, 177, 255, 0.22));
+}
+
+[data-theme="light"] .chrome-display-text {
+  background-image: linear-gradient(
+    110deg,
+    #131c2e 0%,
+    #2554bf 28%,
+    #5f37a8 52%,
+    #193e94 76%,
+    #0e1524 100%
+  );
+  filter: drop-shadow(0 6px 18px rgba(30, 77, 183, 0.16));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chrome-display-text {
+    animation: none;
+    background-position: 35% 50%;
+  }
 }
 
 /* ==========================================================================
