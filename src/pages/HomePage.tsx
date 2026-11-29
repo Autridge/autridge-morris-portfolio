@@ -58,7 +58,7 @@ export const HomePage: React.FC = () => {
                   }}
                 >
                   <span className="eyebrow-dot" aria-hidden="true">
-                    <span className="eyebrow-dot__plus">+</span>
+                    <span className="eyebrow-dot__plus" />
                   </span>
                   {SITE_CONFIG.roleLine}
                 </motion.span>

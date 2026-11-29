@@ -138,8 +138,30 @@ a {
 }
 
 .eyebrow-dot__plus {
+  position: relative;
+  width: 6px;
+  height: 6px;
+}
+
+.eyebrow-dot__plus::before,
+.eyebrow-dot__plus::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
   display: block;
-  transform: translateY(-0.5px);
+  content: "";
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+
+.eyebrow-dot__plus::before {
+  width: 6px;
+  height: 1px;
+}
+
+.eyebrow-dot__plus::after {
+  width: 1px;
+  height: 6px;
 }
 
 .index-marker {
