@@ -61,13 +61,13 @@ export const MetalButton: React.FC<MetalButtonProps> = (props) => {
   );
 
   let host: React.ReactElement;
-  if ('to' in props && props.to) {
+  if ('to' in props && typeof props.to === 'string') {
     host = (
       <Link to={props.to} className={classes} aria-label={ariaLabel} onClick={props.onClick}>
         {content}
       </Link>
     );
-  } else if ('href' in props && props.href) {
+  } else if ('href' in props && typeof props.href === 'string') {
     host = (
       <a
         href={props.href}
@@ -80,12 +80,13 @@ export const MetalButton: React.FC<MetalButtonProps> = (props) => {
       </a>
     );
   } else {
+    const buttonProps = props as ButtonVariant;
     host = (
       <button
-        type={props.type ?? 'button'}
+        type={buttonProps.type ?? 'button'}
         className={classes}
         aria-label={ariaLabel}
-        onClick={props.onClick}
+        onClick={buttonProps.onClick}
       >
         {content}
       </button>

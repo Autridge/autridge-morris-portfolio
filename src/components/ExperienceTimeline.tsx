@@ -54,7 +54,6 @@ const TimelineRow: React.FC<TimelineRowProps> = ({ entry, isLast, index, total }
   return (
     <TimelineItem
       ref={rowRef as React.Ref<HTMLLIElement>}
-      component="li"
       className={styles.item}
       sx={{ '&::before': { display: 'none' } }}
     >
@@ -259,7 +258,6 @@ export const ExperienceTimeline: React.FC<ExperienceTimelineProps> = ({
       </div>
 
       <Timeline
-        component="ol"
         aria-label="Career and education timeline"
         className={styles.muiList}
       >
