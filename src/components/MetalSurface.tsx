@@ -1,17 +1,13 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import {
-  MetalFx,
-  MetalText as RawMetalText,
-  isMetalFxSupported,
-} from 'metal-fx';
-import { useTheme } from '../context/ThemeContext';
-import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
-import { SITE_CONFIG, type MetalPreset } from '../data/content';
+import React, { useEffect, useMemo, useState } from "react";
+import { MetalFx, isMetalFxSupported } from "metal-fx";
+import { useTheme } from "../context/ThemeContext";
+import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
+import { SITE_CONFIG, type MetalPreset } from "../data/content";
 
 export interface MetalSurfaceProps {
   children: React.ReactElement;
   preset?: MetalPreset;
-  variant?: 'button' | 'circle';
+  variant?: "button" | "circle";
   strength?: number;
   shaderScale?: number;
   disableGlow?: boolean;
@@ -29,7 +25,9 @@ export interface MetalSurfaceProps {
 
 function checkWebGLSupport(): boolean {
   try {
-    return typeof isMetalFxSupported === 'function' ? isMetalFxSupported() : false;
+    return typeof isMetalFxSupported === "function"
+      ? isMetalFxSupported()
+      : false;
   } catch {
     return false;
   }
@@ -46,12 +44,12 @@ function checkWebGLSupport(): boolean {
 export const MetalSurface: React.FC<MetalSurfaceProps> = ({
   children,
   preset = SITE_CONFIG.metalPreset,
-  variant = 'button',
+  variant = "button",
   strength = 1,
   shaderScale = 1,
   disableGlow = false,
   neighborRefs,
-  sheenOrigin = { x: '12%', y: '50%' },
+  sheenOrigin = { x: "12%", y: "50%" },
   alwaysReflect = false,
   className,
 }) => {
@@ -67,33 +65,52 @@ export const MetalSurface: React.FC<MetalSurfaceProps> = ({
   // Light-mode CSS specular reflection emulation onto neighboring glass panels
   useEffect(() => {
     if (!neighborRefs || neighborRefs.length === 0) return;
-    const active = theme === 'light' && !reducedMotion && (isInteracting || alwaysReflect);
+    const active =
+      theme === "light" && !reducedMotion && (isInteracting || alwaysReflect);
 
     neighborRefs.forEach((ref) => {
       const el = ref.current;
       if (!el) return;
-      el.setAttribute('data-metal-neighbor', 'true');
-      el.setAttribute('data-metal-active', active ? 'true' : 'false');
-      el.style.setProperty('--sheen-x', sheenOrigin.x);
-      el.style.setProperty('--sheen-y', sheenOrigin.y);
+      el.setAttribute("data-metal-neighbor", "true");
+      el.setAttribute("data-metal-active", active ? "true" : "false");
+      el.style.setProperty("--sheen-x", sheenOrigin.x);
+      el.style.setProperty("--sheen-y", sheenOrigin.y);
     });
 
     return () => {
       neighborRefs.forEach((ref) => {
-        ref.current?.setAttribute('data-metal-active', 'false');
+        ref.current?.setAttribute("data-metal-active", "false");
       });
     };
-  }, [neighborRefs, theme, reducedMotion, isInteracting, alwaysReflect, sheenOrigin.x, sheenOrigin.y]);
+  }, [
+    neighborRefs,
+    theme,
+    reducedMotion,
+    isInteracting,
+    alwaysReflect,
+    sheenOrigin.x,
+    sheenOrigin.y,
+  ]);
 
   const enhancedChild = useMemo(() => {
-    const existingClass = (children.props as { className?: string }).className ?? '';
-    const lightHaloClass = theme === 'light' && !disableGlow ? 'metal-light-halo' : '';
-    const mergedClass = [existingClass, lightHaloClass, className].filter(Boolean).join(' ');
+    const existingClass =
+      (children.props as { className?: string }).className ?? "";
+    const lightHaloClass =
+      theme === "light" && !disableGlow ? "metal-light-halo" : "";
+    const mergedClass = [existingClass, lightHaloClass, className]
+      .filter(Boolean)
+      .join(" ");
 
-    const prevEnter = (children.props as { onMouseEnter?: React.MouseEventHandler }).onMouseEnter;
-    const prevLeave = (children.props as { onMouseLeave?: React.MouseEventHandler }).onMouseLeave;
-    const prevFocus = (children.props as { onFocus?: React.FocusEventHandler }).onFocus;
-    const prevBlur = (children.props as { onBlur?: React.FocusEventHandler }).onBlur;
+    const prevEnter = (
+      children.props as { onMouseEnter?: React.MouseEventHandler }
+    ).onMouseEnter;
+    const prevLeave = (
+      children.props as { onMouseLeave?: React.MouseEventHandler }
+    ).onMouseLeave;
+    const prevFocus = (children.props as { onFocus?: React.FocusEventHandler })
+      .onFocus;
+    const prevBlur = (children.props as { onBlur?: React.FocusEventHandler })
+      .onBlur;
 
     return React.cloneElement(children, {
       className: mergedClass,
@@ -123,7 +140,10 @@ export const MetalSurface: React.FC<MetalSurfaceProps> = ({
   // Dark-mode proximity reflection props (metal-fx v2 supports reflections in dark mode only).
   // Verify exact prop name in installed node_modules/metal-fx types if upgrading minor versions.
   const darkReflectionProps: Record<string, unknown> =
-    theme === 'dark' && !reducedMotion && neighborRefs && neighborRefs.length > 0
+    theme === "dark" &&
+    !reducedMotion &&
+    neighborRefs &&
+    neighborRefs.length > 0
       ? { reflectTargets: neighborRefs }
       : {};
 
@@ -150,65 +170,18 @@ export interface MetalAccentTextProps {
 }
 
 /**
- * Waits for web fonts (`document.fonts.ready`) before mounting `MetalText` and
- * neutralizes negative letter-spacing so the WebGL canvas mask eclipses 100% of
- * the glyphs cleanly with zero ghosting or horizontal drift.
+ * Editorial brushed-chrome display text:
+ * Crisp 1:1 vector glyphs with subtle metallic light-sweep gradient in both dark & light modes,
+ * avoiding WebGL glyph-mask drift or double outlines at oversized display scales.
  */
 export const MetalAccentText: React.FC<MetalAccentTextProps> = ({
   children,
-  preset = SITE_CONFIG.metalPreset,
-  className = '',
+  className = "",
 }) => {
-  const { theme } = useTheme();
-  const reducedMotion = usePrefersReducedMotion();
-  const [supported, setSupported] = useState(false);
-  const [fontsReady, setFontsReady] = useState(false);
-  const [resizeTick, setResizeTick] = useState(0);
-
-  useEffect(() => {
-    setSupported(checkWebGLSupport());
-    let active = true;
-    if (typeof document !== 'undefined' && document.fonts?.ready) {
-      document.fonts.ready.then(() => {
-        if (active) setFontsReady(true);
-      });
-    } else {
-      setFontsReady(true);
-    }
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  // Re-measure cleanly if viewport width changes fluid clamp() typography size
-  useEffect(() => {
-    if (!supported || !fontsReady) return;
-    let timer: number | undefined;
-    const onResize = () => {
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => setResizeTick((t) => t + 1), 180);
-    };
-    window.addEventListener('resize', onResize, { passive: true });
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener('resize', onResize);
-    };
-  }, [supported, fontsReady]);
-
-  if (!supported || !fontsReady) {
-    return <span className={`metal-text-host ${className}`.trim()}>{children}</span>;
-  }
-
   return (
-    <RawMetalText
-      key={`${theme}-${resizeTick}`}
-      preset={preset}
-      theme={theme}
-      paused={reducedMotion}
-      className={`metal-text-host metal-text-host--active ${className}`.trim()}
-    >
+    <span className={`chrome-display-text ${className}`.trim()}>
       {children}
-    </RawMetalText>
+    </span>
   );
 };
 
@@ -227,7 +200,7 @@ export const MetalStatusBadge: React.FC<MetalStatusBadgeProps> = ({
   children,
   preset = SITE_CONFIG.metalPreset,
   neighborRefs,
-  className = '',
+  className = "",
 }) => {
   return (
     <MetalSurface
