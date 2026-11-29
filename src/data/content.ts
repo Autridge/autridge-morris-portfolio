@@ -5,9 +5,8 @@ export interface HeroStackImage {
   id: string;
   index: string;
   label: string;
-  caption: string;
   /** Drop your 3 images in /public/images/ and set e.g. '/images/hero-1.jpg' */
-  imageSrc?: string;
+  imageSrc: string;
   alt: string;
   accentGradient: [string, string];
 }
@@ -129,7 +128,7 @@ export const SITE_CONFIG = {
   tagline:
     "A graphic designer who engineers, and a backend engineer who designs.",
   heroSubcopy:
-    "I build resilient NestJS, Node.js, and Java backends alongside sharp brand identities and visual systems. Structure on the server; clarity on the canvas.",
+    "I build reliable backends and thoughtful brand identities, bringing structure to systems and clarity to visuals.",
   availability: {
     badge: "Available for work",
     nowLabel: "Now",
@@ -154,8 +153,7 @@ export const HERO_STACK_IMAGES: HeroStackImage[] = [
     id: "hero-01",
     index: "01",
     label: "PORTRAIT // 01",
-    caption: "Drop /public/images/hero-1.jpg",
-    // imageSrc: '/images/hero-1.jpg',
+    imageSrc: "/images/hero-1.jpeg",
     alt: "Autridge B. Morris — portrait frame 01",
     accentGradient: ["#23488a", "#162442"],
   },
@@ -163,8 +161,7 @@ export const HERO_STACK_IMAGES: HeroStackImage[] = [
     id: "hero-02",
     index: "02",
     label: "STUDIO // 02",
-    caption: "Drop /public/images/hero-2.jpg",
-    // imageSrc: '/images/hero-2.jpg',
+    imageSrc: "/images/hero-2.jpeg",
     alt: "Autridge B. Morris — creative work frame 02",
     accentGradient: ["#583082", "#1f1c3d"],
   },
@@ -172,8 +169,7 @@ export const HERO_STACK_IMAGES: HeroStackImage[] = [
     id: "hero-03",
     index: "03",
     label: "SYSTEMS // 03",
-    caption: "Drop /public/images/hero-3.jpg",
-    // imageSrc: '/images/hero-3.jpg',
+    imageSrc: "/images/hero-3.jpeg",
     alt: "Autridge B. Morris — engineering frame 03",
     accentGradient: ["#145d66", "#112536"],
   },

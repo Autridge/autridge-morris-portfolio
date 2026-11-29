@@ -1,0 +1,126 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 430px;
+}
+
+/* Generous padding guarantees rotated triple cards are never chopped at any edge */
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  height: clamp(320px, 36vw, 440px);
+  padding: 18px 24px;
+}
+
+.cardBtn {
+  position: absolute;
+  inset: 18px 24px;
+  padding: 0;
+  border-radius: 20px;
+  border: 1px solid var(--glass-border-strong);
+  background: var(--card-opaque-base);
+  box-shadow:
+    0 24px 48px -16px rgba(0, 0, 0, 0.55),
+    var(--glass-highlight);
+  cursor: pointer;
+  overflow: hidden;
+  text-align: left;
+  transform-origin: center center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-theme="light"] .cardBtn {
+  box-shadow:
+    0 22px 44px -16px rgba(22, 38, 72, 0.24),
+    var(--glass-highlight);
+}
+
+.cardBtn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.cardInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem 1.1rem;
+  color: #f4f7fb;
+}
+
+.cardImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cardScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 12, 20, 0.14) 0%,
+    rgba(9, 12, 20, 0.08) 45%,
+    rgba(9, 12, 20, 0.72) 100%
+  );
+  pointer-events: none;
+}
+
+.cardTopBar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: rgba(244, 247, 251, 0.88);
+}
+
+.cardCornerPlus {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.placeholderGlyph {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  font-family: var(--font-display);
+  font-size: 3.1rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: rgba(255, 255, 255, 0.16);
+  user-select: none;
+}
+
+@media (max-width: 960px) {
+  .wrapper {
+    max-width: 390px;
+    align-items: flex-start;
+  }
+  .stage {
+    height: 340px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stage {
+    height: 290px;
+    padding: 14px 18px;
+  }
+  .cardBtn {
+    inset: 14px 18px;
+  }
+}

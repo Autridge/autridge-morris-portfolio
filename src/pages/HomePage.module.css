@@ -25,6 +25,11 @@
   align-items: start;
 }
 
+.heroVisualSlot {
+  width: clamp(320px, 37vw, 430px);
+  margin-right: calc(-1 * clamp(1.5rem, 3.8vw, 3.25rem));
+}
+
 .wordmarkBlock {
   display: flex;
   flex-direction: column;
@@ -46,6 +51,11 @@
 
 .wordmarkLine {
   display: block;
+  padding-right: 0.12em;
+}
+
+.wordmarkAccent {
+  padding-right: 0.08em;
 }
 
 .wordmarkSub {
@@ -56,19 +66,6 @@
   color: var(--ink-secondary);
 }
 
-.heroDisciplines {
-  list-style: none;
-  margin: 0.5rem 0 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  text-align: right;
-  font-size: 0.86rem;
-  font-weight: 500;
-  color: var(--ink-secondary);
-}
-
 .heroBottomRow {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(280px, 370px);
@@ -76,21 +73,11 @@
   align-items: end;
 }
 
-.valueProp {
-  margin: 0 0 0.75rem;
-  font-family: var(--font-display);
-  font-size: clamp(1.15rem, 1.9vw, 1.55rem);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.25;
-  max-width: 38ch;
-}
-
 .subcopy {
-  margin: 0 0 1.45rem;
+  margin: 0 0 1.1rem;
   color: var(--ink-secondary);
-  max-width: 54ch;
-  font-size: 0.96rem;
+  max-width: 44ch;
+  font-size: 0.94rem;
 }
 
 .heroActions {
@@ -217,11 +204,10 @@
   .ctaBox {
     grid-template-columns: 1fr;
   }
-  .heroDisciplines {
-    text-align: left;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 0.45rem 1rem;
+  .heroVisualSlot {
+    width: min(100%, 390px);
+    margin-right: 0;
+    justify-self: center;
   }
   .bridgeGrid {
     grid-template-columns: 1fr;

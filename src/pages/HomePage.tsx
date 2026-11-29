@@ -13,6 +13,7 @@ import { EASE_OUT_EXPO } from "../lib/motion";
 import { DisciplinesAccordion } from "../components/DisciplinesAccordion";
 import { ExperienceTimeline } from "../components/ExperienceTimeline";
 import { GlassPanel } from "../components/GlassPanel";
+import { HeroPhotoStack } from "../components/HeroPhotoStack";
 import { Layout } from "../components/Layout";
 import { MetalButton } from "../components/MetalButton";
 import { MetalAccentText, MetalStatusBadge } from "../components/MetalSurface";
@@ -36,7 +37,7 @@ export const HomePage: React.FC = () => {
   return (
     <Layout backdropGlyphs={["A", "M"]}>
       <div className={`container ${styles.sections}`}>
-        {/* 1. HERO (Choreographed subtle entrance) */}
+        {/* 1. HERO */}
         <section aria-label="Introduction">
           <GlassPanel
             innerRef={heroRef}
@@ -57,27 +58,27 @@ export const HomePage: React.FC = () => {
                   }}
                 >
                   <span className="eyebrow-dot" aria-hidden="true">
-                    +
+                    <span className="eyebrow-dot__plus">+</span>
                   </span>
                   {SITE_CONFIG.roleLine}
                 </motion.span>
 
                 <motion.h1
                   className={styles.giantWordmark}
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
-                    duration: 0.72,
+                    duration: 0.7,
                     ease: EASE_OUT_EXPO,
                     delay: 0.08,
                   }}
                 >
                   <span className={styles.wordmarkLine}>
-                    {SITE_CONFIG.wordmark}
+                    Autridge B.
                   </span>
                   <span className={styles.wordmarkLine}>
-                    <MetalAccentText>
-                      {SITE_CONFIG.wordmarkSuffix}
+                    <MetalAccentText className={styles.wordmarkAccent}>
+                      Morris
                     </MetalAccentText>
                   </span>
                 </motion.h1>
@@ -89,29 +90,25 @@ export const HomePage: React.FC = () => {
                   transition={{
                     duration: 0.65,
                     ease: EASE_OUT_EXPO,
-                    delay: 0.16,
+                    delay: 0.14,
                   }}
                 >
                   Design Systems &times; Backend Engineering
                 </motion.span>
               </div>
 
-              <motion.ul
-                className={styles.heroDisciplines}
-                aria-label="Core disciplines"
-                initial={{ opacity: 0, x: 14 }}
-                animate={{ opacity: 1, x: 0 }}
+              <motion.div
+                className={styles.heroVisualSlot}
+                initial={{ opacity: 0, x: 18, scale: 0.96 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
                 transition={{
-                  duration: 0.65,
+                  duration: 0.72,
                   ease: EASE_OUT_EXPO,
                   delay: 0.18,
                 }}
               >
-                <li>Graphic &amp; Brand Identity</li>
-                <li>NestJS &amp; Node.js APIs</li>
-                <li>Java Backend Systems</li>
-                <li>TypeScript &amp; React UI</li>
-              </motion.ul>
+                <HeroPhotoStack />
+              </motion.div>
             </div>
 
             <ParallaxLayer offset={14}>
@@ -125,10 +122,9 @@ export const HomePage: React.FC = () => {
                 transition={{
                   duration: 0.68,
                   ease: EASE_OUT_EXPO,
-                  delay: 0.24,
+                  delay: 0.26,
                 }}
               >
-                <p className={styles.valueProp}>{SITE_CONFIG.tagline}</p>
                 <p className={styles.subcopy}>{SITE_CONFIG.heroSubcopy}</p>
                 <div className={styles.heroActions}>
                   <MetalButton

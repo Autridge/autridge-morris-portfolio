@@ -137,6 +137,11 @@ a {
   flex-shrink: 0;
 }
 
+.eyebrow-dot__plus {
+  display: block;
+  transform: translateY(-0.5px);
+}
+
 .index-marker {
   font-family: var(--font-mono);
   font-size: var(--text-micro);
