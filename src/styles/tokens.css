@@ -1,0 +1,216 @@
+:root {
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Editorial Scale */
+  --text-wordmark: clamp(3.25rem, 11vw, 9.25rem);
+  --text-display: clamp(2.5rem, 6.2vw, 5.25rem);
+  --text-h2: clamp(1.75rem, 3.4vw, 2.75rem);
+  --text-h3: clamp(1.2rem, 1.8vw, 1.5rem);
+  --text-body: clamp(0.95rem, 1.05vw, 1.05rem);
+  --text-small: 0.875rem;
+  --text-micro: 0.75rem;
+
+  /* Layout & Grid */
+  --nav-h: 72px;
+  --grid-max: 1360px;
+  --gutter: clamp(1rem, 2.5vw, 2rem);
+  --frame-radius: clamp(18px, 2.4vw, 32px);
+  --card-radius: 22px;
+  --pill-radius: 9999px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur-med: 380ms;
+  --dur-slow: 640ms;
+}
+
+/* ==========================================================================
+   DARK THEME (Default) — Tuned for Glassmorphism + MetalFX Glow & Reflection
+   Replace --backdrop-a/b/c with sampled hexes from ND1 exports in STYLE-NOTES.md
+   ========================================================================== */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --backdrop-base: #090c14;
+  --backdrop-a: #24488a;
+  --backdrop-b: #5c2c82;
+  --backdrop-c: #156068;
+  --backdrop-d: #3c2f66;
+  --accent-primary: #89b7ff;
+  --accent-secondary: #cba4ff;
+  --accent-warm: #ebbf7a;
+
+  /* Glass Surface Tokens */
+  --glass-bg: rgba(255, 255, 255, 0.085);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.115);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.055);
+  --glass-border: rgba(255, 255, 255, 0.24);
+  --glass-border-strong: rgba(255, 255, 255, 0.4);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --glass-blur: 16px;
+  --glass-sat: 145%;
+  --glass-shadow: 0 24px 64px -18px rgba(0, 0, 0, 0.62), 0 8px 24px -8px rgba(0, 0, 0, 0.42);
+
+  /* MetalFX-Safe Interactive Button & Badge Tokens (always WCAG AAA contrast) */
+  --btn-primary-bg: rgba(110, 162, 255, 0.26);
+  --btn-primary-bg-hover: rgba(110, 162, 255, 0.36);
+  --btn-primary-border: rgba(154, 194, 255, 0.62);
+  --btn-primary-ink: #ffffff;
+  --btn-secondary-bg: rgba(255, 255, 255, 0.1);
+  --btn-secondary-bg-hover: rgba(255, 255, 255, 0.17);
+  --btn-secondary-ink: #f5f7fb;
+  --badge-bg: rgba(56, 224, 164, 0.16);
+  --badge-border: rgba(88, 232, 180, 0.46);
+  --status-dot: #3ee4a8;
+
+  /* Opaque Base Plate for Stacking Cards (prevents underlying card text bleed) */
+  --card-opaque-base: #111624;
+  --card-opaque-overlay: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(130, 177, 255, 0.08) 48%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+
+  /* Mandatory Contrast Scrims */
+  --scrim-panel: linear-gradient(180deg, rgba(9, 12, 20, 0.22) 0%, rgba(9, 12, 20, 0.5) 100%);
+  --scrim-bottom: linear-gradient(180deg, rgba(10, 12, 18, 0) 20%, rgba(10, 12, 18, 0.86) 100%);
+
+  /* High-Contrast Ink Tokens (WCAG AA+ over glass + scrims) */
+  --ink-primary: #f5f7fb;
+  --ink-secondary: #d4dbe8;
+  --ink-muted: #9eaac0;
+  --ink-inverse: #0c0f16;
+
+  /* Borders & Hairlines */
+  --hairline: rgba(255, 255, 255, 0.16);
+  --crosshair: rgba(255, 255, 255, 0.45);
+  --focus-ring: #9bc4ff;
+
+  /* Fallback Solid Surfaces (No backdrop-filter / Reduced transparency) */
+  --surface-fallback: #141925;
+  --surface-fallback-elevated: #1b2232;
+
+  /* Light-mode MetalFX emulation tokens (inactive in dark mode; real WebGL reflection runs) */
+  --metal-light-halo: none;
+  --metal-sheen-opacity: 0;
+}
+
+/* ==========================================================================
+   LIGHT THEME — Intentional Luminous Mist Palette + CSS MetalFX Emulation
+   ========================================================================== */
+[data-theme='light'] {
+  color-scheme: light;
+
+  --backdrop-base: #e7edf8;
+  --backdrop-a: #7eaef8;
+  --backdrop-b: #c79ef7;
+  --backdrop-c: #7cdbd2;
+  --backdrop-d: #f3c8a4;
+  --accent-primary: #1a49b0;
+  --accent-secondary: #6838a8;
+  --accent-warm: #8e5a10;
+
+  /* Light Glass Surface Tokens (lets mesh hues visibly bleed through) */
+  --glass-bg: rgba(255, 255, 255, 0.42);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.5);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.34);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-border-strong: rgba(255, 255, 255, 0.9);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --glass-blur: 16px;
+  --glass-sat: 165%;
+  --glass-shadow: 0 22px 54px -18px rgba(25, 42, 74, 0.18), 0 6px 20px -6px rgba(25, 42, 74, 0.1);
+
+  /* MetalFX-Safe Interactive Button & Badge Tokens (always WCAG AAA contrast) */
+  --btn-primary-bg: rgba(26, 73, 176, 0.15);
+  --btn-primary-bg-hover: rgba(26, 73, 176, 0.24);
+  --btn-primary-border: rgba(26, 73, 176, 0.45);
+  --btn-primary-ink: #0a152e;
+  --btn-secondary-bg: rgba(255, 255, 255, 0.72);
+  --btn-secondary-bg-hover: rgba(255, 255, 255, 0.9);
+  --btn-secondary-ink: #0f141e;
+  --badge-bg: rgba(15, 138, 95, 0.13);
+  --badge-border: rgba(15, 138, 95, 0.38);
+  --status-dot: #0e875b;
+
+  /* Opaque Base Plate for Stacking Cards */
+  --card-opaque-base: #f2f5fc;
+  --card-opaque-overlay: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(160, 196, 252, 0.28) 55%,
+    rgba(255, 255, 255, 0.56) 100%
+  );
+
+  /* Contrast Scrims (lighter in light mode so backdrop color still glows through) */
+  --scrim-panel: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(242, 246, 253, 0.34) 100%);
+  --scrim-bottom: linear-gradient(180deg, rgba(14, 18, 28, 0) 20%, rgba(14, 18, 28, 0.82) 100%);
+
+  /* High-Contrast Ink Tokens */
+  --ink-primary: #0f141e;
+  --ink-secondary: #263042;
+  --ink-muted: #465268;
+  --ink-inverse: #f7f9fc;
+
+  /* Borders & Hairlines */
+  --hairline: rgba(15, 20, 30, 0.14);
+  --crosshair: rgba(15, 20, 30, 0.36);
+  --focus-ring: #1644ad;
+
+  /* Fallback Solid Surfaces */
+  --surface-fallback: #f4f6fa;
+  --surface-fallback-elevated: #ffffff;
+
+  /* CSS-emulated MetalFX glow & specular reflection in Light Mode */
+  --metal-light-halo: 0 0 0 1px rgba(255, 255, 255, 0.85), 0 6px 22px -4px rgba(56, 108, 224, 0.28),
+    0 2px 10px -2px rgba(132, 74, 214, 0.2);
+  --metal-sheen-opacity: 1;
+}
+
+/* Mobile Performance Cap: lower blur radius to avoid GPU overdraw */
+@media (max-width: 640px) {
+  :root,
+  [data-theme='dark'],
+  [data-theme='light'] {
+    --glass-blur: 10px;
+    --nav-h: 64px;
+  }
+}
+
+/* High Contrast Preference */
+@media (prefers-contrast: more) {
+  [data-theme='dark'] {
+    --glass-bg: rgba(14, 18, 28, 0.88);
+    --glass-bg-elevated: rgba(18, 23, 35, 0.94);
+    --glass-border: rgba(255, 255, 255, 0.72);
+    --ink-secondary: #eef2fa;
+    --ink-muted: #d2daea;
+    --hairline: rgba(255, 255, 255, 0.4);
+  }
+
+  [data-theme='light'] {
+    --glass-bg: rgba(255, 255, 255, 0.92);
+    --glass-bg-elevated: #ffffff;
+    --glass-border: rgba(15, 20, 30, 0.55);
+    --ink-secondary: #111722;
+    --ink-muted: #242e3f;
+    --hairline: rgba(15, 20, 30, 0.35);
+  }
+}
+
+/* Reduced Transparency Preference: swap to opaque panels */
+@media (prefers-reduced-transparency: reduce) {
+  [data-theme='dark'],
+  [data-theme='light'] {
+    --glass-bg: var(--surface-fallback);
+    --glass-bg-elevated: var(--surface-fallback-elevated);
+    --glass-bg-subtle: var(--surface-fallback);
+    --glass-blur: 0px;
+  }
+}

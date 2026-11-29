@@ -1,0 +1,232 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.heroHeader {
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.metaStrip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hook {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  color: var(--ink-secondary);
+  max-width: 62ch;
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.sectionGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gutter);
+  align-items: start;
+}
+
+.gutterCol {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.bodyCol {
+  grid-column: span 9;
+}
+
+.blockCard {
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.blockTitle {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.prose {
+  margin: 0;
+  color: var(--ink-secondary);
+  max-width: 66ch;
+}
+
+/* Graphics: Palette Strip */
+.paletteGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.85rem;
+}
+
+.swatchCard {
+  padding: 0.75rem;
+  border-radius: 16px;
+}
+
+.swatchChip {
+  height: 76px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  margin-bottom: 0.65rem;
+}
+
+.swatchHex {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.swatchRole {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+/* Graphics: Type Specimen */
+.specimenLine {
+  margin: 0.5rem 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+/* Graphics: Deliverable Frames */
+.deliverablesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.placeholderArt {
+  min-height: 230px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #f4f7fb;
+}
+
+.frameCaption {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+}
+
+/* Programming: Module Graph & Code Panel */
+.moduleGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.85rem;
+}
+
+.moduleNode {
+  padding: 1rem 1.1rem;
+  border-radius: 16px;
+}
+
+.moduleName {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+}
+
+.moduleRole {
+  margin: 0 0 0.6rem;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+.moduleEdges {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.codePanel {
+  padding: 0;
+  overflow: hidden;
+}
+
+.codeTopBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 1.15rem;
+  border-bottom: 1px solid var(--hairline);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.codePre {
+  margin: 0;
+  padding: 1.15rem 1.25rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--ink-primary);
+}
+
+.endpointTableWrap {
+  overflow-x: auto;
+}
+
+.endpointTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.endpointTable th,
+.endpointTable td {
+  text-align: left;
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.endpointTable th {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.methodPill {
+  display: inline-block;
+  padding: 0.18rem 0.5rem;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: var(--glass-bg-elevated);
+  border: 1px solid var(--glass-border-strong);
+}
+
+@media (max-width: 820px) {
+  .gutterCol,
+  .bodyCol {
+    grid-column: 1 / -1;
+  }
+}

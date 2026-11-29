@@ -1,0 +1,98 @@
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0.65rem 1.35rem;
+  border-radius: 9999px;
+  border: 1px solid var(--glass-border-strong);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform var(--dur-fast) var(--ease-out-expo),
+    border-color var(--dur-fast) ease;
+  white-space: nowrap;
+}
+
+/* Fill layer on ::before so metal-fx host background overrides never erase contrast */
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  transition: background-color var(--dur-fast) ease;
+}
+
+.label,
+.dot,
+.arrow {
+  position: relative;
+  z-index: 2;
+}
+
+.primary {
+  color: var(--btn-primary-ink);
+  border-color: var(--btn-primary-border);
+}
+
+.primary::before {
+  background: var(--btn-primary-bg);
+}
+
+.primary:hover::before {
+  background: var(--btn-primary-bg-hover);
+}
+
+.secondary {
+  color: var(--btn-secondary-ink);
+  border-color: var(--glass-border-strong);
+}
+
+.secondary::before {
+  background: var(--btn-secondary-bg);
+}
+
+.secondary:hover::before {
+  background: var(--btn-secondary-bg-hover);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.arrow {
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+  transition: transform var(--dur-fast) var(--ease-out-expo);
+}
+
+.btn:hover .arrow {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover,
+  .btn:hover .arrow {
+    transform: none;
+  }
+}

@@ -1,0 +1,237 @@
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3.5rem, 7vw, 6.5rem);
+  padding-bottom: 2rem;
+}
+
+/* Hero Frame (referencing Screenshot 4's rounded outer viewport frame + giant wordmark + floating card) */
+.heroFrame {
+  position: relative;
+  border-radius: var(--frame-radius);
+  padding: clamp(1.5rem, 3.8vw, 3.25rem);
+  min-height: min(82dvh, 760px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.25rem;
+  overflow: hidden;
+}
+
+.heroTopRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.wordmarkBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.giantWordmark {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-wordmark);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.96;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.04em;
+}
+
+.wordmarkLine {
+  display: block;
+}
+
+.wordmarkSub {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.8vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--ink-secondary);
+}
+
+.heroDisciplines {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  text-align: right;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.heroBottomRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 370px);
+  gap: 1.75rem;
+  align-items: end;
+}
+
+.valueProp {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.9vw, 1.55rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  max-width: 38ch;
+}
+
+.subcopy {
+  margin: 0 0 1.45rem;
+  color: var(--ink-secondary);
+  max-width: 54ch;
+  font-size: 0.96rem;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.nowCard {
+  padding: 1.15rem 1.25rem;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.nowTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.nowTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.nowDetail {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  line-height: 1.45;
+}
+
+/* How I Work Bridge Strip */
+.bridgeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.bridgeCard {
+  padding: 1.35rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.bridgeTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.bridgeBody {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+/* Section Frame & Headers */
+.sectionPanel {
+  border-radius: var(--frame-radius);
+  padding: clamp(1.5rem, 3.8vw, 3.25rem);
+}
+
+.sectionHeader {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1rem var(--gutter);
+  align-items: end;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.sectionLeft {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.sectionCenter {
+  grid-column: span 6;
+}
+
+.sectionRight {
+  grid-column: span 3;
+  color: var(--ink-secondary);
+  font-size: var(--text-small);
+}
+
+/* Closing Contact CTA */
+.ctaBox {
+  border-radius: var(--frame-radius);
+  padding: clamp(1.75rem, 4.5vw, 3.75rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: 2rem;
+  align-items: end;
+}
+
+.ctaLead {
+  margin: 1rem 0 0;
+  color: var(--ink-secondary);
+  max-width: 50ch;
+}
+
+.ctaActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.85rem;
+}
+
+@media (max-width: 960px) {
+  .heroTopRow,
+  .heroBottomRow,
+  .ctaBox {
+    grid-template-columns: 1fr;
+  }
+  .heroDisciplines {
+    text-align: left;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+  }
+  .bridgeGrid {
+    grid-template-columns: 1fr;
+  }
+  .sectionLeft,
+  .sectionCenter,
+  .sectionRight {
+    grid-column: 1 / -1;
+  }
+  .ctaActions {
+    align-items: flex-start;
+  }
+}

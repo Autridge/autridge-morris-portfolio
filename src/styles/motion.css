@@ -1,0 +1,155 @@
+/* ==========================================================================
+   Scroll-Driven CSS Animations, Subtle Reveals & Smooth Transitions
+   Rule: Always declare animation-timeline AFTER the animation shorthand.
+   Rule: Animate ONLY transform and opacity (and grid-template-rows for accordions).
+   ========================================================================== */
+
+/* Progressive Enhancement Reveal: visible by default if JS fails or is delayed */
+.reveal-block {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity var(--reveal-dur, 700ms) var(--ease-out-expo),
+    transform var(--reveal-dur, 700ms) var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+.reveal-block[data-revealed='true'] {
+  will-change: auto;
+}
+
+/* Only hide initially when JS confirms observer support AND not yet revealed */
+html[data-reveal-ready='true'] .reveal-block[data-revealed='false'] {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y, 20px), 0) scale(var(--reveal-scale, 0.99));
+}
+
+html[data-reveal-ready='true'] .reveal-block[data-revealed='false'][data-direction='left'] {
+  transform: translate3d(calc(var(--reveal-x, 22px) * -1), 6px, 0) scale(var(--reveal-scale, 0.99));
+}
+
+html[data-reveal-ready='true'] .reveal-block[data-revealed='false'][data-direction='right'] {
+  transform: translate3d(var(--reveal-x, 22px), 6px, 0) scale(var(--reveal-scale, 0.99));
+}
+
+html[data-reveal-ready='true'] .reveal-block[data-revealed='false'][data-direction='scale'] {
+  transform: translate3d(0, 12px, 0) scale(0.965);
+}
+
+/* Subtle Route / Page Entrance */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.page-transition {
+  animation: page-enter 440ms var(--ease-out-expo) both;
+}
+
+/* Native CSS Scroll-Driven Parallax Layers (Chrome/Edge/Safari TP) */
+@keyframes parallax-drift-slow {
+  from {
+    transform: translate3d(0, -4%, 0);
+  }
+  to {
+    transform: translate3d(0, 6%, 0);
+  }
+}
+
+@keyframes parallax-drift-reverse {
+  from {
+    transform: translate3d(0, 5%, 0);
+  }
+  to {
+    transform: translate3d(0, -6%, 0);
+  }
+}
+
+@keyframes stack-card-scale {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(var(--stack-min-scale, 0.94));
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.85;
+  }
+  65% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@keyframes spin-arc {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .css-parallax-slow {
+    animation: parallax-drift-slow linear both;
+    animation-timeline: scroll(root);
+    will-change: transform;
+  }
+
+  .css-parallax-reverse {
+    animation: parallax-drift-reverse linear both;
+    animation-timeline: scroll(root);
+    will-change: transform;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (min-width: 641px) {
+    .stack-card-css-scale {
+      transform-origin: top center;
+      animation: stack-card-scale linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 95%;
+    }
+  }
+}
+
+/* Reduced Motion: disable all parallax, reveal translate, route fades, and looping pulses */
+@media (prefers-reduced-motion: reduce) {
+  html[data-reveal-ready='true'] .reveal-block[data-revealed='false'],
+  .reveal-block,
+  .page-transition {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .css-parallax-slow,
+  .css-parallax-reverse,
+  .stack-card-css-scale {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .timeline-spinner-ring,
+  .timeline-pulse-ring {
+    animation: none !important;
+  }
+}

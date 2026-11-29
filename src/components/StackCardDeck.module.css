@@ -1,0 +1,211 @@
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.filterBtn {
+  position: relative;
+  min-height: 44px;
+  padding: 0.5rem 1.05rem;
+  border-radius: var(--pill-radius);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-subtle);
+  color: var(--ink-secondary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.filterBtn:hover {
+  color: var(--ink-primary);
+  border-color: var(--glass-border-strong);
+}
+
+.filterBtnActive {
+  color: var(--btn-primary-ink);
+  border-color: var(--btn-primary-border);
+}
+
+.filterBtnActive::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--btn-primary-bg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.filterBtnActive > * {
+  position: relative;
+  z-index: 2;
+}
+
+.deck {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-bottom: 2.5rem;
+}
+
+.cardWrapper {
+  position: sticky;
+  top: calc(var(--nav-h) + 18px + (var(--i, 0) * 16px));
+  z-index: calc(10 + var(--i, 0));
+  transform-origin: top center;
+  transition: transform var(--dur-med) var(--ease-out-expo);
+}
+
+.cardPinned {
+  transform: scale(var(--stack-min-scale, 0.95));
+}
+
+.card {
+  padding: clamp(1.35rem, 3vw, 2.35rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: center;
+  overflow: hidden;
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.trackPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--pill-radius);
+  border: 1px solid var(--glass-border-strong);
+  background: var(--glass-bg-elevated);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.rightsFlag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-warm);
+}
+
+.cardTitle {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.8vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.cardDesc {
+  margin: 0 0 1.25rem;
+  color: var(--ink-secondary);
+  font-size: 0.96rem;
+  max-width: 52ch;
+}
+
+.toolRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+}
+
+.toolPill {
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--pill-radius);
+  border: 1px solid var(--hairline);
+  background: var(--glass-bg-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+}
+
+.visualStage {
+  position: relative;
+  border-radius: 16px;
+  min-height: 240px;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--glass-border);
+  overflow: hidden;
+  color: #f4f7fb;
+}
+
+.visualImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.visualHeader {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  opacity: 0.85;
+}
+
+.visualCode {
+  margin: 0.75rem 0 0;
+  padding: 0.85rem;
+  border-radius: 10px;
+  background: rgba(8, 11, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  color: #dce8ff;
+}
+
+.visualArtLabel {
+  margin-top: auto;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: rgba(10, 12, 18, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.82rem;
+}
+
+/* Disable sticky stacking below 640px for clean mobile reading */
+@media (max-width: 640px) {
+  .cardWrapper {
+    position: static;
+    top: auto;
+    transform: none !important;
+  }
+  .card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardWrapper,
+  .cardPinned {
+    transform: none !important;
+  }
+}

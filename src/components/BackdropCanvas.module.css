@@ -1,0 +1,66 @@
+.canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--backdrop-base);
+}
+
+.meshLayer {
+  position: absolute;
+  inset: -12%;
+  background:
+    radial-gradient(50% 48% at 14% 16%, var(--backdrop-a) 0%, transparent 68%),
+    radial-gradient(48% 52% at 86% 22%, var(--backdrop-b) 0%, transparent 66%),
+    radial-gradient(54% 48% at 48% 86%, var(--backdrop-c) 0%, transparent 70%),
+    radial-gradient(36% 36% at 80% 78%, var(--backdrop-d, var(--backdrop-a)) 0%, transparent 65%);
+  filter: saturate(126%);
+  opacity: 0.96;
+}
+
+.artworkLayer {
+  position: absolute;
+  inset: -6%;
+  background-size: cover;
+  background-position: center;
+  filter: blur(46px) saturate(145%);
+  opacity: 0.34;
+  transform: scale(1.08);
+}
+
+.glyphLayer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: 4vw;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(12rem, 34vw, 34rem);
+  letter-spacing: -0.08em;
+  line-height: 0.8;
+  color: var(--ink-primary);
+  opacity: 0.036;
+  user-select: none;
+}
+
+.motifGrid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--hairline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hairline) 1px, transparent 1px);
+  background-size: 96px 96px;
+  opacity: 0.24;
+  mask-image: radial-gradient(circle at 50% 40%, #000 10%, transparent 76%);
+}
+
+/* Subtle print-poster grain using a Safari-safe static SVG data URI (no dynamic SVG filter IDs) */
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='abm-grain-static-v1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23abm-grain-static-v1)'/%3E%3C/svg%3E");
+}

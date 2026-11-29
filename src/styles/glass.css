@@ -1,0 +1,198 @@
+/* ==========================================================================
+   Glassmorphism Primitives & Cross-Browser Fallbacks
+   ========================================================================== */
+.glass-panel {
+  position: relative;
+  border-radius: var(--card-radius);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  transition:
+    border-color var(--dur-fast) ease,
+    box-shadow var(--dur-med) var(--ease-out-expo);
+}
+
+.glass-panel--elevated {
+  background: var(--glass-bg-elevated);
+  border-color: var(--glass-border-strong);
+}
+
+.glass-panel--subtle {
+  background: var(--glass-bg-subtle);
+  box-shadow:
+    0 12px 32px -14px rgba(0, 0, 0, 0.28),
+    var(--glass-highlight);
+}
+
+/* Mandatory contrast scrim inside text-heavy panels over vivid artwork */
+.glass-panel--scrim::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--scrim-panel);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glass-panel--scrim > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Effectively opaque stacking card base plate + glass skin layered on top */
+.glass-panel--opaque-stack {
+  background: var(--card-opaque-overlay), var(--card-opaque-base);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+  -webkit-backdrop-filter: blur(8px) saturate(135%);
+  backdrop-filter: blur(8px) saturate(135%);
+}
+
+/* Crisp unblurred artwork framed by a 1px glassmorphism surround */
+.glass-art-frame {
+  position: relative;
+  padding: clamp(0.6rem, 1.4vw, 1rem);
+  border-radius: calc(var(--card-radius) + 4px);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+}
+
+.glass-art-frame__media {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(var(--card-radius) - 4px);
+  background: var(--card-opaque-base);
+}
+
+.glass-art-frame__media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  /* Explicitly crisp & unblurred inside the glass frame */
+  filter: none;
+}
+
+/* ==========================================================================
+   MetalText Alignment Guard
+   Keep letter-spacing at 0 and font-kerning normal/none without making the
+   host text transparent or isolated, so metal-fx can sample and composite it.
+   ========================================================================== */
+.metal-text-host {
+  display: inline-block;
+  position: relative;
+  letter-spacing: 0;
+  line-height: 1.08;
+  color: var(--ink-primary);
+  vertical-align: baseline;
+}
+
+.metal-text-host--active {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* ==========================================================================
+   Full-Width Status Badge Pill (for MetalStatusBadge / "Available for work")
+   ========================================================================== */
+.metal-status-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: max-content;
+  max-width: 100%;
+  min-height: 34px;
+  padding: 0.38rem 0.9rem;
+  border-radius: 9999px;
+  border: 1px solid var(--badge-border);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.metal-status-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--badge-bg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.metal-status-pill > * {
+  position: relative;
+  z-index: 2;
+}
+
+.metal-status-pill__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--status-dot);
+  box-shadow: 0 0 8px var(--status-dot);
+  flex-shrink: 0;
+}
+
+/* Light-Mode Specular Sheen Emulation on MetalFX Neighbor Cards */
+[data-theme="light"] [data-metal-neighbor="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--neighbor-sheen, 0);
+  transition: opacity var(--dur-med) var(--ease-out-expo);
+  background: radial-gradient(
+    280px circle at var(--sheen-x, 12%) var(--sheen-y, 50%),
+    rgba(130, 177, 255, 0.28),
+    rgba(197, 156, 255, 0.14) 42%,
+    transparent 74%
+  );
+  z-index: 0;
+}
+
+[data-theme="light"]
+  [data-metal-neighbor="true"][data-metal-active="true"]::after {
+  opacity: var(--metal-sheen-opacity);
+}
+
+[data-theme="light"] .metal-light-halo {
+  box-shadow: var(--metal-light-halo);
+}
+
+/* Fallback when backdrop-filter is unsupported */
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .glass-panel,
+  .glass-panel--elevated,
+  .glass-panel--subtle,
+  .glass-art-frame {
+    background: var(--surface-fallback);
+    border-color: var(--glass-border-strong);
+  }
+}
+
+/* Reduced Transparency Override */
+@media (prefers-reduced-transparency: reduce) {
+  .glass-panel,
+  .glass-panel--elevated,
+  .glass-panel--subtle,
+  .glass-art-frame {
+    background: var(--surface-fallback);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
