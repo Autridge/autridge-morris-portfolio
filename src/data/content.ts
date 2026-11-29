@@ -1,6 +1,17 @@
 export type Track = "Graphics" | "Programming";
 export type MetalPreset = "chromatic" | "silver" | "gold";
 
+export interface HeroStackImage {
+  id: string;
+  index: string;
+  label: string;
+  caption: string;
+  /** Drop your 3 images in /public/images/ and set e.g. '/images/hero-1.jpg' */
+  imageSrc?: string;
+  alt: string;
+  accentGradient: [string, string];
+}
+
 export interface DisciplineItem {
   id: string;
   index: string;
@@ -137,6 +148,36 @@ export const SITE_CONFIG = {
   },
   copyrightYear: "2026",
 };
+
+export const HERO_STACK_IMAGES: HeroStackImage[] = [
+  {
+    id: "hero-01",
+    index: "01",
+    label: "PORTRAIT // 01",
+    caption: "Drop /public/images/hero-1.jpg",
+    // imageSrc: '/images/hero-1.jpg',
+    alt: "Autridge B. Morris — portrait frame 01",
+    accentGradient: ["#23488a", "#162442"],
+  },
+  {
+    id: "hero-02",
+    index: "02",
+    label: "STUDIO // 02",
+    caption: "Drop /public/images/hero-2.jpg",
+    // imageSrc: '/images/hero-2.jpg',
+    alt: "Autridge B. Morris — creative work frame 02",
+    accentGradient: ["#583082", "#1f1c3d"],
+  },
+  {
+    id: "hero-03",
+    index: "03",
+    label: "SYSTEMS // 03",
+    caption: "Drop /public/images/hero-3.jpg",
+    // imageSrc: '/images/hero-3.jpg',
+    alt: "Autridge B. Morris — engineering frame 03",
+    accentGradient: ["#145d66", "#112536"],
+  },
+];
 
 export const HOW_I_WORK = [
   {
