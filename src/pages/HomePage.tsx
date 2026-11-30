@@ -73,9 +73,7 @@ export const HomePage: React.FC = () => {
                     delay: 0.08,
                   }}
                 >
-                  <span className={styles.wordmarkLine}>
-                    Autridge B.
-                  </span>
+                  <span className={styles.wordmarkLine}>Autridge B.</span>
                   <span className={styles.wordmarkLine}>
                     <MetalAccentText className={styles.wordmarkAccent}>
                       Morris

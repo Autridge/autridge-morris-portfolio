@@ -1,7 +1,9 @@
-# Behance Profile Bio (Paste from https://www.behance.net/autridgemorris)
+# Behance Profile Details (https://www.behance.net/autridgemorris)
 
 - **Display Name:** Autridge B. Morris
-- **Headline:** [PASTE BEHANCE HEADLINE]
-- **Bio:** [PASTE BEHANCE BIO]
-- **Location:** Kigali, Rwanda / Monrovia, Liberia
-- **Links:** [GITHUB URL], [LINKEDIN URL], [X/DRIBBBLE URL]
+- **Headline:** Graphic Designer at Flair Media
+- **Availability:** Available for freelance and full-time work
+- **Bio:** Behance's accessible profile page did not expose an About Me bio.
+- **Location:** Kigali, Rwanda
+- **LinkedIn:** https://linkedin.com/in/autridge-morris-75b99125b
+- **Other links:** No GitHub, X, or Dribbble links were visible on the Behance profile.
