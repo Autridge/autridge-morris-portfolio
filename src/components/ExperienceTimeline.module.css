@@ -1,341 +1,708 @@
-.wrap {
+.metroWrapper {
   position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
 }
 
-/* Subtle ambient depth column behind the timeline spine */
-.ambientBeam {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 221px;
-  width: 140px;
-  transform: translateX(-50%);
-  background: radial-gradient(
-    ellipse 50% 35% at 50% 45%,
-    rgba(130, 177, 255, 0.14),
-    rgba(197, 156, 255, 0.06) 52%,
-    transparent 80%
-  );
-  pointer-events: none;
-  z-index: 0;
-  filter: blur(22px);
-}
-
-.depthHeader {
+/* --------------------------------------------------------------------------
+   Top Headbar
+   -------------------------------------------------------------------------- */
+.metroHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-  padding: 0.6rem 1rem;
+  padding: 0.75rem 1.25rem;
   border-radius: var(--pill-radius);
-  border: 1px solid var(--hairline);
-  background: var(--glass-bg-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
   font-family: var(--font-mono);
-  font-size: var(--text-micro);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.headerDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-primary, #6366f1);
+  box-shadow: 0 0 10px var(--accent-primary, #6366f1);
+}
+
+.headerCode {
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.stationCounter {
   color: var(--ink-muted);
 }
 
-.depthProgressWrap {
+.stepControls {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.stepBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink-primary);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  transition: all 0.18s ease;
+}
+
+.stepBtn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--glass-border-strong);
+}
+
+.stepBtn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   HORIZONTAL TRANSIT BADGE STRIP (SUBWAY LINE RIBBON)
+   -------------------------------------------------------------------------- */
+.badgeStripTrack {
+  position: relative;
+  width: 100%;
+  padding: 0.65rem 0.25rem;
+  overflow: hidden;
+  border-radius: var(--pill-radius);
+  background: var(--glass-bg-subtle);
+  border: 1px solid var(--hairline);
+  display: none; /* Appears on mobile/compact screens */
+}
+
+/* Continuous Subway Rail Line running through the badges */
+.subwayRailBar {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  right: 12px;
+  height: 3px;
+  transform: translateY(-50%);
+  background: var(--hairline);
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.subwayRailActiveBeam {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    var(--accent-primary),
+    var(--accent-secondary)
+  );
+  box-shadow: 0 0 10px var(--accent-primary);
+  transition: width 400ms var(--ease-out-expo);
+}
+
+.badgeStripScroll {
+  position: relative;
+  z-index: 1;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0.5rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.badgeStripScroll::-webkit-scrollbar {
+  display: none;
+}
+
+.badgeStripList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
 }
 
-.depthBarTrack {
-  width: 84px;
-  height: 4px;
-  border-radius: 999px;
-  background: var(--hairline);
-  overflow: hidden;
+.badgeStationItem {
+  flex-shrink: 0;
 }
 
-.depthBarFill {
-  width: 100%;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
-  transform-origin: left center;
-}
-
-.muiList {
+/* Station Badge - Authentic Metro Station Format: ● Oct '26: The Gym */
+.metroBadge {
   position: relative;
-  z-index: 1;
-  padding: 0 !important;
-  margin: 0 !important;
-}
-
-.item {
-  min-height: 168px;
-}
-
-.opposite {
-  flex: 0 0 210px !important;
-  padding: 0.95rem 1.6rem 2.25rem 0 !important;
-  text-align: right;
-}
-
-.oppositeInner {
-  transition: opacity var(--dur-med) var(--ease-out-expo),
-    transform var(--dur-med) var(--ease-out-expo);
-}
-
-.timeTag {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--ink-primary);
-  transition: color var(--dur-med) ease;
-}
-
-.timeTagMuted {
-  color: var(--ink-muted);
-}
-
-.location {
-  display: block;
-  margin-top: 0.28rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 32px;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--pill-radius);
+  border: 1px solid var(--glass-border);
+  background: var(--card-opaque-base);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
   font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+  transition:
+    transform 220ms var(--ease-out-expo),
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    background-color var(--dur-fast) ease;
+}
+
+.metroBadge:hover {
+  color: var(--ink-primary);
+  border-color: var(--glass-border-strong);
+  transform: translateY(-1px);
+}
+
+.metroBadgeActive {
+  background: var(--glass-bg-elevated);
+  border-color: var(--accent-primary);
+  color: var(--ink-primary);
+  box-shadow: 0 0 16px rgba(130, 177, 255, 0.35);
+  transform: scale(1.04);
+}
+
+.badgeDot {
+  font-size: 0.7rem;
+  line-height: 1;
+  color: var(--ink-muted);
+  transition:
+    color var(--dur-fast) ease,
+    transform var(--dur-fast) ease;
+}
+
+.metroBadgeActive .badgeDot {
+  transform: scale(1.25);
+}
+
+.badgeDotPulse {
+  animation: pulse-ring 2s infinite ease-out;
+}
+
+.badgeTimeText {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
   color: var(--ink-muted);
 }
 
-.depthIndex {
-  display: inline-block;
-  margin-top: 0.45rem;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+.metroBadgeActive .badgeTimeText {
   color: var(--accent-primary);
-  opacity: 0.85;
 }
 
-.separator {
+.badgeStationName {
+  font-weight: 600;
+  color: inherit;
+}
+
+/* Track Line Accent Colors */
+.dotProgramming {
+  color: #38bdf8 !important;
+}
+
+.dotGraphics {
+  color: #c084fc !important;
+}
+
+.dotEducation {
+  color: #fbbf24 !important;
+}
+
+/* --------------------------------------------------------------------------
+   DESKTOP TWO-COLUMN GRID
+   -------------------------------------------------------------------------- */
+.metroGrid {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 2rem;
+  align-items: flex-start;
+  min-height: 560px;
+}
+
+.spineRail {
   position: relative;
+  max-height: 580px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0.75rem 0.5rem 0.75rem 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
 }
 
-.dotWrap {
+.spineRail::-webkit-scrollbar {
+  width: 4px;
+}
+.spineRail::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+.spineSvg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.spineTrackMuted {
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 2px;
+  stroke-linecap: round;
+}
+
+.spinePulseActive {
+  stroke: var(--accent-primary, #6366f1);
+  stroke-width: 3px;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px var(--accent-primary, #6366f1));
+}
+
+.stationList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.stationItem {
   position: relative;
   z-index: 2;
 }
 
-.dotHost {
+.stationBtn {
   position: relative;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  display: inline-grid;
-  place-items: center;
-  margin-block: 0.65rem;
-  background: var(--btn-secondary-bg);
-  border: 2px solid var(--glass-border-strong);
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  align-items: center;
+  width: 100%;
+  padding: 0.65rem 0.6rem 0.65rem 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--pill-radius);
+  cursor: pointer;
+  text-align: left;
   transition:
-    border-color var(--dur-med) var(--ease-out-expo),
-    box-shadow var(--dur-med) var(--ease-out-expo),
-    transform var(--dur-med) var(--ease-out-expo);
+    background 0.18s ease,
+    border-color 0.18s ease,
+    transform var(--dur-fast) ease;
 }
 
-.dotHost::after {
-  content: '';
-  width: 8px;
-  height: 8px;
+.stationBtn:hover {
+  background: rgba(255, 255, 255, 0.04);
+  transform: translateX(2px);
+}
+
+.stationBtnActive {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+}
+
+.nodeHolder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nodeMarker {
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: var(--ink-muted);
-  transition: background-color var(--dur-med) ease, transform var(--dur-med) var(--ease-out-expo);
+  border: 2px solid var(--surface-base, #0b0f19);
+  transition: all 0.25s ease;
 }
 
-.dotReached {
-  border-color: var(--accent-primary);
-  box-shadow: 0 0 18px -2px rgba(130, 177, 255, 0.48);
+.stationBtnActive .nodeMarker {
+  background: var(--accent-primary, #6366f1);
+  box-shadow: 0 0 10px var(--accent-primary, #6366f1);
 }
 
-.dotReached::after {
-  background: var(--accent-primary);
-  transform: scale(1.15);
-}
-
-.dotInProgress {
-  border-color: var(--accent-primary);
-  box-shadow: 0 0 22px -2px rgba(130, 177, 255, 0.65);
-}
-
-.dotInProgress::after {
-  display: none;
-}
-
-.pulseRing {
-  position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  border: 2px solid var(--accent-primary);
-  animation: pulse-ring 2s var(--ease-out-expo) infinite;
-  pointer-events: none;
-}
-
-.spinnerArc {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  border: 2px solid var(--hairline);
-  border-top-color: var(--accent-primary);
-  animation: spin-arc 1.15s linear infinite;
-}
-
-/* Scroll-Drawn Connector Spine (base track + live scaleY luminous beam) */
-.connector {
+.inProgressRing {
   position: relative;
-  width: 2px !important;
-  min-height: 48px;
-  background: var(--hairline) !important;
-  overflow: visible;
-}
-
-.connectorFill {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  transform-origin: top center;
-  background: linear-gradient(
-    180deg,
-    var(--accent-primary) 0%,
-    var(--accent-secondary) 65%,
-    var(--accent-primary) 100%
-  );
-  box-shadow: 0 0 12px rgba(130, 177, 255, 0.55);
-  border-radius: 999px;
-}
-
-.contentCol {
-  padding: 0.2rem 0 2.6rem 1.65rem !important;
-}
-
-.card {
-  padding: clamp(1.2rem, 2.4vw, 1.75rem);
-  transition:
-    border-color var(--dur-med) var(--ease-out-expo),
-    box-shadow var(--dur-med) var(--ease-out-expo),
-    transform var(--dur-med) var(--ease-out-expo);
-}
-
-.cardFocused {
-  border-color: var(--glass-border-strong);
-}
-
-.card:hover {
-  border-color: var(--glass-border-strong);
-  transform: translateY(-2px);
-}
-
-.mobileTime {
-  display: none;
-  margin-bottom: 0.6rem;
-}
-
-.cardHeader {
-  display: flex;
-  flex-wrap: wrap;
+  display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  margin-bottom: 0.55rem;
+  justify-content: center;
 }
 
-.trackTag {
-  padding: 0.2rem 0.65rem;
-  border-radius: var(--pill-radius);
-  border: 1px solid var(--glass-border);
-  background: var(--glass-bg-subtle);
+.inProgressRing::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px dashed var(--accent-primary, #6366f1);
+  animation: spinSlow 7s linear infinite;
+}
+
+@keyframes spinSlow {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.stationMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-left: 0.35rem;
+}
+
+.stationMetaTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stationYear {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--ink-secondary);
+  font-weight: 500;
 }
 
-.inProgressPill {
+.miniTrackBadge {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+
+.lineProgramming {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.lineGraphics {
+  color: #c084fc;
+  background: rgba(192, 132, 252, 0.12);
+  border: 1px solid rgba(192, 132, 252, 0.25);
+}
+
+.lineEducation {
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.25);
+}
+
+.stationTitle {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stationOrg {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* --------------------------------------------------------------------------
+   Focal Stage Card
+   -------------------------------------------------------------------------- */
+.stageCol {
+  position: sticky;
+  top: 5rem;
+}
+
+.stageCard {
+  border-radius: var(--card-radius);
+  padding: clamp(1.5rem, 3.2vw, 2.2rem);
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+}
+
+.stageInner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  height: 100%;
+}
+
+.stageTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 1.25rem;
+}
+
+.stageIdentity {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.stageBadgeRow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.stageTrackPill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--pill-radius);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.liveTag {
   display: inline-flex;
   align-items: center;
-  gap: 0.38rem;
-  padding: 0.22rem 0.68rem;
-  border-radius: var(--pill-radius);
-  background: var(--badge-bg);
-  border: 1px solid var(--badge-border);
+  gap: 0.4rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #34d399;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--pill-radius);
+  background: rgba(52, 211, 153, 0.12);
+}
+
+.liveDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px #34d399;
+}
+
+.entryTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.2;
+}
+
+.orgLocationRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+}
+
+.orgName {
   font-weight: 600;
   color: var(--ink-primary);
 }
 
-.inProgressDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--status-dot);
+.bulletSep {
+  opacity: 0.4;
 }
 
-.title {
-  margin: 0 0 0.25rem;
-  font-family: var(--font-display);
-  font-size: clamp(1.15rem, 1.85vw, 1.48rem);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-}
-
-.org {
-  margin: 0 0 0.75rem;
-  font-size: 0.9rem;
-  font-weight: 500;
+.locName {
   color: var(--ink-muted);
 }
 
-.summary {
-  margin: 0 0 0.9rem;
-  color: var(--ink-secondary);
-  font-size: 0.95rem;
-  max-width: 60ch;
-}
-
-.highlights {
-  margin: 0;
-  padding-left: 1.15rem;
-  color: var(--ink-secondary);
-  font-size: 0.88rem;
+.dateBadge {
   display: flex;
   flex-direction: column;
-  gap: 0.42rem;
+  align-items: flex-end;
+  text-align: right;
+  gap: 0.2rem;
+  flex-shrink: 0;
+}
+
+.dateLabel {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.08em;
+}
+
+.dateValue {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  color: var(--ink-primary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.summaryText {
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.highlightsBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.25rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--glass-border);
+}
+
+.highlightsTitle {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--ink-muted);
+}
+
+.highlightsList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
 }
 
 .highlightItem {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-  transition: opacity 520ms var(--ease-out-expo), transform 520ms var(--ease-out-expo);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--ink-primary);
 }
 
-/* Mobile single-column collapse: time rendered above title */
-@media (max-width: 768px) {
-  .ambientBeam {
-    left: 13px;
-    width: 72px;
-  }
-  .opposite {
-    display: none !important;
-  }
-  .mobileTime {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .contentCol {
-    padding-left: 1.05rem !important;
-  }
+.highlightBullet {
+  color: var(--accent-primary, #6366f1);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  flex-shrink: 0;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .card:hover {
-    transform: none;
+.stageFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--glass-border);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.footerHint {
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.stationIndexTag {
+  color: var(--accent-primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.mobileHint {
+  display: none;
+}
+.desktopHint {
+  display: inline;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE: MOBILE & COMPACT VIEWPORTS (< 860px)
+   - Left rail hides.
+   - Horizontal Transit Badge Strip appears directly above the card stage.
+   -------------------------------------------------------------------------- */
+@media (max-width: 860px) {
+  .badgeStripTrack {
+    display: block; /* Turns on the authentic subway ribbon */
   }
-  .connectorFill {
-    transform: scaleY(1) !important;
+
+  .spineRail {
+    display: none; /* Hide the vertical desktop rail on mobile */
   }
-  .depthBarFill {
-    transform: scaleX(1) !important;
+
+  .metroGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    min-height: auto;
+  }
+
+  .stageCol {
+    position: static;
+  }
+
+  .stageCard {
+    padding: 1.35rem;
+    min-height: auto;
+  }
+
+  .stageTop {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding-bottom: 1rem;
+  }
+
+  .dateBadge {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .entryTitle {
+    font-size: 1.25rem;
+  }
+
+  .summaryText {
+    font-size: 0.92rem;
+  }
+
+  .highlightItem {
+    font-size: 0.86rem;
+  }
+
+  .mobileHint {
+    display: inline;
+  }
+  .desktopHint {
+    display: none;
   }
 }
