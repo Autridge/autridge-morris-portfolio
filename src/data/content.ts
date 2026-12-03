@@ -25,7 +25,7 @@ export interface DisciplineItem {
 export interface StackItem {
   id: string;
   name: string;
-  category: "Backend" | "Language" | "Frontend" | "Design" | "Infra";
+  category: "Backend" | "Language" | "Frontend" | "Design" | "Infra" | "AI";
   proficiency: "Specialty" | "Fluent" | "Core";
   logoKey: string;
 }
@@ -294,6 +294,13 @@ export const TECH_STACK: StackItem[] = [
     logoKey: "java",
   },
   {
+    id: "spring-boot",
+    name: "Spring Boot",
+    category: "Backend",
+    proficiency: "Core",
+    logoKey: "springboot",
+  },
+  {
     id: "typescript",
     name: "TypeScript",
     category: "Language",
@@ -322,6 +329,13 @@ export const TECH_STACK: StackItem[] = [
     logoKey: "postgresql",
   },
   {
+    id: "mongodb",
+    name: "MongoDB",
+    category: "Infra",
+    proficiency: "Core",
+    logoKey: "mongodb",
+  },
+  {
     id: "docker",
     name: "Docker",
     category: "Infra",
@@ -348,6 +362,20 @@ export const TECH_STACK: StackItem[] = [
     category: "Design",
     proficiency: "Core",
     logoKey: "photoshop",
+  },
+  {
+    id: "coreldraw",
+    name: "CorelDRAW",
+    category: "Design",
+    proficiency: "Core",
+    logoKey: "coreldraw",
+  },
+  {
+    id: "ai-prompting",
+    name: "AI Prompting",
+    category: "AI",
+    proficiency: "Core",
+    logoKey: "ai-prompting",
   },
 ];
 
@@ -700,6 +728,7 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
     highlights: [
       "Deepening backend engineering in Java, Spring Boot, and NestJS",
       "Collaborating on team code architecture, automated testing pipelines, and technical design specs",
+      "Mentoring junior trainees on JavaScript/TypeScript, React, and Node.js",
     ],
     inProgress: true,
   },
@@ -724,11 +753,11 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
     dateTime: "2026-07",
     displayDate: "Jul 2025 — Oct 2, 2026",
     title: "Software Engineering Trainee (Phase 1)",
-    organization: "The Gym Rwanda · Team Copper (ULK Elites)",
+    organization: "The Gym Rwanda · ULK Cohort",
     location: "Kigali, Rwanda",
     track: "Programming",
     summary:
-      "Completed foundational software engineering training focused on backend architecture, relational data modeling, and team CI/CD workflows.",
+      "Completed foundational software engineering training focused on full-stack development, JavaScript/TypeScript with framework like React, and backend architecture with NestJS and Node.js.",
     highlights: [
       "Co-built the MoniShare car-sharing backend with TypeScript, PostgreSQL, and Docker",
       "Engineered transactional booking CRUD endpoints, error handling, and admin role-based user management",
