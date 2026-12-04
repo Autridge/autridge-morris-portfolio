@@ -1,0 +1,56 @@
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9999;
+  display: block;
+  width: 32px;
+  height: 32px;
+  pointer-events: none;
+  transform: translate3d(-100px, -100px, 0);
+  will-change: transform;
+}
+
+.metalRing {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--ink-primary);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent-primary) 18%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--backdrop-base) 60%, transparent), 0 0 12px color-mix(in srgb, var(--accent-primary) 45%, transparent);
+}
+
+.centerDot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--backdrop-base);
+  border-radius: 50%;
+  background: var(--accent-primary);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.65);
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.centerDotVisible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.pulse {
+  position: absolute;
+  inset: -5px;
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 55%, transparent);
+  border-radius: 50%;
+}
+
+@media (pointer: coarse) {
+  .cursor { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .centerDot { transition: none; }
+}

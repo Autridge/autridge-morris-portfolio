@@ -1,5 +1,4 @@
 import React, { useRef } from "react";
-import { motion } from "motion/react";
 import {
   DISCIPLINES,
   HOW_I_WORK,
@@ -9,16 +8,13 @@ import {
   TIMELINE_ENTRIES,
 } from "../data/content";
 import { usePageMeta } from "../hooks/usePageMeta";
-import { EASE_OUT_EXPO } from "../lib/motion";
 import { DisciplinesAccordion } from "../components/DisciplinesAccordion";
 import { ExperienceTimeline } from "../components/ExperienceTimeline";
 import { GlassPanel } from "../components/GlassPanel";
-import { HeroPhotoStack } from "../components/HeroPhotoStack";
+import { Hero } from "../components/hero/Hero";
 import { Layout } from "../components/Layout";
 import { MetalButton } from "../components/MetalButton";
-import { MetalAccentText, MetalStatusBadge } from "../components/MetalSurface";
-import { ParallaxLayer } from "../components/ParallaxLayer";
-import { RegistrationMarks } from "../components/RegistrationMarks";
+import { MetalAccentText } from "../components/MetalSurface";
 import { Reveal, RevealGroup, RevealItem } from "../components/Reveal";
 import { StackCardDeck } from "../components/StackCardDeck";
 import { StackStrip } from "../components/StackStrip";
@@ -30,12 +26,11 @@ export const HomePage: React.FC = () => {
     `${SITE_CONFIG.tagline} NestJS, Node.js, Java, TypeScript, and brand identity systems.`,
   );
 
-  const heroRef = useRef<HTMLDivElement | null>(null);
-  const nowCardRef = useRef<HTMLDivElement | null>(null);
   const ctaRef = useRef<HTMLDivElement | null>(null);
 
   return (
     <Layout backdropGlyphs={["A", "M"]}>
+      <Hero />
       <div className={`container ${styles.sections}`}>
         {/* 1. HERO */}
         <section aria-label="Introduction">

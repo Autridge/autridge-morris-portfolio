@@ -1,0 +1,50 @@
+.backdrop {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+}
+
+.colorBloom {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 42%, color-mix(in srgb, var(--backdrop-a) 28%, transparent), transparent 46%),
+    radial-gradient(ellipse at 76% 50%, color-mix(in srgb, var(--backdrop-b) 24%, transparent), transparent 44%),
+    radial-gradient(ellipse at 90% 64%, color-mix(in srgb, var(--backdrop-c) 22%, transparent), transparent 40%);
+}
+
+.textScrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 37% 49%, var(--backdrop-base) 0%, color-mix(in srgb, var(--backdrop-base) 72%, transparent) 34%, transparent 67%);
+  opacity: .64;
+}
+
+.routeMap { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .9; }
+.gridLine { fill: none; stroke: var(--hairline); stroke-width: 1; opacity: .035; }
+.route { fill: none; stroke: var(--accent-primary); stroke-width: 1; stroke-dasharray: 2 9; opacity: .065; }
+.routePacket { fill: var(--accent-primary); opacity: .12; }
+.nodeGroup circle { fill: var(--accent-primary); opacity: .12; }
+.nodeGroup text {
+  fill: var(--ink-muted);
+  font: 500 9px var(--font-mono);
+  letter-spacing: .14em;
+  opacity: 0;
+}
+.bottomFade { position: absolute; inset: 55% 0 0; background: linear-gradient(to bottom, transparent, var(--backdrop-base)); opacity: .16; }
+
+:global(:root[data-motion="off"]) .routePacket { opacity: 0; }
+
+@media (max-width: 960px) { .nodeGroup { display: none; } .routeMap { opacity: .48; } }
+@media (prefers-reduced-transparency: reduce) {
+  .routeMap { opacity: .34; }
+  .colorBloom { opacity: .72; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .routePacket { display: none; }
+  .nodeGroup text { transition: none; }
+}
