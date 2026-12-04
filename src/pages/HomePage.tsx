@@ -32,6 +32,161 @@ export const HomePage: React.FC = () => {
     <Layout backdropGlyphs={["A", "M"]}>
       <Hero />
       <div className={`container ${styles.sections}`}>
+        {/* 1. HERO */}
+        <section aria-label="Introduction">
+          <GlassPanel
+            innerRef={heroRef}
+            elevation="elevated"
+            scrim
+            className={styles.heroFrame}
+          >
+            <div className={styles.heroTopRow}>
+              <div className={styles.wordmarkBlock}>
+                <motion.span
+                  className="eyebrow"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.55,
+                    ease: EASE_OUT_EXPO,
+                    delay: 0.02,
+                  }}
+                >
+                  <span className="eyebrow-dot" aria-hidden="true">
+                    <span className="eyebrow-dot__plus" />
+                  </span>
+                  {SITE_CONFIG.roleLine}
+                </motion.span>
+
+                <motion.h1
+                  className={styles.giantWordmark}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.7,
+                    ease: EASE_OUT_EXPO,
+                    delay: 0.08,
+                  }}
+                >
+                  <span className={styles.wordmarkLine}>Autridge B.</span>
+                  <span className={styles.wordmarkLine}>
+                    <MetalAccentText className={styles.wordmarkAccent}>
+                      Morris
+                    </MetalAccentText>
+                  </span>
+                </motion.h1>
+
+                <motion.span
+                  className={styles.wordmarkSub}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.65,
+                    ease: EASE_OUT_EXPO,
+                    delay: 0.14,
+                  }}
+                >
+                  Design Systems &times; Backend Engineering
+                </motion.span>
+              </div>
+
+              <motion.div
+                className={styles.heroVisualSlot}
+                initial={{ opacity: 0, x: 18, scale: 0.96 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                transition={{
+                  duration: 0.72,
+                  ease: EASE_OUT_EXPO,
+                  delay: 0.18,
+                }}
+              >
+                <HeroPhotoStack />
+              </motion.div>
+            </div>
+
+            <ParallaxLayer offset={14}>
+              <RegistrationMarks count={4} />
+            </ParallaxLayer>
+
+            <div className={styles.heroBottomRow}>
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.68,
+                  ease: EASE_OUT_EXPO,
+                  delay: 0.26,
+                }}
+              >
+                <p className={styles.subcopy}>{SITE_CONFIG.heroSubcopy}</p>
+                <div className={styles.heroActions}>
+                  <MetalButton
+                    to="/work"
+                    intent="primary"
+                    trailing="arrow"
+                    neighborRefs={[heroRef]}
+                  >
+                    Explore selected work
+                  </MetalButton>
+                  <MetalButton
+                    to="/contact"
+                    intent="secondary"
+                    trailing="dot"
+                    neighborRefs={[heroRef]}
+                  >
+                    Start a conversation
+                  </MetalButton>
+                </div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20, scale: 0.975 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{
+                  duration: 0.72,
+                  ease: EASE_OUT_EXPO,
+                  delay: 0.32,
+                }}
+              >
+                <GlassPanel
+                  innerRef={nowCardRef}
+                  as="aside"
+                  elevation="elevated"
+                  className={styles.nowCard}
+                  aria-label="Current availability"
+                >
+                  <div className={styles.nowTop}>
+                    <MetalStatusBadge neighborRefs={[nowCardRef]}>
+                      {SITE_CONFIG.availability.badge}
+                    </MetalStatusBadge>
+                    <span className="index-marker">
+                      {SITE_CONFIG.availability.nowLabel}
+                    </span>
+                  </div>
+                  <p className={styles.nowTitle}>
+                    {SITE_CONFIG.availability.statusTitle}
+                  </p>
+                  <p className={styles.nowDetail}>
+                    {SITE_CONFIG.availability.statusDetail}
+                  </p>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      marginTop: 4,
+                    }}
+                  >
+                    <span className="index-marker">
+                      {SITE_CONFIG.availability.location}
+                    </span>
+                  </div>
+                </GlassPanel>
+              </motion.div>
+            </div>
+          </GlassPanel>
+        </section>
+
         {/* 2. HOW I WORK BRIDGE STRIP (Staggered subtle reveal) */}
         <section aria-labelledby="how-i-work-heading">
           <Reveal distance={14}>

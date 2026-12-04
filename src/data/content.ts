@@ -25,7 +25,7 @@ export interface DisciplineItem {
 export interface StackItem {
   id: string;
   name: string;
-  category: "Backend" | "Language" | "Frontend" | "Design" | "Infra";
+  category: "Backend" | "Language" | "Frontend" | "Design" | "Infra" | "AI";
   proficiency: "Specialty" | "Fluent" | "Core";
   logoKey: string;
 }
@@ -140,10 +140,7 @@ export const SITE_CONFIG = {
   contact: {
     email: "talktoautridge@gmail.com",
     behance: "https://www.behance.net/autridgemorris",
-    behanceNd1: "https://www.behance.net/gallery/259077491/ND1-PROJECT",
-    github: "[YOUR GITHUB URL]",
-    linkedin: "[YOUR LINKEDIN URL]",
-    x: "[YOUR X / TWITTER URL]",
+    linkedin: "https://linkedin.com/in/autridge-morris-75b99125b",
   },
   copyrightYear: "2026",
 };
@@ -297,6 +294,13 @@ export const TECH_STACK: StackItem[] = [
     logoKey: "java",
   },
   {
+    id: "spring-boot",
+    name: "Spring Boot",
+    category: "Backend",
+    proficiency: "Core",
+    logoKey: "springboot",
+  },
+  {
     id: "typescript",
     name: "TypeScript",
     category: "Language",
@@ -323,6 +327,13 @@ export const TECH_STACK: StackItem[] = [
     category: "Infra",
     proficiency: "Core",
     logoKey: "postgresql",
+  },
+  {
+    id: "mongodb",
+    name: "MongoDB",
+    category: "Infra",
+    proficiency: "Core",
+    logoKey: "mongodb",
   },
   {
     id: "docker",
@@ -352,93 +363,56 @@ export const TECH_STACK: StackItem[] = [
     proficiency: "Core",
     logoKey: "photoshop",
   },
+  {
+    id: "coreldraw",
+    name: "CorelDRAW",
+    category: "Design",
+    proficiency: "Core",
+    logoKey: "coreldraw",
+  },
+  {
+    id: "ai-prompting",
+    name: "AI Prompting",
+    category: "AI",
+    proficiency: "Core",
+    logoKey: "ai-prompting",
+  },
 ];
 
 export const PROJECTS: ProjectItem[] = [
   {
-    slug: "nd1-project",
+    slug: "zurie",
     index: "01",
-    title: "ND1 PROJECT",
+    title: "ZURIE",
     track: "Graphics",
-    year: "[YEAR]",
-    hook: "[PLACEHOLDER — Paste exact 1-line hook from Behance ND1 PROJECT into src/data/content.ts]",
+    year: "Unlisted",
+    hook: "A Behance project by Autridge B. Morris.",
     shortDescription:
-      "Flagship visual identity case study from my Behance portfolio. Structured on the exact ND1 section rhythm—ready to receive your exported Behance imagery and text from /content/behance/.",
-    tags: ["Visual Identity", "Logo System", "Art Direction"],
-    tools: ["Adobe Illustrator", "Adobe Photoshop", "[VERIFY TOOLS]"],
-    accentGradient: ["#1f3a6e", "#56337a"],
-    // Uncomment once exported image is placed in public/behance/nd1-cover.webp
-    // coverImage: '/behance/nd1-cover.webp',
-    rightsStatus: "[PLACEHOLDER]",
-    externalUrl: "https://www.behance.net/gallery/259077491/ND1-PROJECT",
+      "ZURIE is listed here from its Behance project link. The project page was not readable through the available web access, so its brief, visuals, process, and outcome remain unverified.",
+    tags: ["Brand Design", "Behance Project"],
+    tools: [],
+    accentGradient: ["#3a204a", "#1b3557"],
+    rightsStatus: "[CONFIRM RIGHTS]",
+    externalUrl: "https://www.behance.net/gallery/257912399/ZURIE",
     graphics: {
       brief:
-        "[PLACEHOLDER — Paste the ND1 PROJECT brief from Behance. Describe the client/project challenge, audience, and core visual problem in 2–3 crisp sentences.]",
+        "Project brief unavailable; Behance project page could not be retrieved.",
       concept:
-        "[PLACEHOLDER — Paste the core visual concept, mark geometry rationale, and grid or motif system observed in ND1.]",
+        "Visual concept unavailable; no visual details have been inferred.",
       process:
-        "[PLACEHOLDER — Summarize sketches, typographic exploration, color testing, and iteration milestones from the Behance case study.]",
+        "Process details unavailable; Behance project page could not be retrieved.",
       outcome:
-        "[PLACEHOLDER — State the concrete deliverables shipped and any real outcome you can verify. Do not add unverified metrics.]",
-      palette: [
-        {
-          name: "Primary Deep [SAMPLE]",
-          hex: "#1C315E",
-          role: "Backdrop / Primary Surface",
-        },
-        {
-          name: "Secondary Plum [SAMPLE]",
-          hex: "#3E2257",
-          role: "Depth / Gradient Blend",
-        },
-        {
-          name: "Signal Accent [SAMPLE]",
-          hex: "#82B1FF",
-          role: "Mark Highlight / Active State",
-        },
-        {
-          name: "Editorial Paper [SAMPLE]",
-          hex: "#F4F6FA",
-          role: "Light Surface / Knockouts",
-        },
-      ],
+        "Outcome and deliverables unavailable; Behance project page could not be retrieved.",
+      palette: [],
       typeSpecimen: {
-        displayFont: "[VERIFY ND1 DISPLAY FONT] (Seeded: Plus Jakarta Sans)",
-        bodyFont: "[VERIFY ND1 BODY FONT] (Seeded: Inter)",
-        sampleLine: "ND1 — Grid discipline meets visual identity.",
-        note: "Replace with the exact display and body typefaces used inside your ND1 Behance boards.",
+        displayFont: "Unlisted",
+        bodyFont: "Unlisted",
+        sampleLine: "ZURIE",
+        note: "Typefaces and project typography are unverified.",
       },
-      deliverables: [
-        {
-          id: "nd1-mark",
-          caption:
-            "01 / Primary Mark & Construction Grid — Drop /public/behance/nd1-01.webp",
-          kind: "Logo",
-          placeholderNote: "Export primary mark board from Behance ND1 PROJECT",
-          aspect: "16/10",
-        },
-        {
-          id: "nd1-system",
-          caption:
-            "02 / Typography & Color System — Drop /public/behance/nd1-02.webp",
-          kind: "Identity Sheet",
-          placeholderNote:
-            "Export identity rules & type hierarchy sheet from Behance",
-          aspect: "4/3",
-        },
-        {
-          id: "nd1-application",
-          caption:
-            "03 / Real-World Application & Mockup — Drop /public/behance/nd1-03.webp",
-          kind: "Mockup",
-          placeholderNote:
-            "Export application / poster / collateral mockups from Behance",
-          aspect: "16/10",
-        },
-      ],
+      deliverables: [],
       credits: [
-        "Design & Direction: Autridge B. Morris",
-        "Client / Collaborators: [PASTE EXACT BEHANCE CREDITS — CONFIRM RIGHTS]",
+        "Behance profile owner: Autridge B. Morris; client and collaborator credits unverified.",
       ],
     },
   },
@@ -531,78 +505,39 @@ export class OrdersController {
     },
   },
   {
-    slug: "monrovia-art-project",
+    slug: "agri-tech-landing-page",
     index: "03",
-    title: "Monrovia Art Project (MAP)",
+    title: "Agri-Tech Landing Page",
     track: "Graphics",
-    year: "2026",
-    hook: "Brand identity architecture and launch visual system positioning a citywide public art movement in Liberia.",
+    year: "2023",
+    hook: "Welcome to the forefront of agricultural transformation",
     shortDescription:
-      "Visual identity package, color and typography systems, brand guidelines mini book, sponsorship deck, and campaign collateral for the Monrovia Art Project. [CONFIRM RIGHTS before publishing client visuals.]",
-    tags: ["Brand Identity", "Guidelines", "Campaign Design"],
-    tools: ["Adobe Illustrator", "Adobe Photoshop", "Figma"],
-    accentGradient: ["#4f2f20", "#233657"],
+      "A UI/UX design project in Autridge B. Morris’s Behance portfolio. Its detailed case study content and assets could not be retrieved, so no further design or outcome claims are included.",
+    tags: ["UI/UX Design", "Landing Page", "Agri-Tech"],
+    tools: [],
+    accentGradient: ["#245343", "#9c7840"],
     rightsStatus: "[CONFIRM RIGHTS]",
+    externalUrl:
+      "https://www.behance.net/gallery/177533047/Agri-Tech-Landing-Page",
     graphics: {
       brief:
-        "Position the Monrovia Art Project as a credible cultural institution ahead of physical mural implementation—requiring cohesive identity, sponsor-ready materials, and repeatable social templates.",
+        "Project brief unavailable; Behance project page could not be retrieved.",
       concept:
-        "[CONFIRM RIGHTS & ADD VISUAL RATIONALE — Summarize the logo structure, cultural references, and color hierarchy developed for MAP.]",
+        "Visual concept unavailable; no visual details have been inferred.",
       process:
-        "Structured as a focused 14-day identity sprint (primary/secondary marks, HEX/RGB/CMYK palette, typography rules, 10–15 page mini brand book) followed by launch campaign graphics, sponsor flyers, and media kit templates.",
+        "Process details unavailable; Behance project page could not be retrieved.",
       outcome:
-        "[CONFIRM RIGHTS — Add launch status or approved deliverables summary once cleared with project stakeholders.]",
-      palette: [
-        {
-          name: "Terracotta Ink [REPLACE]",
-          hex: "#9E4B2E",
-          role: "Cultural Accent",
-        },
-        {
-          name: "Deep Slate [REPLACE]",
-          hex: "#1B2536",
-          role: "Institutional Base",
-        },
-        {
-          name: "Warm Sand [REPLACE]",
-          hex: "#E4C590",
-          role: "Secondary Highlight",
-        },
-        {
-          name: "Chalk White [REPLACE]",
-          hex: "#F6F4EF",
-          role: "Editorial Background",
-        },
-      ],
+        "Outcome and deliverables unavailable; Behance project page could not be retrieved.",
+      palette: [],
       typeSpecimen: {
-        displayFont: "[INSERT MAP HEADING FONT]",
-        bodyFont: "[INSERT MAP BODY FONT]",
-        sampleLine: "Monrovia Art Project — Public culture, built to last.",
-        note: "Update with the exact heading, body, and digital fonts defined in the MAP Brand Guidelines.",
+        displayFont: "Unlisted",
+        bodyFont: "Unlisted",
+        sampleLine: "Agri-Tech Landing Page",
+        note: "Typefaces and project typography are unverified.",
       },
-      deliverables: [
-        {
-          id: "map-identity",
-          caption:
-            "01 / Primary, Secondary & Icon Mark System [CONFIRM RIGHTS]",
-          kind: "Logo",
-          placeholderNote:
-            "Drop approved MAP logo sheet in /public/behance/map-01.webp",
-          aspect: "16/10",
-        },
-        {
-          id: "map-book",
-          caption:
-            "02 / Brand Guidelines Mini Book & Campaign Posters [CONFIRM RIGHTS]",
-          kind: "Brand Guidelines",
-          placeholderNote:
-            "Drop approved guidelines spreads in /public/behance/map-02.webp",
-          aspect: "4/3",
-        },
-      ],
+      deliverables: [],
       credits: [
-        "Graphic & Brand Design: Autridge B. Morris",
-        "Organization: Monrovia Art Project [CONFIRM RIGHTS & CREDITS]",
+        "Behance profile owner: Autridge B. Morris; client and collaborator credits unverified.",
       ],
     },
   },
@@ -677,46 +612,40 @@ export class OrdersController {
     },
   },
   {
-    slug: "brand-identity-archive",
+    slug: "fresh-farm-branding",
     index: "05",
-    title: "[PROJECT TITLE: Behance Identity #2]",
+    title: "Fresh Farm Branding",
     track: "Graphics",
-    year: "[YEAR]",
-    hook: "[PLACEHOLDER — Add a second Behance logo, poster, or visual identity case study from behance.net/autridgemorris.]",
+    year: "Unlisted",
+    hook: "A Behance project by Autridge B. Morris.",
     shortDescription:
-      "Additional Graphics-track slot wired into the ND1 case-study template so your portfolio balances branding depth alongside engineering work.",
-    tags: ["Logo Design", "Poster", "Visual System"],
-    tools: ["Adobe Illustrator", "Adobe Photoshop"],
-    accentGradient: ["#3a204a", "#1b3557"],
-    rightsStatus: "[PLACEHOLDER]",
-    externalUrl: "https://www.behance.net/autridgemorris",
+      "Fresh Farm Branding is listed in Autridge B. Morris’s Behance profile. The project page was not readable through the available web access, so its brief, visuals, process, and outcome remain unverified.",
+    tags: ["Branding", "Behance Project"],
+    tools: [],
+    accentGradient: ["#356243", "#b18a46"],
+    rightsStatus: "[CONFIRM RIGHTS]",
+    externalUrl:
+      "https://www.behance.net/gallery/176866933/Fresh-Farm-Branding",
     graphics: {
-      brief: "[PLACEHOLDER — Paste project brief from Behance.]",
-      concept: "[PLACEHOLDER — Paste design direction and mark concept.]",
-      process: "[PLACEHOLDER — Paste process notes.]",
-      outcome: "[PLACEHOLDER — Paste deliverables and outcome.]",
-      palette: [
-        { name: "Swatch 01 [SAMPLE]", hex: "#23293A", role: "Base" },
-        { name: "Swatch 02 [SAMPLE]", hex: "#6F8DE8", role: "Accent" },
-        { name: "Swatch 03 [SAMPLE]", hex: "#ECEFF5", role: "Surface" },
-      ],
+      brief:
+        "Project brief unavailable; Behance project page could not be retrieved.",
+      concept:
+        "Visual concept unavailable; no visual details have been inferred.",
+      process:
+        "Process details unavailable; Behance project page could not be retrieved.",
+      outcome:
+        "Outcome and deliverables unavailable; Behance project page could not be retrieved.",
+      palette: [],
       typeSpecimen: {
-        displayFont: "[FONT NAME]",
-        bodyFont: "[FONT NAME]",
-        sampleLine: "[SAMPLE SPECIMEN LINE]",
-        note: "Update once exported from Behance.",
+        displayFont: "Unlisted",
+        bodyFont: "Unlisted",
+        sampleLine: "Fresh Farm Branding",
+        note: "Typefaces and project typography are unverified.",
       },
-      deliverables: [
-        {
-          id: "g2-board",
-          caption:
-            "01 / Primary Presentation Board — Drop /public/behance/project-05.webp",
-          kind: "Poster",
-          placeholderNote: "Export board from Behance profile",
-          aspect: "4/3",
-        },
+      deliverables: [],
+      credits: [
+        "Behance profile owner: Autridge B. Morris; client and collaborator credits unverified.",
       ],
-      credits: ["Design: Autridge B. Morris", "Client: [CONFIRM RIGHTS]"],
     },
   },
   {
@@ -787,77 +716,179 @@ export class OrdersController {
 
 export const TIMELINE_ENTRIES: TimelineEntry[] = [
   {
-    id: "current-independent",
-    dateTime: "2026-01",
-    displayDate: "2026 — Present",
-    title: "Independent Backend Engineer & Graphic Designer",
-    organization: "Independent Practice · [ADD CURRENT EMPLOYER IF APPLICABLE]",
-    location: "Kigali, Rwanda · Remote",
-    track: "Hybrid",
+    id: "the-gym-rwanda-phase-2",
+    dateTime: "2026-10",
+    displayDate: "Oct 2026 — Present",
+    title: "Software Engineering Trainee/Coach (Phase 2)",
+    organization: "The Gym Rwanda",
+    location: "Kigali, Rwanda",
+    track: "Programming",
     summary:
-      "Building NestJS, Node.js, and Java backend systems alongside brand identities, visual systems, and web platforms for organizations and cultural initiatives.",
+      "Advanced specialized software engineering training focused on full-stack application architecture, microservices, and production readiness.",
     highlights: [
-      "Brand identity sprint & collateral system for Monrovia Art Project [CONFIRM RIGHTS]",
-      "Web engineering & migration work for NWA Second Stage Transition [CONFIRM RIGHTS]",
-      "Ongoing dual-track practice uniting visual craft with backend engineering",
+      "Deepening backend engineering in Java, Spring Boot, and NestJS",
+      "Collaborating on team code architecture, automated testing pipelines, and technical design specs",
+      "Mentoring junior trainees on JavaScript/TypeScript, React, and Node.js",
     ],
     inProgress: true,
   },
   {
-    id: "ulk-kigali",
+    id: "nwa-second-stage",
+    dateTime: "2026-11",
+    displayDate: "Nov 2026",
+    title: "Full-Stack Web Developer (Contract)",
+    organization: "NWA Second Stage Transition",
+    location: "Remote (Arkansas, US)",
+    track: "Programming",
+    summary:
+      "Architected, migrated, and deployed a full-stack nonprofit web application with online payments and custom email routing.",
+    highlights: [
+      "Deployed production platform (nwasecondstagetransition.org) on Vercel with an Express serverless API and MongoDB",
+      "Integrated Stripe Checkout and automated Gmail SMTP notifications",
+      "Managed HostGator DNS/nameserver migration and custom organization email setup",
+    ],
+  },
+  {
+    id: "the-gym-rwanda-phase-1",
+    dateTime: "2026-07",
+    displayDate: "Jul 2025 — Oct 2, 2026",
+    title: "Software Engineering Trainee (Phase 1)",
+    organization: "The Gym Rwanda · ULK Cohort",
+    location: "Kigali, Rwanda",
+    track: "Programming",
+    summary:
+      "Completed foundational software engineering training focused on full-stack development, JavaScript/TypeScript with framework like React, and backend architecture with NestJS and Node.js.",
+    highlights: [
+      "Co-built the MoniShare car-sharing backend with TypeScript, PostgreSQL, and Docker",
+      "Engineered transactional booking CRUD endpoints, error handling, and admin role-based user management",
+      "Shipped through GitHub pull request reviews, senior coach evaluations, and automated CI test-and-build pipelines",
+    ],
+  },
+  {
+    id: "oseas-hackathon",
+    dateTime: "2026-09",
+    displayDate: "Sep — Oct 2026",
+    title: "Open Source Hackathon Engineer",
+    organization: "OSEAS Hackathon · EnAccess MicroPowerManager",
+    location: "Kigali, Rwanda",
+    track: "Programming",
+    summary:
+      "Built an open-source WhatsApp notification channel plugin for MicroPowerManager during the 2026 Open Source in Energy Access Symposium Hackathon.",
+    highlights: [
+      "Implemented secure webhook handling, delivery tracking, and message history workflows",
+      "Collaborated on plugin architecture, PR reviews, and integration documentation for operators",
+      "Attended the Open Source Kigali workshop at the Digital Transformation Center (Jul 2026)",
+    ],
+  },
+  {
+    id: "politely-handled",
+    dateTime: "2026-05",
+    displayDate: "May — Oct 2026",
+    title: "Full-Stack Developer",
+    organization: "Politely Handled LLC",
+    location: "Remote",
+    track: "Programming",
+    summary:
+      "Designed and launched an end-to-end appointment booking and deposit payment platform.",
+    highlights: [
+      "Built client and booking flows with React, TypeScript, Redux Toolkit, and Tailwind CSS on Hostinger",
+      "Wired Supabase Edge Functions with Stripe deposit checkout, Twilio SMS alerts, and Nodemailer confirmations",
+    ],
+  },
+  {
+    id: "flair-media",
+    dateTime: "2025-11",
+    displayDate: "Jan 2024 — Aug 2026",
+    title: "Creative Director & Co-Founder",
+    organization: "Flair Media Inc.",
+    location: "Monrovia, Liberia (Remote)",
+    track: "Graphics",
+    summary:
+      "Delivered visual identity systems, official brand guidelines, outdoor signage, and promotional marketing collateral for national institutions and commercial enterprises.",
+    highlights: [
+      "National Oil Company of Liberia (NOCAL): Complete brand identity system, visual guidelines, and outdoor signage print design",
+      "TipMe Liberia: Complete fintech branding package, visual identity assets, and campaign graphics",
+      "Liberia Standards Authority (LiSA): Complete institutional branding, logo system, and official visual standards",
+      "Radio Entertainment Limited: Social media flyers and event promotional campaign graphics",
+    ],
+  },
+  {
+    id: "drip-town",
+    dateTime: "2025-03",
+    displayDate: "Mar 2025 — Present",
+    title: "Founder & Brand Designer",
+    organization: "Drip Town (DRPTWN)",
+    location: "Kigali, Rwanda",
+    track: "Graphics",
+    summary:
+      'Building an independent streetwear label guided by the motto "Live your vibe. Wear your passion."',
+    highlights: [
+      "Created the DRPTWN brand identity, typography language, and visual asset system",
+      "Designed apparel lines spanning jerseys, t-shirts, and crop tops using Adobe Photoshop and Figma",
+    ],
+    inProgress: true,
+  },
+  {
+    id: "ulk-csse",
     dateTime: "2023-05",
-    displayDate: "2023 — [EXPECTED GRADUATION YEAR]",
-    title: "[DEGREE / PROGRAM NAME — VERIFY]",
+    displayDate: "May 2023 — Present",
+    title: "B.Sc. in Computer Science & Software Engineering (Year 4)",
     organization: "Kigali Independent University (ULK)",
     location: "Kigali, Rwanda",
     track: "Education",
     summary:
-      "Transferred higher-education studies to Kigali Independent University (ULK) in Kigali, Rwanda to continue academic growth in a focused environment.",
+      "Pursuing an undergraduate Software Engineering degree with focus on backend systems, usability engineering, and full-stack software architecture.",
     highlights: [
-      "Admitted May 2023 — update exact degree title, coursework, and graduation status in content.ts",
+      "Currently in Year 4 (2026/2027 academic year, CSSE Day program)",
+      "Focusing backend specialization on Java (21/25), Spring Boot, and NestJS alongside university coursework",
     ],
+    inProgress: true,
   },
   {
-    id: "behance-design-practice",
+    id: "independent-design-practice",
     dateTime: "2023-01",
-    displayDate: "[START YEAR] — Present",
-    title: "Graphic Designer — Branding, Logos & Visual Systems",
-    organization: "Behance Portfolio (behance.net/autridgemorris)",
+    displayDate: "2023 — Present",
+    title: "Graphic & UI/UX Designer",
+    organization: "Independent Practice · Behance (behance.net/autridgemorris)",
     location: "Monrovia & Kigali",
     track: "Graphics",
     summary:
-      "Designing logos, visual identities, website layouts, and marketing collateral—anchored by flagship studies such as ND1 PROJECT.",
+      "Designing visual identity systems, brand marks, packaging, and marketing collateral for private labels and consumer products.",
     highlights: [
-      "Published ND1 PROJECT and identity systems on Behance",
-      "Website layouts, logos, and campaign collateral for community and commercial clients",
+      "Published flagship visual identity case study ND1 PROJECT on Behance",
+      "Brand identity, packaging, and logo design for Zurie, Foster, and Vibez Vodka Energy Mix",
+      "Created high-conversion social media promotional flyers and print-ready digital assets",
     ],
   },
   {
-    id: "alx-cohort",
-    dateTime: "2022-08",
-    displayDate: "Aug 2022",
-    title: "ALX Cohort Participant",
-    organization: "ALX (August 2022 Cohort)",
+    id: "cyprus-international-university",
+    dateTime: "2021-10",
+    displayDate: "Oct 2021 — Sep 2022",
+    title: "Undergraduate Studies in Software Engineering",
+    organization: "Cyprus International University (CIU)",
+    location: "Nicosia, Northern Cyprus",
+    track: "Education",
+    summary:
+      "Studied foundational software engineering, algorithms, and computing fundamentals in an international academic setting.",
+    highlights: [
+      "Completed coursework in programming logic, algorithms, and computing foundations",
+      "Transitioned higher education studies to Kigali Independent University (ULK) in Rwanda in 2023",
+    ],
+  },
+  {
+    id: "st-michael-high-school",
+    dateTime: "2021-01",
+    displayDate: "Jan 2021",
+    title: "High School Diploma (Graduate)",
+    organization: "St. Michael Catholic High School",
     location: "Monrovia, Liberia",
     track: "Education",
     summary:
-      "Completed cohort foundations and collaborative engineering/leadership training as part of the ALX August 2022 cohort in Monrovia.",
+      "Completed secondary education and graduated with a high school diploma.",
     highlights: [
-      "Update exact ALX track completion date or certificate details in content.ts",
+      "Graduated January 2021",
+      "Built core foundations in mathematics, science, and computing",
     ],
-  },
-  {
-    id: "placeholder-role",
-    dateTime: "2021-01",
-    displayDate: "[YYYY — YYYY]",
-    title: "[PLACEHOLDER: Earlier Role / Milestone]",
-    organization: "[EMPLOYER OR INSTITUTION]",
-    location: "[CITY, COUNTRY]",
-    track: "Programming",
-    summary:
-      "[PLACEHOLDER — Add any earlier engineering role, freelance milestone, or Cyprus university dates you want shown chronologically.]",
-    highlights: ["Remove or edit this entry in src/data/content.ts"],
-    isPlaceholder: true,
   },
 ];
 
@@ -867,6 +898,6 @@ export const ABOUT_COPY = {
   paragraphs: [
     "Most teams treat visual design and backend engineering as opposite ends of a hallway. In practice, both are exercises in structure: defining clear primitives, enforcing constraints, and removing noise until only what works remains.",
     "On the engineering side, my deepest strength is backend architecture—NestJS, Node.js, Express, and Java—paired with fluent TypeScript and JavaScript across full-stack React builds. On the design side, I build logos, visual identities, posters, and brand guidelines meant to survive real production.",
-    "[PLACEHOLDER — Paste your exact Behance bio or add personal background notes in src/data/content.ts once exported.]",
+    "On Behance, I share graphic design work from Kigali, Rwanda. My profile lists me as a Graphic Designer at Flair Media and available for freelance and full-time opportunities.",
   ],
 };

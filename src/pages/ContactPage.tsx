@@ -63,10 +63,9 @@ export const ContactPage: React.FC = () => {
                 </a>
               </li>
               <li>
-                <span className="index-marker">GitHub: {SITE_CONFIG.contact.github}</span>
-              </li>
-              <li>
-                <span className="index-marker">LinkedIn: {SITE_CONFIG.contact.linkedin}</span>
+                <a href={SITE_CONFIG.contact.linkedin} target="_blank" rel="noreferrer noopener">
+                  LinkedIn &nearr;
+                </a>
               </li>
             </ul>
           </GlassPanel>

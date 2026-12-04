@@ -1,276 +1,485 @@
-import React, { useRef } from 'react';
-import Timeline from '@mui/lab/Timeline';
-import TimelineItem from '@mui/lab/TimelineItem';
-import TimelineSeparator from '@mui/lab/TimelineSeparator';
-import TimelineConnector from '@mui/lab/TimelineConnector';
-import TimelineContent from '@mui/lab/TimelineContent';
-import TimelineDot from '@mui/lab/TimelineDot';
-import TimelineOppositeContent from '@mui/lab/TimelineOppositeContent';
-import { motion, useInView, useScroll, useSpring, useTransform } from 'motion/react';
-import { TIMELINE_ENTRIES, type TimelineEntry } from '../data/content';
-import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
-import { EASE_OUT_EXPO, SPRING_DOT, SPRING_TIMELINE_SPINE } from '../lib/motion';
-import { GlassPanel } from './GlassPanel';
-import { MetalSurface } from './MetalSurface';
-import styles from './ExperienceTimeline.module.css';
+import React, { useState, useEffect, useRef, useCallback } from "react";
+import { animate, remove, stagger } from "animejs";
+import { TIMELINE_ENTRIES, type TimelineEntry } from "../data/content";
+import { GlassPanel } from "./GlassPanel";
+import { MetalSurface } from "./MetalSurface";
+import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
+import styles from "./ExperienceTimeline.module.css";
 
-interface TimelineRowProps {
-  entry: TimelineEntry;
-  isLast: boolean;
-  index: number;
-  total: number;
-}
-
-const TimelineRow: React.FC<TimelineRowProps> = ({ entry, isLast, index, total }) => {
-  const cardRef = useRef<HTMLDivElement | null>(null);
-  const rowRef = useRef<HTMLLIElement | null>(null);
-  const reducedMotion = usePrefersReducedMotion();
-
-  // Trigger milestone entrance once reached, and track live reading focus band
-  const hasReached = useInView(rowRef, { once: true, margin: '0px 0px -12% 0px' });
-  const isInFocus = useInView(rowRef, { margin: '-18% 0px -28% 0px' });
-
-  // Continuous scroll progress across this individual row
-  const { scrollYProgress } = useScroll({
-    target: rowRef,
-    offset: ['start 82%', 'end 52%'],
-  });
-
-  // Smooth spring-damped progress beam that draws the spine downward segment by segment
-  const segmentScaleY = useSpring(scrollYProgress, SPRING_TIMELINE_SPINE);
-
-  // Subtle 3-layer spatial parallax (strictly transform, GPU-composited)
-  const { scrollYProgress: parallaxProgress } = useScroll({
-    target: rowRef,
-    offset: ['start end', 'end start'],
-  });
-  const cardY = useTransform(parallaxProgress, [0, 1], [18, -18]);
-  const dotY = useTransform(parallaxProgress, [0, 1], [-8, 8]);
-  const dateY = useTransform(parallaxProgress, [0, 1], [8, -8]);
-
-  const indexLabel = `${String(index + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
-  const dotActive = Boolean(entry.inProgress) || isInFocus;
-
-  return (
-    <TimelineItem
-      ref={rowRef as React.Ref<HTMLLIElement>}
-      className={styles.item}
-      sx={{ '&::before': { display: 'none' } }}
-    >
-      {/* Left Column: Chronological <time> + subtle horizontal glide & parallax */}
-      <TimelineOppositeContent className={styles.opposite}>
-        <motion.div
-          className={styles.oppositeInner}
-          initial={reducedMotion ? false : { opacity: 0, x: -16 }}
-          animate={
-            reducedMotion || hasReached
-              ? { opacity: 1, x: 0 }
-              : { opacity: 0, x: -16 }
-          }
-          transition={{ duration: 0.65, ease: EASE_OUT_EXPO, delay: 0.04 }}
-          style={reducedMotion ? undefined : { y: dateY }}
-        >
-          <time
-            dateTime={entry.dateTime}
-            className={`${styles.timeTag} ${!dotActive && !hasReached ? styles.timeTagMuted : ''}`}
-          >
-            {entry.displayDate}
-          </time>
-          <span className={styles.location}>{entry.location}</span>
-          <span className={styles.depthIndex}>{indexLabel}</span>
-        </motion.div>
-      </TimelineOppositeContent>
-
-      {/* Center Spine: MetalFX Dot Ignition + Scroll-Drawn Segment Beam */}
-      <TimelineSeparator className={styles.separator}>
-        <motion.div
-          className={styles.dotWrap}
-          initial={reducedMotion ? false : { scale: 0.78, opacity: 0.45 }}
-          animate={
-            reducedMotion || hasReached
-              ? { scale: dotActive ? 1.06 : 1, opacity: 1 }
-              : { scale: 0.78, opacity: 0.45 }
-          }
-          transition={SPRING_DOT}
-          style={reducedMotion ? undefined : { y: dotY }}
-        >
-          <MetalSurface
-            variant="circle"
-            strength={entry.inProgress ? 1.35 : isInFocus ? 1.15 : 0.85}
-            neighborRefs={[cardRef]}
-            alwaysReflect={dotActive}
-            sheenOrigin={{ x: '4%', y: '28%' }}
-          >
-            <TimelineDot
-              aria-label={entry.inProgress ? 'In progress milestone' : 'Completed milestone'}
-              className={[
-                styles.dotHost,
-                entry.inProgress ? styles.dotInProgress : '',
-                hasReached && !entry.inProgress ? styles.dotReached : '',
-              ]
-                .filter(Boolean)
-                .join(' ')}
-              sx={{
-                boxShadow: 'none',
-                margin: 0,
-                padding: 0,
-              }}
-            >
-              {entry.inProgress ? (
-                <>
-                  <span className={`${styles.pulseRing} timeline-pulse-ring`} aria-hidden="true" />
-                  <span className={`${styles.spinnerArc} timeline-spinner-ring`} aria-hidden="true" />
-                  <span className="sr-only">In progress</span>
-                </>
-              ) : (
-                <span className="sr-only">Completed</span>
-              )}
-            </TimelineDot>
-          </MetalSurface>
-        </motion.div>
-
-        {/* Connector stops cleanly at the last dot; fills smoothly as scroll deepens */}
-        {!isLast && (
-          <TimelineConnector className={styles.connector}>
-            <motion.span
-              aria-hidden="true"
-              className={styles.connectorFill}
-              style={reducedMotion ? { scaleY: 1 } : { scaleY: segmentScaleY }}
-            />
-          </TimelineConnector>
-        )}
-      </TimelineSeparator>
-
-      {/* Right Column: Milestone Card with directional reveal, parallax & staggered bullets */}
-      <TimelineContent className={styles.contentCol}>
-        <motion.div
-          initial={reducedMotion ? false : { opacity: 0, x: 22, y: 16, scale: 0.985 }}
-          animate={
-            reducedMotion || hasReached
-              ? { opacity: 1, x: 0, y: 0, scale: 1 }
-              : { opacity: 0, x: 22, y: 16, scale: 0.985 }
-          }
-          transition={{ duration: 0.72, ease: EASE_OUT_EXPO, delay: 0.06 }}
-          style={reducedMotion ? undefined : { y: cardY }}
-        >
-          <GlassPanel
-            innerRef={cardRef}
-            as="article"
-            elevation={isInFocus ? 'elevated' : 'base'}
-            scrim
-            className={`${styles.card} ${isInFocus ? styles.cardFocused : ''}`}
-          >
-            <div className={styles.mobileTime}>
-              <time dateTime={entry.dateTime} className={styles.timeTag}>
-                {entry.displayDate}
-              </time>
-              <span className={styles.location}>· {entry.location}</span>
-            </div>
-
-            <div className={styles.cardHeader}>
-              <span className="index-marker">({String(index + 1).padStart(2, '0')})</span>
-              <span className={styles.trackTag}>{entry.track}</span>
-              {entry.inProgress && (
-                <span className={styles.inProgressPill}>
-                  <span className={styles.inProgressDot} aria-hidden="true" />
-                  In progress
-                </span>
-              )}
-              {entry.isPlaceholder && (
-                <span className="index-marker" style={{ color: 'var(--accent-warm)' }}>
-                  [PLACEHOLDER]
-                </span>
-              )}
-            </div>
-
-            <h3 className={styles.title}>{entry.title}</h3>
-            <p className={styles.org}>{entry.organization}</p>
-            <p className={styles.summary}>{entry.summary}</p>
-
-            <ul className={styles.highlights}>
-              {entry.highlights.map((bullet, bIdx) => (
-                <motion.li
-                  key={bullet}
-                  className={styles.highlightItem}
-                  initial={reducedMotion ? false : { opacity: 0, x: 10 }}
-                  animate={
-                    reducedMotion || hasReached
-                      ? { opacity: 1, x: 0 }
-                      : { opacity: 0, x: 10 }
-                  }
-                  transition={{
-                    duration: 0.5,
-                    ease: EASE_OUT_EXPO,
-                    delay: 0.14 + bIdx * 0.07,
-                  }}
-                >
-                  {bullet}
-                </motion.li>
-              ))}
-            </ul>
-          </GlassPanel>
-        </motion.div>
-      </TimelineContent>
-    </TimelineItem>
-  );
+const TRACK_CONFIG: Record<
+  string,
+  { label: string; lineClass: string; dotClass: string }
+> = {
+  Programming: {
+    label: "Backend & APIs",
+    lineClass: styles.lineProgramming ?? "",
+    dotClass: styles.dotProgramming ?? "",
+  },
+  Graphics: {
+    label: "Brand & Identity",
+    lineClass: styles.lineGraphics ?? "",
+    dotClass: styles.dotGraphics ?? "",
+  },
+  Education: {
+    label: "Academic & Foundation",
+    lineClass: styles.lineEducation ?? "",
+    dotClass: styles.dotEducation ?? "",
+  },
 };
 
-export interface ExperienceTimelineProps {
-  entries?: TimelineEntry[];
+function getStationBadgeLabel(entry: TimelineEntry): {
+  dateStr: string;
+  stationName: string;
+} {
+  const datePart = entry.dateTime; // e.g. "2026-10"
+  const year = datePart.slice(0, 4);
+  const month = datePart.length >= 7 ? datePart.slice(5, 7) : "";
+  const monthNames: Record<string, string> = {
+    "01": "Jan",
+    "02": "Feb",
+    "03": "Mar",
+    "04": "Apr",
+    "05": "May",
+    "06": "Jun",
+    "07": "Jul",
+    "08": "Aug",
+    "09": "Sep",
+    "10": "Oct",
+    "11": "Nov",
+    "12": "Dec",
+  };
+  const shortYear = "'" + year.slice(2);
+  const dateStr = month ? `${monthNames[month]} ${shortYear}` : year;
+
+  const idMap: Record<string, string> = {
+    "the-gym-rwanda-phase-2": "The Gym II",
+    "nwa-second-stage": "NWA",
+    "the-gym-rwanda-phase-1": "The Gym I",
+    "oseas-hackathon": "OSEAS",
+    "politely-handled": "Politely Handled",
+    "flair-media": "Flair Media",
+    "drip-town": "Drip Town",
+    "ulk-csse": "ULK",
+    "independent-design-practice": "Independent",
+    "cyprus-international-university": "Cyprus Int'l",
+    "st-michael-high-school": "St. Michael",
+  };
+
+  const stationName =
+    idMap[entry.id] ||
+    entry.organization.split("·")[0]?.split("(")[0]?.trim() ||
+    entry.organization;
+  return { dateStr, stationName };
 }
 
-export const ExperienceTimeline: React.FC<ExperienceTimelineProps> = ({
-  entries = TIMELINE_ENTRIES,
-}) => {
-  const containerRef = useRef<HTMLDivElement | null>(null);
+export const ExperienceTimeline: React.FC = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeEntry: TimelineEntry | undefined =
+    TIMELINE_ENTRIES[activeIndex] ?? TIMELINE_ENTRIES[0];
   const reducedMotion = usePrefersReducedMotion();
 
-  // Overall timeline depth progress bar (scales cleanly regardless of how deep the CV grows)
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start 75%', 'end 65%'],
-  });
-  const totalDepthScaleX = useSpring(scrollYProgress, SPRING_TIMELINE_SPINE);
-  const ambientY = useTransform(scrollYProgress, [0, 1], [-28, 28]);
+  const spineTrackRef = useRef<SVGSVGElement | null>(null);
+  const pulseLineRef = useRef<SVGLineElement | null>(null);
+  const stationRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const ribbonStationRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const highlightsRef = useRef<HTMLUListElement | null>(null);
+  const touchStartX = useRef<number | null>(null);
+
+  // Synchronize desktop SVG vertical circuit trace
+  const updateCircuitLine = useCallback(() => {
+    if (!pulseLineRef.current || !spineTrackRef.current) return;
+    if (window.innerWidth <= 860) return;
+
+    const currentBtn = stationRefs.current[activeIndex];
+    const firstBtn = stationRefs.current[0];
+    if (!currentBtn || !firstBtn) return;
+
+    const svgRect = spineTrackRef.current.getBoundingClientRect();
+    const btnRect = currentBtn.getBoundingClientRect();
+    const targetY = btnRect.top + btnRect.height / 2 - svgRect.top;
+
+    if (reducedMotion) {
+      pulseLineRef.current.setAttribute("y2", String(targetY));
+      return;
+    }
+
+    remove(pulseLineRef.current);
+    animate(pulseLineRef.current, {
+      y2: targetY,
+      duration: 520,
+      ease: "outExpo",
+    });
+  }, [activeIndex, reducedMotion]);
+
+  // Handle station selection with auto-centering on mobile badge ribbon
+  const selectStation = useCallback((idx: number) => {
+    setActiveIndex(idx);
+
+    if (typeof window !== "undefined" && window.innerWidth <= 860) {
+      ribbonStationRefs.current[idx]?.scrollIntoView({
+        behavior: "smooth",
+        inline: "center",
+        block: "nearest",
+      });
+
+      window.setTimeout(() => {
+        stageRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest",
+        });
+      }, 50);
+    }
+  }, []);
+
+  useEffect(() => {
+    updateCircuitLine();
+
+    if (reducedMotion) return;
+
+    const targetNode = stationRefs.current[activeIndex]?.querySelector(
+      `.${styles.nodeMarker}`,
+    );
+    if (targetNode) {
+      animate(targetNode, {
+        scale: [1, 1.45, 1.15],
+        duration: 400,
+        ease: "outBack",
+      });
+    }
+
+    if (stageRef.current) {
+      remove(stageRef.current);
+      animate(stageRef.current, {
+        translateY: [16, 0],
+        opacity: [0.35, 1],
+        scale: [0.985, 1],
+        duration: 400,
+        ease: "outExpo",
+      });
+    }
+
+    if (highlightsRef.current) {
+      const items = highlightsRef.current.querySelectorAll("li");
+      remove(items);
+      animate(items, {
+        translateX: [-10, 0],
+        opacity: [0, 1],
+        delay: stagger(60, { start: 80 }),
+        duration: 360,
+        ease: "outQuad",
+      });
+    }
+  }, [activeIndex, reducedMotion, updateCircuitLine]);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const touchEndX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const deltaX = touchEndX - touchStartX.current;
+
+    if (Math.abs(deltaX) > 45) {
+      if (deltaX < 0 && activeIndex < TIMELINE_ENTRIES.length - 1) {
+        selectStation(activeIndex + 1);
+      } else if (deltaX > 0 && activeIndex > 0) {
+        selectStation(activeIndex - 1);
+      }
+    }
+    touchStartX.current = null;
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+      e.preventDefault();
+      selectStation(
+        activeIndex < TIMELINE_ENTRIES.length - 1 ? activeIndex + 1 : 0,
+      );
+    } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      selectStation(
+        activeIndex > 0 ? activeIndex - 1 : TIMELINE_ENTRIES.length - 1,
+      );
+    }
+  };
+
+  if (!activeEntry) return null;
 
   return (
-    <div ref={containerRef} className={styles.wrap}>
-      <motion.div
-        aria-hidden="true"
-        className={styles.ambientBeam}
-        style={reducedMotion ? undefined : { y: ambientY }}
-      />
-
-      <div className={styles.depthHeader} aria-hidden="true">
-        <span>TIMELINE // {entries.length} MILESTONES</span>
-        <span className={styles.depthProgressWrap}>
-          <span>SCROLL DEPTH</span>
-          <span className={styles.depthBarTrack}>
-            <motion.span
-              className={styles.depthBarFill}
-              style={{
-                display: 'block',
-                scaleX: reducedMotion ? 1 : totalDepthScaleX,
-              }}
-            />
+    <div className={styles.metroWrapper} onKeyDown={handleKeyDown}>
+      {/* Top Station Headbar */}
+      <div className={styles.metroHeader}>
+        <div className={styles.headerLeft}>
+          <span className={styles.headerDot} aria-hidden="true" />
+          <span className={styles.headerCode}>
+            TRANSIT_CV // {TIMELINE_ENTRIES.length} STATIONS
           </span>
-        </span>
+        </div>
+        <div className={styles.headerRight}>
+          <span className={styles.stationCounter}>
+            STATION {String(activeIndex + 1).padStart(2, "0")} /{" "}
+            {String(TIMELINE_ENTRIES.length).padStart(2, "0")}
+          </span>
+          <div className={styles.stepControls}>
+            <button
+              type="button"
+              className={styles.stepBtn}
+              onClick={() => selectStation(Math.max(0, activeIndex - 1))}
+              disabled={activeIndex === 0}
+              aria-label="Previous station"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              className={styles.stepBtn}
+              onClick={() =>
+                selectStation(
+                  Math.min(TIMELINE_ENTRIES.length - 1, activeIndex + 1),
+                )
+              }
+              disabled={activeIndex === TIMELINE_ENTRIES.length - 1}
+              aria-label="Next station"
+            >
+              →
+            </button>
+          </div>
+        </div>
       </div>
 
-      <Timeline
-        aria-label="Career and education timeline"
-        className={styles.muiList}
+      {/* HORIZONTAL TRANSIT BADGE STRIP */}
+      <div
+        className={styles.badgeStripTrack}
+        role="region"
+        aria-label="Transit Subway Line"
       >
-        {entries.map((entry, idx) => (
-          <TimelineRow
-            key={entry.id}
-            entry={entry}
-            index={idx}
-            total={entries.length}
-            isLast={idx === entries.length - 1}
+        <div className={styles.subwayRailBar} aria-hidden="true">
+          <div
+            className={styles.subwayRailActiveBeam}
+            style={{
+              width: `${((activeIndex + 0.5) / TIMELINE_ENTRIES.length) * 100}%`,
+            }}
           />
-        ))}
-      </Timeline>
+        </div>
+
+        <div className={styles.badgeStripScroll}>
+          <ol className={styles.badgeStripList}>
+            {TIMELINE_ENTRIES.map((entry, idx) => {
+              const isActive = idx === activeIndex;
+              const { dateStr, stationName } = getStationBadgeLabel(entry);
+              const trackConfig = TRACK_CONFIG[entry.track] || {
+                label: entry.track,
+                lineClass: "",
+                dotClass: "",
+              };
+
+              return (
+                <li key={entry.id} className={styles.badgeStationItem}>
+                  <button
+                    ref={(el) => {
+                      ribbonStationRefs.current[idx] = el;
+                    }}
+                    type="button"
+                    className={`${styles.metroBadge} ${isActive ? styles.metroBadgeActive : ""}`}
+                    onClick={() => selectStation(idx)}
+                    aria-current={isActive ? "step" : undefined}
+                    aria-label={`Station ${idx + 1}: ${stationName}, ${entry.displayDate}`}
+                  >
+                    <span
+                      className={`${styles.badgeDot} ${trackConfig.dotClass} ${
+                        entry.inProgress ? styles.badgeDotPulse : ""
+                      }`}
+                      aria-hidden="true"
+                    >
+                      ●
+                    </span>
+                    <span className={styles.badgeTimeText}>{dateStr}:</span>
+                    <span className={styles.badgeStationName}>
+                      {stationName}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </div>
+
+      <div className={styles.metroGrid}>
+        {/* Desktop Left Rail: Vertical Subway Line */}
+        <nav className={styles.spineRail} aria-label="Desktop Station Spine">
+          <svg
+            className={styles.spineSvg}
+            ref={spineTrackRef}
+            aria-hidden="true"
+          >
+            <line
+              x1="20"
+              y1="24"
+              x2="20"
+              y2="100%"
+              className={styles.spineTrackMuted}
+            />
+            <line
+              x1="20"
+              y1="24"
+              x2="20"
+              y2="24"
+              ref={pulseLineRef}
+              className={styles.spinePulseActive}
+            />
+          </svg>
+
+          <ol className={styles.stationList}>
+            {TIMELINE_ENTRIES.map((entry, idx) => {
+              const isActive = idx === activeIndex;
+              const trackConfig = TRACK_CONFIG[entry.track] || {
+                label: entry.track,
+                lineClass: "",
+                dotClass: "",
+              };
+
+              return (
+                <li key={entry.id} className={styles.stationItem}>
+                  <button
+                    ref={(el) => {
+                      stationRefs.current[idx] = el;
+                    }}
+                    type="button"
+                    className={`${styles.stationBtn} ${isActive ? styles.stationBtnActive : ""}`}
+                    onClick={() => selectStation(idx)}
+                    aria-current={isActive ? "step" : undefined}
+                  >
+                    <div className={styles.nodeHolder}>
+                      {entry.inProgress ? (
+                        <div className={styles.inProgressRing}>
+                          <span
+                            className={`${styles.nodeMarker} ${trackConfig.dotClass}`}
+                          />
+                        </div>
+                      ) : (
+                        <span
+                          className={`${styles.nodeMarker} ${trackConfig.dotClass}`}
+                        />
+                      )}
+                    </div>
+
+                    <div className={styles.stationMeta}>
+                      <div className={styles.stationMetaTop}>
+                        <time
+                          className={styles.stationYear}
+                          dateTime={entry.dateTime}
+                        >
+                          {entry.displayDate.split("—")[0]?.trim()}
+                        </time>
+                        <span
+                          className={`${styles.miniTrackBadge} ${trackConfig.lineClass}`}
+                        >
+                          {entry.track.slice(0, 4).toUpperCase()}
+                        </span>
+                      </div>
+                      <span className={styles.stationTitle}>{entry.title}</span>
+                      <span className={styles.stationOrg}>
+                        {entry.organization.split("·")[0]?.trim()}
+                      </span>
+                    </div>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
+
+        {/* Right Column: Focal Glass Display Stage */}
+        <div
+          className={styles.stageCol}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
+          <GlassPanel className={styles.stageCard} scrim>
+            <div ref={stageRef} className={styles.stageInner}>
+              <div className={styles.stageTop}>
+                <div className={styles.stageIdentity}>
+                  <div className={styles.stageBadgeRow}>
+                    <span
+                      className={`${styles.stageTrackPill} ${TRACK_CONFIG[activeEntry.track]?.lineClass}`}
+                    >
+                      {activeEntry.track.toUpperCase()}
+                    </span>
+                    {activeEntry.inProgress && (
+                      <MetalSurface variant="button" strength={0.8}>
+                        <span className={styles.liveTag}>
+                          <span className={styles.liveDot} aria-hidden="true" />
+                          IN PROGRESS
+                        </span>
+                      </MetalSurface>
+                    )}
+                  </div>
+                  <h3 className={styles.entryTitle}>{activeEntry.title}</h3>
+                  <div className={styles.orgLocationRow}>
+                    <span className={styles.orgName}>
+                      {activeEntry.organization}
+                    </span>
+                    <span className={styles.bulletSep} aria-hidden="true">
+                      ·
+                    </span>
+                    <span className={styles.locName}>
+                      {activeEntry.location}
+                    </span>
+                  </div>
+                </div>
+
+                <div className={styles.dateBadge}>
+                  <span className={styles.dateLabel}>TIMEFRAME</span>
+                  <time
+                    className={styles.dateValue}
+                    dateTime={activeEntry.dateTime}
+                  >
+                    {activeEntry.displayDate}
+                  </time>
+                </div>
+              </div>
+
+              <p className={styles.summaryText}>{activeEntry.summary}</p>
+
+              <div className={styles.highlightsBox}>
+                <span className={styles.highlightsTitle}>
+                  KEY DELIVERABLES & IMPACT
+                </span>
+                <ul ref={highlightsRef} className={styles.highlightsList}>
+                  {activeEntry.highlights.map((item, i) => (
+                    <li key={i} className={styles.highlightItem}>
+                      <span
+                        className={styles.highlightBullet}
+                        aria-hidden="true"
+                      >
+                        ▹
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className={styles.stageFooter}>
+                <span className={styles.footerHint}>
+                  <span className={styles.desktopHint}>
+                    Press ↑ / ↓ or click any station to jump
+                  </span>
+                  <span className={styles.mobileHint}>
+                    Swipe card left / right to browse
+                  </span>
+                </span>
+                <span className={styles.stationIndexTag}>
+                  INDEX {String(activeIndex + 1).padStart(2, "0")} OF {TIMELINE_ENTRIES.length}
+                </span>
+              </div>
+            </div>
+          </GlassPanel>
+        </div>
+      </div>
     </div>
   );
 };

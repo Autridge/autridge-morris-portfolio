@@ -1,11 +1,11 @@
 {
   "projects": [
     {
-      "slug": "nd1-project",
-      "behanceUrl": "https://www.behance.net/gallery/259077491/ND1-PROJECT",
-      "title": "ND1 PROJECT",
-      "year": "[YEAR]",
-      "hook": "[PASTE 1-LINE HOOK FROM BEHANCE]",
+      "slug": "Agri-Tech Landing Page",
+      "behanceUrl": "https://www.behance.net/gallery/177533047/Agri-Tech-Landing-Page",
+      "title": "Agri-Tech Landing Page",
+      "year": "2023",
+      "hook": "Welcome to the forefront of agricultural transformation",
       "brief": "[PASTE BRIEF / PROBLEM STATEMENT]",
       "concept": "[PASTE CONCEPT & VISUAL DIRECTION]",
       "process": "[PASTE PROCESS NOTES]",
@@ -15,9 +15,9 @@
       "paletteHexes": ["#1C2230", "#4A6FA5", "#C9A25E", "#F4F2EE"],
       "typefaces": ["[DISPLAY FONT]", "[BODY FONT]"],
       "images": [
-        "/behance/nd1-cover.webp",
-        "/behance/nd1-01.webp",
-        "/behance/nd1-02.webp"
+        "/behance/agri-tech-cover.webp",
+        "/behance/agri-tech-01.webp",
+        "/behance/agri-tech-02.webp"
       ]
     }
   ]
