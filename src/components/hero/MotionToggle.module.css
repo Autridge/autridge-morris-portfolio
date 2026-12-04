@@ -1,0 +1,47 @@
+.button {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--hairline);
+  border-radius: 50%;
+  background: var(--glass-bg-subtle);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.button:hover, .button:focus-visible {
+  color: var(--ink-primary);
+  background: var(--glass-bg-elevated);
+  border-color: var(--glass-border-strong);
+}
+
+.button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.button svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.button svg path:last-child { fill: currentColor; }
+
+.tooltip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  width: max-content;
+  max-width: 190px;
+  padding: .38rem .55rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  background: var(--surface-fallback-elevated);
+  color: var(--ink-primary);
+  font: 500 .65rem var(--font-mono);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(3px);
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.button:hover .tooltip, .button:focus-visible .tooltip { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-transparency: reduce) { .button { background: var(--surface-fallback); } }
+@media (prefers-reduced-motion: reduce) { .button, .tooltip { transition: none; } }

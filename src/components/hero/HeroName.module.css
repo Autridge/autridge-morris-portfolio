@@ -1,0 +1,92 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap");
+
+.name {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: max-content;
+  max-width: 100%;
+  contain: layout paint;
+  font-family: "Inter", var(--font-display), sans-serif;
+  font-size: clamp(3.5rem, 7.4vw, 7rem);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 0.94;
+  text-wrap: balance;
+  color: var(--ink-primary);
+  --metal-width: 100%;
+  --metal-height: 100%;
+}
+
+.line {
+  display: flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.glyph {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 var(--glyph-width, auto);
+  width: var(--glyph-width, auto);
+  justify-content: center;
+  text-align: center;
+  font-weight: 600;
+  font-variation-settings: "wght" var(--wght, 600);
+  color: var(--ink-primary);
+  transform-origin: 50% 65%;
+  will-change: transform;
+}
+
+/* Reserve ink overhang for the last glyph in each contained line. */
+.line > .glyph:last-child {
+  padding-inline-end: 0.1em;
+}
+
+.metalOverlay,
+.metalGlow {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  justify-content: center;
+  color: transparent;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-size: var(--metal-width) var(--metal-height);
+  background-position: var(--metal-x, 0px) var(--metal-y, 0px);
+  background-repeat: no-repeat;
+  font: inherit;
+  font-variation-settings: inherit;
+}
+
+.metalOverlay { background-image: var(--hero-metal-dark); }
+.metalGlow {
+  z-index: 1;
+  background-image: var(--hero-metal-dark);
+  filter: drop-shadow(0 2px 8px var(--hero-metal-glow-dark));
+}
+
+[data-theme="light"] .metalOverlay { background-image: var(--hero-metal-light); }
+[data-theme="light"] .metalGlow {
+  background-image: var(--hero-metal-light);
+  filter: drop-shadow(0 2px 8px var(--hero-metal-glow-light));
+}
+
+.name[data-weight-ready="false"] .glyph { font-variation-settings: normal; }
+
+@supports not (background-clip: text) {
+  .metalOverlay, .metalGlow { display: none; }
+}
+
+@media (max-width: 720px) {
+  .name { font-size: clamp(3rem, 12vw, 5rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glyph { font-variation-settings: "wght" 600 !important; }
+  .metalOverlay, .metalGlow { transition: none; }
+}
