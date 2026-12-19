@@ -119,7 +119,6 @@ export interface TimelineEntry {
 }
 
 export const SITE_CONFIG = {
-  // Switch to 'silver' or 'gold' after sampling ND1 exports in STYLE-NOTES.md
   metalPreset: "chromatic" as MetalPreset,
   wordmark: "Autridge",
   wordmarkSuffix: "Morris",
@@ -263,6 +262,35 @@ export const DISCIPLINES: DisciplineItem[] = [
     accentHue: "#e4b872",
   },
 ];
+
+export const APPROACH_COPY = {
+  index: "(00)",
+  eyebrow: "How I work",
+  meta: "Design × Backend",
+  segments: [
+    {
+      text: "Design informs my APIs and backend rigor shapes my UI.",
+      strong: true,
+    },
+    {
+      text: " Typography taught me hierarchy and naming discipline, so endpoints, DTOs and error payloads leave no ambiguity on first scan. That same structure runs in reverse: ",
+      strong: false,
+    },
+    {
+      text: "strong typing, clean module boundaries and predictable state",
+      strong: true,
+    },
+    {
+      text: " carry straight from NestJS and Java into design tokens and React components. With ",
+      strong: false,
+    },
+    { text: "one person across the handoff", strong: true },
+    {
+      text: " from brand deck and Figma to frontend and production API, nothing gets lost in translation and visual intent survives deployment.",
+      strong: false,
+    },
+  ],
+} as const;
 
 export const TECH_STACK: StackItem[] = [
   {

@@ -14,32 +14,48 @@
   }
 }
 
-/* How I Work Bridge Strip */
-.bridgeGrid {
+/* How I Work — Frameless Editorial Statement */
+.approachSection {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.25rem var(--gutter);
+  align-items: start;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--hairline);
 }
 
-.bridgeCard {
-  padding: 1.35rem 1.4rem;
+.approachGutter {
+  grid-column: span 3;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding-top: 0.25rem;
 }
 
-.bridgeTitle {
+.approachMeta {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.approachParagraph {
+  grid-column: 4 / -1;
   margin: 0;
+  max-width: 56ch;
   font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 700;
+  font-size: clamp(1.1rem, 1.8vw, 1.48rem);
+  font-weight: 500;
+  line-height: 1.55;
   letter-spacing: -0.02em;
+  color: var(--ink-secondary);
 }
 
-.bridgeBody {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--ink-secondary);
+.approachStrong {
+  font-weight: 600;
+  color: var(--ink-primary);
 }
 
 /* Section Frame & Headers */
@@ -134,24 +150,20 @@
 }
 
 @media (max-width: 960px) {
-  .bridgeGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+  .approachGutter,
+  .approachParagraph,
   .sectionLeft,
   .sectionCenter,
   .sectionRight {
     grid-column: 1 / -1;
   }
+
   .ctaActions {
     justify-content: center;
   }
 }
 
 @media (max-width: 760px) {
-  .bridgeGrid {
-    grid-template-columns: 1fr;
-  }
-
   .sectionLeft {
     align-items: flex-start;
   }
