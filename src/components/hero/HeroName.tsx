@@ -6,15 +6,14 @@ import { HERO_METAL } from "./hero.tokens";
 import styles from "./HeroName.module.css";
 
 const LINES = ["Autridge", "B. Morris"] as const;
-type Pointer = { x: number; y: number; active: boolean; fine: boolean; down: boolean; lockedIndex: number | null; nearbyIndex: number | null };
+type Pointer = { x: number; y: number; active: boolean; fine: boolean; lockedIndex: number | null; nearbyIndex: number | null };
 type Animatable = ReturnType<typeof createAnimatable>;
 
 export const HeroName: React.FC<{
   pointer: Pointer;
   letterRefs: React.MutableRefObject<(HTMLSpanElement | null)[]>;
   rects: DOMRect[];
-  onLock?: (point: { x: number; y: number } | null) => void;
-}> = ({ pointer, letterRefs, rects, onLock }) => {
+}> = ({ pointer, letterRefs, rects }) => {
   const root = useRef<HTMLHeadingElement>(null);
   const glyphAnim = useRef<Array<Animatable | null>>([]);
   const metalAnim = useRef<Array<Animatable | null>>([]);
@@ -173,9 +172,6 @@ export const HeroName: React.FC<{
   useEffect(() => {
     const heading = root.current;
     if (!heading || !fontReady.current || !inView.current) return;
-    const locked = pointer.lockedIndex;
-    const lockedRect = locked === null ? null : rects[locked];
-    onLock?.(lockedRect ? { x: lockedRect.left + lockedRect.width / 2, y: lockedRect.top + lockedRect.height / 2 } : null);
     const animateHover = motionAllowed() && !degraded.current && !document.hidden;
 
     letterRefs.current.forEach((glyph, index) => {
@@ -197,7 +193,7 @@ export const HeroName: React.FC<{
         setMetal(index, pointer.lockedIndex === index ? 1 : 0, 0);
       }
     });
-  }, [pointer, rects, letterRefs, onLock, proximity, setGlyph, setMetal]);
+  }, [pointer, rects, letterRefs, proximity, setGlyph, setMetal]);
 
   const rippleFrom = (pressedIndex: number) => {
     if (!fontReady.current || !motionAllowed() || degraded.current || !inView.current) return;

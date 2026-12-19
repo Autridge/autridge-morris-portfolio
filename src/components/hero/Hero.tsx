@@ -1,9 +1,8 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import { animate, createScope, stagger } from "animejs";
 import { hero as HERO_CONTENT, isHeroValue } from "./content";
 import { usePointerField } from "./usePointerField";
 import { MOTION, motionAllowed } from "./motion.config";
-import { CursorFollower } from "./CursorFollower";
 import { HeroBackdrop } from "./HeroBackdrop";
 import { HeroName } from "./HeroName";
 import { MetalButton } from "../MetalButton";
@@ -16,13 +15,10 @@ export const Hero: React.FC = () => {
   const heroRef = useRef<HTMLElement | null>(null);
   const letterRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const { pointer, rects } = usePointerField(letterRefs, heroRef);
-  const [lockedPoint, setLockedPoint] = useState<{ x: number; y: number } | null>(null);
   const entranceRef = useRef<HTMLDivElement | null>(null);
   const entranceScope = useRef<ReturnType<typeof createScope> | null>(null);
   const subheading = HERO_CONTENT.subheadingOptions.find(isHeroValue);
   const cvPath = isHeroValue(HERO_CONTENT.cvUrl) ? HERO_CONTENT.cvUrl : null;
-
-  const onLock = useCallback((point: { x: number; y: number } | null) => setLockedPoint(point), []);
 
   useEffect(() => {
     const root = entranceRef.current;
@@ -77,14 +73,6 @@ export const Hero: React.FC = () => {
   return (
     <section ref={heroRef} className={styles.hero} aria-label="Introduction">
       <HeroBackdrop />
-      <CursorFollower
-        x={lockedPoint?.x ?? pointer.x}
-        y={lockedPoint?.y ?? pointer.y}
-        active={pointer.active}
-        fine={pointer.fine}
-        down={pointer.down}
-        locked={Boolean(lockedPoint)}
-      />
       <div ref={entranceRef} className={styles.content}>
         <div className={styles.composition}>
           <div className={styles.copy}>
@@ -92,7 +80,7 @@ export const Hero: React.FC = () => {
               <span className="eyebrow-dot" aria-hidden="true"><span className="eyebrow-dot__plus" /></span>
               {HERO_CONTENT.roleLine}
             </span>
-            <div data-hero-enter><HeroName pointer={pointer} onLock={onLock} letterRefs={letterRefs} rects={rects.current} /></div>
+            <div data-hero-enter><HeroName pointer={pointer} letterRefs={letterRefs} rects={rects.current} /></div>
             {subheading && <p className={styles.subheading} data-hero-enter>{subheading}</p>}
             <div className={styles.actions} data-hero-enter>
               <MetalButton href="#selected-work-heading" target="_self" intent="primary" trailing="arrow">See the work</MetalButton>
