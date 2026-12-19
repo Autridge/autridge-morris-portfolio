@@ -31,17 +31,9 @@ export const HomePage: React.FC = () => {
   return (
     <Layout backdropGlyphs={["A", "M"]}>
       <Hero />
-      <div className={`container ${styles.sections}`}>
+      <div className={styles.sections}>
         {/* 1. HOW I WORK BRIDGE STRIP (Staggered subtle reveal) */}
-        <section aria-labelledby="how-i-work-heading">
-          <Reveal distance={14}>
-            <div className="ruler-strip" style={{ marginBottom: "1.15rem" }}>
-              <span id="how-i-work-heading">
-                HOW I WORK // GRAPHIC DESIGN &times; BACKEND ARCHITECTURE
-              </span>
-              <span>DUAL-TRACK PRACTICE</span>
-            </div>
-          </Reveal>
+        <section aria-label="How I work">
           <RevealGroup staggerMs={80} className={styles.bridgeGrid}>
             {HOW_I_WORK.map((item, idx) => (
               <RevealItem
@@ -67,7 +59,7 @@ export const HomePage: React.FC = () => {
 
         {/* 3. DISCIPLINES ACCORDION */}
         <Reveal>
-          <section aria-labelledby="disciplines-heading">
+          <section id="disciplines" aria-labelledby="disciplines-heading">
             <GlassPanel elevation="base" scrim className={styles.sectionPanel}>
               <div className={styles.sectionHeader}>
                 <div className={styles.sectionLeft}>
@@ -104,7 +96,7 @@ export const HomePage: React.FC = () => {
         </Reveal>
 
         {/* 4. STACK STRIP */}
-        <section aria-labelledby="stack-heading">
+        <section id="tools" aria-labelledby="stack-heading">
           <Reveal>
             <div
               className={styles.sectionHeader}
@@ -135,7 +127,7 @@ export const HomePage: React.FC = () => {
         </section>
 
         {/* 5. SELECTED WORK (STACKING CARDS) */}
-        <section aria-labelledby="selected-work-heading">
+        <section id="work" aria-labelledby="selected-work-heading">
           <Reveal>
             <div className={styles.sectionHeader}>
               <div className={styles.sectionLeft}>
@@ -159,7 +151,7 @@ export const HomePage: React.FC = () => {
         </section>
 
         {/* 6. EXPERIENCE TIMELINE (Scroll-drawn spine + milestone ignition) */}
-        <section aria-labelledby="experience-heading">
+        <section id="experience" aria-labelledby="experience-heading">
           <Reveal>
             <div className={styles.sectionHeader}>
               <div className={styles.sectionLeft}>
@@ -186,7 +178,7 @@ export const HomePage: React.FC = () => {
 
         {/* 7. CLOSING CONTACT CTA */}
         <Reveal direction="scale" distance={16}>
-          <section aria-labelledby="contact-cta-heading">
+          <section id="contact" aria-labelledby="contact-cta-heading">
             <GlassPanel
               innerRef={ctaRef}
               elevation="elevated"

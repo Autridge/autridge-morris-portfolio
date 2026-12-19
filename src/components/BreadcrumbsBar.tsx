@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { PROJECTS, SITE_CONFIG } from '../data/content';
 import { GlassPanel } from './GlassPanel';
+import { MetalButton } from './MetalButton';
 import { MetalSurface } from './MetalSurface';
 import { ThemeToggle } from './ThemeToggle';
 import styles from './BreadcrumbsBar.module.css';
@@ -17,6 +18,13 @@ const TOP_SECTIONS = [
   { label: 'Experience', to: '/experience', idx: '02' },
   { label: 'About', to: '/about', idx: '03' },
   { label: 'Contact', to: '/contact', idx: '04' },
+];
+
+const HOME_ANCHORS = [
+  { label: 'Disciplines', href: '#disciplines' },
+  { label: 'Tools', href: '#tools' },
+  { label: 'Projects', href: '#work' },
+  { label: 'Experience', href: '#experience' },
 ];
 
 export const BreadcrumbsBar: React.FC = () => {
@@ -118,84 +126,97 @@ export const BreadcrumbsBar: React.FC = () => {
 
           <span className={styles.divider} aria-hidden="true" />
 
-          <nav aria-label="Breadcrumb" className={styles.nav}>
-            <ol className={styles.crumbList}>
-              {shouldCollapseMiddle ? (
-                <>
-                  <li className={styles.crumbItem}>
-                    <Link to={crumbs[0]?.to ?? '/'} className={styles.crumbLink}>
-                      {crumbs[0]?.label}
-                    </Link>
-                    <span className={styles.separator} aria-hidden="true">
-                      /
-                    </span>
-                  </li>
-                  <li className={styles.crumbItem}>
-                    <button
-                      type="button"
-                      className={styles.ellipsisBtn}
-                      aria-label="Show path"
-                      aria-expanded={pathExpanded}
-                      onClick={() => setPathExpanded(true)}
-                    >
-                      &hellip;
-                    </button>
-                    <span className={styles.separator} aria-hidden="true">
-                      /
-                    </span>
-                  </li>
-                  <li className={styles.crumbItem}>
-                    <MetalSurface variant="button" strength={0.75} neighborRefs={[barRef]}>
-                      <span className={styles.crumbCurrent} aria-current="page">
-                        {crumbs[crumbs.length - 1]?.label}
-                      </span>
-                    </MetalSurface>
-                  </li>
-                </>
-              ) : (
-                crumbs.map((crumb, idx) => {
-                  const isLast = idx === crumbs.length - 1;
-                  return (
-                    <li key={`${crumb.label}-${idx}`} className={styles.crumbItem}>
-                      {isLast ? (
-                        <MetalSurface variant="button" strength={0.75} neighborRefs={[barRef]}>
-                          <span className={styles.crumbCurrent} aria-current="page">
-                            {crumb.label}
-                          </span>
-                        </MetalSurface>
-                      ) : (
-                        <>
-                          <Link to={crumb.to ?? '/'} className={styles.crumbLink}>
-                            {crumb.label}
-                          </Link>
-                          <span className={styles.separator} aria-hidden="true">
-                            /
-                          </span>
-                        </>
-                      )}
+          {pathname === '/' ? (
+            <span className={styles.homeStatus}>
+              <span aria-hidden="true" />
+              {SITE_CONFIG.availability.badge}
+            </span>
+          ) : (
+            <nav aria-label="Breadcrumb" className={styles.nav}>
+              <ol className={styles.crumbList}>
+                {shouldCollapseMiddle ? (
+                  <>
+                    <li className={styles.crumbItem}>
+                      <Link to={crumbs[0]?.to ?? '/'} className={styles.crumbLink}>
+                        {crumbs[0]?.label}
+                      </Link>
+                      <span className={styles.separator} aria-hidden="true">/</span>
                     </li>
-                  );
-                })
-              )}
-            </ol>
-          </nav>
+                    <li className={styles.crumbItem}>
+                      <button
+                        type="button"
+                        className={styles.ellipsisBtn}
+                        aria-label="Show path"
+                        aria-expanded={pathExpanded}
+                        onClick={() => setPathExpanded(true)}
+                      >
+                        &hellip;
+                      </button>
+                      <span className={styles.separator} aria-hidden="true">/</span>
+                    </li>
+                    <li className={styles.crumbItem}>
+                      <MetalSurface variant="button" strength={0.75} neighborRefs={[barRef]}>
+                        <span className={styles.crumbCurrent} aria-current="page">
+                          {crumbs[crumbs.length - 1]?.label}
+                        </span>
+                      </MetalSurface>
+                    </li>
+                  </>
+                ) : (
+                  crumbs.map((crumb, idx) => {
+                    const isLast = idx === crumbs.length - 1;
+                    return (
+                      <li key={`${crumb.label}-${idx}`} className={styles.crumbItem}>
+                        {isLast ? (
+                          <MetalSurface variant="button" strength={0.75} neighborRefs={[barRef]}>
+                            <span className={styles.crumbCurrent} aria-current="page">
+                              {crumb.label}
+                            </span>
+                          </MetalSurface>
+                        ) : (
+                          <>
+                            <Link to={crumb.to ?? '/'} className={styles.crumbLink}>
+                              {crumb.label}
+                            </Link>
+                            <span className={styles.separator} aria-hidden="true">/</span>
+                          </>
+                        )}
+                      </li>
+                    );
+                  })
+                )}
+              </ol>
+            </nav>
+          )}
         </div>
 
         <div className={styles.rightGroup}>
-          <div className={styles.quickLinks} aria-label="Section shortcuts">
-            {TOP_SECTIONS.slice(1).map((item) => {
-              const active = pathname === item.to || pathname.startsWith(`${item.to}/`);
-              return (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className={`${styles.quickLink} ${active ? styles.quickLinkActive : ''}`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </div>
+          <nav className={styles.quickLinks} aria-label="Section shortcuts">
+            {pathname === '/'
+              ? HOME_ANCHORS.map((item) => (
+                  <a key={item.href} href={item.href} className={styles.quickLink}>
+                    {item.label}
+                  </a>
+                ))
+              : TOP_SECTIONS.slice(1).map((item) => {
+                  const active = pathname === item.to || pathname.startsWith(`${item.to}/`);
+                  return (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      className={`${styles.quickLink} ${active ? styles.quickLinkActive : ''}`}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+          </nav>
+
+          {pathname === '/' && (
+            <MetalButton to="/contact" intent="primary" trailing="arrow">
+              Hire me
+            </MetalButton>
+          )}
 
           <ThemeToggle neighborRefs={[barRef]} />
 
