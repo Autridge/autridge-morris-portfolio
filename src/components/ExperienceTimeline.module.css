@@ -246,20 +246,9 @@
 
 .spineRail {
   position: relative;
-  max-height: 580px;
-  overflow-y: auto;
-  overflow-x: hidden;
+  min-width: 0;
+  overflow: visible;
   padding: 0.75rem 0.5rem 0.75rem 0;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
-}
-
-.spineRail::-webkit-scrollbar {
-  width: 4px;
-}
-.spineRail::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 4px;
 }
 
 .spineSvg {
@@ -297,18 +286,20 @@
 .stationItem {
   position: relative;
   z-index: 2;
+  min-width: 0;
 }
 
 .stationBtn {
   position: relative;
   display: grid;
-  grid-template-columns: 40px 1fr;
+  grid-template-columns: 40px minmax(0, 1fr);
   align-items: center;
   width: 100%;
-  padding: 0.65rem 0.6rem 0.65rem 0;
+  min-width: 0;
+  padding: 0.8rem 0.75rem 0.8rem 0;
   background: transparent;
   border: 1px solid transparent;
-  border-radius: var(--pill-radius);
+  border-radius: 16px;
   cursor: pointer;
   text-align: left;
   transition:
@@ -376,6 +367,7 @@
   flex-direction: column;
   gap: 0.15rem;
   padding-left: 0.35rem;
+  min-width: 0;
 }
 
 .stationMetaTop {
@@ -422,18 +414,15 @@
   font-size: 0.86rem;
   font-weight: 600;
   color: var(--ink-primary);
-  line-height: 1.25;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .stationOrg {
   font-size: 0.74rem;
   color: var(--ink-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 /* --------------------------------------------------------------------------

@@ -79,7 +79,9 @@ export const ExperienceTimeline: React.FC = () => {
   const reducedMotion = usePrefersReducedMotion();
 
   const spineTrackRef = useRef<SVGSVGElement | null>(null);
+  const trackLineRef = useRef<SVGLineElement | null>(null);
   const pulseLineRef = useRef<SVGLineElement | null>(null);
+  const stationListRef = useRef<HTMLOListElement | null>(null);
   const stationRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const ribbonStationRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -90,14 +92,33 @@ export const ExperienceTimeline: React.FC = () => {
   const updateCircuitLine = useCallback(() => {
     if (!pulseLineRef.current || !spineTrackRef.current) return;
     if (window.innerWidth <= 860) return;
+    if (stationListRef.current) {
+      spineTrackRef.current.style.height = `${stationListRef.current.offsetHeight + 24}px`;
+    }
 
     const currentBtn = stationRefs.current[activeIndex];
     const firstBtn = stationRefs.current[0];
     if (!currentBtn || !firstBtn) return;
 
+    const firstNode = firstBtn.querySelector(`.${styles.nodeHolder}`);
+    const currentNode = currentBtn.querySelector(`.${styles.nodeHolder}`);
+    if (!firstNode || !currentNode) return;
+
     const svgRect = spineTrackRef.current.getBoundingClientRect();
-    const btnRect = currentBtn.getBoundingClientRect();
-    const targetY = btnRect.top + btnRect.height / 2 - svgRect.top;
+    const firstNodeRect = firstNode.getBoundingClientRect();
+    const currentNodeRect = currentNode.getBoundingClientRect();
+    const centerX = firstNodeRect.left + firstNodeRect.width / 2 - svgRect.left;
+    const startY = firstNodeRect.top + firstNodeRect.height / 2 - svgRect.top;
+    const targetY = currentNodeRect.top + currentNodeRect.height / 2 - svgRect.top;
+
+    if (trackLineRef.current) {
+      trackLineRef.current.setAttribute("x1", String(centerX));
+      trackLineRef.current.setAttribute("x2", String(centerX));
+      trackLineRef.current.setAttribute("y1", String(startY));
+    }
+    pulseLineRef.current.setAttribute("x1", String(centerX));
+    pulseLineRef.current.setAttribute("x2", String(centerX));
+    pulseLineRef.current.setAttribute("y1", String(startY));
 
     if (reducedMotion) {
       pulseLineRef.current.setAttribute("y2", String(targetY));
@@ -111,6 +132,28 @@ export const ExperienceTimeline: React.FC = () => {
       ease: "outExpo",
     });
   }, [activeIndex, reducedMotion]);
+
+  // Keep both traces aligned after text wrapping, font loading, and resizing.
+  useEffect(() => {
+    let frame = 0;
+    const scheduleUpdate = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(updateCircuitLine);
+    };
+    const observer = new ResizeObserver(scheduleUpdate);
+    if (spineTrackRef.current) observer.observe(spineTrackRef.current);
+    if (stationListRef.current) observer.observe(stationListRef.current);
+    stationRefs.current.forEach((station) => station && observer.observe(station));
+    window.addEventListener("resize", scheduleUpdate);
+    document.fonts.addEventListener("loadingdone", scheduleUpdate);
+    scheduleUpdate();
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("resize", scheduleUpdate);
+      document.fonts.removeEventListener("loadingdone", scheduleUpdate);
+    };
+  }, [updateCircuitLine]);
 
   // Handle station selection with auto-centering on mobile badge ribbon
   const selectStation = useCallback((idx: number) => {
@@ -320,6 +363,7 @@ export const ExperienceTimeline: React.FC = () => {
               y1="24"
               x2="20"
               y2="100%"
+              ref={trackLineRef}
               className={styles.spineTrackMuted}
             />
             <line
@@ -332,7 +376,7 @@ export const ExperienceTimeline: React.FC = () => {
             />
           </svg>
 
-          <ol className={styles.stationList}>
+          <ol ref={stationListRef} className={styles.stationList}>
             {TIMELINE_ENTRIES.map((entry, idx) => {
               const isActive = idx === activeIndex;
               const trackConfig = TRACK_CONFIG[entry.track] || {
