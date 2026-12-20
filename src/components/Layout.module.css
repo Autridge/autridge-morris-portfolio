@@ -5,6 +5,12 @@
   padding-top: calc(var(--nav-h) + 2rem);
 }
 
+@media (max-width: 860px) {
+  .shell {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 .main {
   flex: 1;
   width: 100%;

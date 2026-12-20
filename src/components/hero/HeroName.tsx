@@ -499,9 +499,17 @@ export const HeroName: React.FC<{
       }
 
       if (animateHover) {
+        const weight =
+          MOTION.weight.resting +
+          (MOTION.weight.peak - MOTION.weight.resting) * p;
+        glyphAnim.current[index]?.["--wght"]?.(weight);
         glyphAnim.current[index]?.["--p"]?.(p * 100);
         glyphAnim.current[index]?.y?.(-p * maxLift);
       } else {
+        const weight =
+          MOTION.weight.resting +
+          (MOTION.weight.peak - MOTION.weight.resting) * p;
+        glyph.style.setProperty("--wght", String(weight));
         glyph.style.setProperty("--p", `${p * 100}%`);
         if (allowed && !document.hidden) {
           glyph.style.transform =
