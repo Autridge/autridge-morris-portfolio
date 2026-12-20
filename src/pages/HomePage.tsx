@@ -1,7 +1,7 @@
 import React, { useRef } from "react";
 import {
+  APPROACH_COPY,
   DISCIPLINES,
-  HOW_I_WORK,
   PROJECTS,
   SITE_CONFIG,
   TECH_STACK,
@@ -15,7 +15,7 @@ import { Hero } from "../components/hero/Hero";
 import { Layout } from "../components/Layout";
 import { MetalButton } from "../components/MetalButton";
 import { MetalAccentText } from "../components/MetalSurface";
-import { Reveal, RevealGroup, RevealItem } from "../components/Reveal";
+import { Reveal } from "../components/Reveal";
 import { StackCardDeck } from "../components/StackCardDeck";
 import { StackStrip } from "../components/StackStrip";
 import styles from "./HomePage.module.css";
@@ -31,43 +31,42 @@ export const HomePage: React.FC = () => {
   return (
     <Layout backdropGlyphs={["A", "M"]}>
       <Hero />
-      <div className={`container ${styles.sections}`}>
-        {/* 1. HOW I WORK BRIDGE STRIP (Staggered subtle reveal) */}
-        <section aria-labelledby="how-i-work-heading">
-          <Reveal distance={14}>
-            <div className="ruler-strip" style={{ marginBottom: "1.15rem" }}>
-              <span id="how-i-work-heading">
-                HOW I WORK // GRAPHIC DESIGN &times; BACKEND ARCHITECTURE
+      <div className={styles.sections}>
+        {/* 1. HOW I WORK — SINGLE EDITORIAL STATEMENT */}
+        <Reveal distance={14}>
+          <section
+            id="approach"
+            aria-labelledby="how-i-work-heading"
+            className={styles.approachSection}
+          >
+            <div className={styles.approachGutter}>
+              <span className="index-marker">{APPROACH_COPY.index}</span>
+              <span id="how-i-work-heading" className="eyebrow">
+                <span className="eyebrow-dot" aria-hidden="true">
+                  +
+                </span>
+                {APPROACH_COPY.eyebrow}
               </span>
-              <span>DUAL-TRACK PRACTICE</span>
+              <span className={styles.approachMeta}>{APPROACH_COPY.meta}</span>
             </div>
-          </Reveal>
-          <RevealGroup staggerMs={80} className={styles.bridgeGrid}>
-            {HOW_I_WORK.map((item, idx) => (
-              <RevealItem
-                key={item.index}
-                index={idx}
-                direction="up"
-                distance={18}
-              >
-                <GlassPanel
-                  elevation="subtle"
-                  scrim
-                  className={styles.bridgeCard}
-                  style={{ height: "100%" }}
-                >
-                  <span className="index-marker">({item.index})</span>
-                  <h2 className={styles.bridgeTitle}>{item.title}</h2>
-                  <p className={styles.bridgeBody}>{item.body}</p>
-                </GlassPanel>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </section>
 
-        {/* 3. DISCIPLINES ACCORDION */}
+            <p className={styles.approachParagraph}>
+              {APPROACH_COPY.segments.map((seg, idx) =>
+                seg.strong ? (
+                  <strong key={idx} className={styles.approachStrong}>
+                    {seg.text}
+                  </strong>
+                ) : (
+                  <React.Fragment key={idx}>{seg.text}</React.Fragment>
+                ),
+              )}
+            </p>
+          </section>
+        </Reveal>
+
+        {/* 2. DISCIPLINES ACCORDION */}
         <Reveal>
-          <section aria-labelledby="disciplines-heading">
+          <section id="disciplines" aria-labelledby="disciplines-heading">
             <GlassPanel elevation="base" scrim className={styles.sectionPanel}>
               <div className={styles.sectionHeader}>
                 <div className={styles.sectionLeft}>
@@ -103,8 +102,8 @@ export const HomePage: React.FC = () => {
           </section>
         </Reveal>
 
-        {/* 4. STACK STRIP */}
-        <section aria-labelledby="stack-heading">
+        {/* 3. STACK STRIP */}
+        <section id="tools" aria-labelledby="stack-heading">
           <Reveal>
             <div
               className={styles.sectionHeader}
@@ -134,8 +133,8 @@ export const HomePage: React.FC = () => {
           <StackStrip />
         </section>
 
-        {/* 5. SELECTED WORK (STACKING CARDS) */}
-        <section aria-labelledby="selected-work-heading">
+        {/* 4. SELECTED WORK (STACKING CARDS) */}
+        <section id="work" aria-labelledby="selected-work-heading">
           <Reveal>
             <div className={styles.sectionHeader}>
               <div className={styles.sectionLeft}>
@@ -158,8 +157,8 @@ export const HomePage: React.FC = () => {
           <StackCardDeck />
         </section>
 
-        {/* 6. EXPERIENCE TIMELINE (Scroll-drawn spine + milestone ignition) */}
-        <section aria-labelledby="experience-heading">
+        {/* 5. EXPERIENCE TIMELINE (Scroll-drawn spine + milestone ignition) */}
+        <section id="experience" aria-labelledby="experience-heading">
           <Reveal>
             <div className={styles.sectionHeader}>
               <div className={styles.sectionLeft}>
@@ -184,9 +183,9 @@ export const HomePage: React.FC = () => {
           <ExperienceTimeline />
         </section>
 
-        {/* 7. CLOSING CONTACT CTA */}
+        {/* 6. CLOSING CONTACT CTA */}
         <Reveal direction="scale" distance={16}>
-          <section aria-labelledby="contact-cta-heading">
+          <section id="contact" aria-labelledby="contact-cta-heading">
             <GlassPanel
               innerRef={ctaRef}
               elevation="elevated"
@@ -205,7 +204,7 @@ export const HomePage: React.FC = () => {
                   className="display-heading"
                   style={{ marginTop: "0.75rem" }}
                 >
-                  Let&apos;s <MetalAccentText>build.</MetalAccentText>
+                  Let's <MetalAccentText>build.</MetalAccentText>
                 </h2>
                 <p className={styles.ctaLead}>
                   Need a NestJS or Java backend built cleanly, a visual identity

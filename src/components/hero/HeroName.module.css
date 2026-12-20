@@ -2,12 +2,15 @@
 
 .name {
   margin: 0;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   width: max-content;
   max-width: 100%;
-  contain: layout paint;
+  contain: layout;
+  isolation: isolate;
+  overflow: visible;
   font-family: "Inter", var(--font-display), sans-serif;
   font-size: clamp(3.5rem, 7.4vw, 7rem);
   font-weight: 600;
@@ -17,9 +20,34 @@
   color: var(--ink-primary);
   --metal-width: 100%;
   --metal-height: 100%;
+
+  /* Dark mode defaults (high contrast on dark glass backdrop) */
+  --radar-base: var(--ink-primary);
+  --radar-accent: #8ebaff;
+  --radar-ping-outer: rgb(142 186 255 / 28%);
+  --radar-ping-inner: rgb(142 186 255 / 46%);
+  --radar-ping-shadow: rgb(142 186 255 / 6%);
+  --radar-reticle-fill: rgb(142 186 255 / 12%);
+  --radar-reticle-ring: rgb(245 247 251 / 88%);
+  --radar-reticle-dot: #f5f7fb;
+  --radar-reticle-halo: rgb(137 183 255 / 30%);
+}
+
+[data-theme="light"] .name {
+  --radar-base: #11131a;
+  --radar-accent: #2554bf;
+  --radar-ping-outer: rgb(37 84 191 / 26%);
+  --radar-ping-inner: rgb(37 84 191 / 44%);
+  --radar-ping-shadow: rgb(37 84 191 / 6%);
+  --radar-reticle-fill: rgb(37 84 191 / 12%);
+  --radar-reticle-ring: rgb(17 19 27 / 88%);
+  --radar-reticle-dot: #080a10;
+  --radar-reticle-halo: rgb(92 135 235 / 26%);
 }
 
 .line {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: nowrap;
   white-space: nowrap;
@@ -34,9 +62,90 @@
   text-align: center;
   font-weight: 600;
   font-variation-settings: "wght" var(--wght, 600);
-  color: var(--ink-primary);
+  --p: 0%;
+  color: color-mix(in oklch, var(--radar-accent) var(--p), var(--radar-base));
   transform-origin: 50% 65%;
-  will-change: transform;
+  will-change: transform, color;
+  cursor: pointer;
+}
+
+.name[data-motion="off"] .glyph {
+  transform: none !important;
+}
+
+/* Trailing concentric ping (behind letters) and crisp foreground reticle */
+.radarPing,
+.radarReticle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: opacity 150ms ease;
+}
+
+.radarPing {
+  z-index: 0;
+  width: 68px;
+  height: 68px;
+  margin-top: -34px;
+  margin-left: -34px;
+  border: 1px solid var(--radar-ping-outer);
+  box-shadow: 0 0 0 1px var(--radar-ping-shadow);
+}
+
+.radarPing::before {
+  position: absolute;
+  inset: 19px;
+  border: 1px solid var(--radar-ping-inner);
+  border-radius: inherit;
+  content: "";
+}
+
+.radarReticle {
+  z-index: 2;
+  width: 18px;
+  height: 18px;
+  margin-top: -9px;
+  margin-left: -9px;
+  border: 1.25px solid var(--radar-reticle-ring);
+  background: var(--radar-reticle-fill);
+  box-shadow: 0 0 0 3px var(--radar-reticle-halo);
+}
+
+.radarReticle::before {
+  position: absolute;
+  inset: 5.5px;
+  border-radius: 50%;
+  background: var(--radar-reticle-dot);
+  content: "";
+}
+
+.name[data-radar-active="true"] .radarPing,
+.name[data-radar-active="true"] .radarReticle {
+  opacity: 1;
+}
+
+.name[data-radar-locked="true"] .radarReticle {
+  box-shadow: 0 0 0 4px var(--radar-reticle-halo);
+}
+
+.name[data-motion="off"] .radarPing,
+.name[data-motion="off"] .radarReticle {
+  display: none;
+}
+
+@supports not (color: color-mix(in oklch, white, black)) {
+  .glyph {
+    color: var(--radar-base);
+    transition: color 140ms ease;
+  }
+  .glyph[data-locked="true"] {
+    color: var(--radar-accent);
+  }
 }
 
 /* Reserve ink overhang for the last glyph in each contained line. */
@@ -63,30 +172,54 @@
   font-variation-settings: inherit;
 }
 
-.metalOverlay { background-image: var(--hero-metal-dark); }
+.metalOverlay {
+  background-image: var(--hero-metal-dark);
+}
+
 .metalGlow {
   z-index: 1;
   background-image: var(--hero-metal-dark);
   filter: drop-shadow(0 2px 8px var(--hero-metal-glow-dark));
 }
 
-[data-theme="light"] .metalOverlay { background-image: var(--hero-metal-light); }
+[data-theme="light"] .metalOverlay {
+  background-image: var(--hero-metal-light);
+}
+
 [data-theme="light"] .metalGlow {
   background-image: var(--hero-metal-light);
   filter: drop-shadow(0 2px 8px var(--hero-metal-glow-light));
 }
 
-.name[data-weight-ready="false"] .glyph { font-variation-settings: normal; }
+.name[data-weight-ready="false"] .glyph {
+  font-variation-settings: normal;
+}
 
 @supports not (background-clip: text) {
-  .metalOverlay, .metalGlow { display: none; }
+  .metalOverlay,
+  .metalGlow {
+    display: none;
+  }
 }
 
 @media (max-width: 720px) {
-  .name { font-size: clamp(3rem, 12vw, 5rem); }
+  .name {
+    font-size: clamp(3rem, 12vw, 5rem);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .glyph { font-variation-settings: "wght" 600 !important; }
-  .metalOverlay, .metalGlow { transition: none; }
+  .glyph {
+    font-variation-settings: "wght" 600 !important;
+    transform: none !important;
+    rotate: none !important;
+  }
+  .radarPing,
+  .radarReticle {
+    display: none !important;
+  }
+  .metalOverlay,
+  .metalGlow {
+    transition: none;
+  }
 }

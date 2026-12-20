@@ -1,153 +1,76 @@
 .sections {
   display: flex;
   flex-direction: column;
-  gap: clamp(3.5rem, 7vw, 6.5rem);
+  gap: clamp(4rem, 7vw, 5rem);
+  width: min(100%, 1120px);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 7vw, 120px);
   padding-bottom: 2rem;
 }
 
-/* Hero Frame (referencing Screenshot 4's rounded outer viewport frame + giant wordmark + floating card) */
-.heroFrame {
-  position: relative;
-  border-radius: var(--frame-radius);
-  padding: clamp(1.5rem, 3.8vw, 3.25rem);
-  min-height: min(82dvh, 760px);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 2.25rem;
-  overflow: hidden;
+@media (max-width: 360px) {
+  .sections {
+    padding-inline: 20px;
+  }
 }
 
-.heroTopRow {
+/* How I Work — Frameless Editorial Statement */
+.approachSection {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1.5rem;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.25rem var(--gutter);
   align-items: start;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--hairline);
 }
 
-.heroVisualSlot {
-  width: clamp(320px, 37vw, 430px);
-  margin-right: calc(-1 * clamp(1.5rem, 3.8vw, 3.25rem));
-}
-
-.wordmarkBlock {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.giantWordmark {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-wordmark);
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 0.96;
+.approachGutter {
+  grid-column: span 3;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.04em;
+  gap: 0.45rem;
+  padding-top: 0.25rem;
 }
 
-.wordmarkLine {
-  display: block;
-  padding-right: 0.12em;
+.approachMeta {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-.wordmarkAccent {
-  padding-right: 0.08em;
-}
-
-.wordmarkSub {
+.approachParagraph {
+  grid-column: 4 / -1;
+  margin: 0;
+  max-width: 56ch;
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.8vw, 2.35rem);
+  font-size: clamp(1.1rem, 1.8vw, 1.48rem);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+  color: var(--ink-secondary);
+}
+
+.approachStrong {
   font-weight: 600;
-  letter-spacing: -0.03em;
-  color: var(--ink-secondary);
-}
-
-.heroBottomRow {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 370px);
-  gap: 1.75rem;
-  align-items: end;
-}
-
-.subcopy {
-  margin: 0 0 1.1rem;
-  color: var(--ink-secondary);
-  max-width: 44ch;
-  font-size: 0.94rem;
-}
-
-.heroActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.nowCard {
-  padding: 1.15rem 1.25rem;
-  border-radius: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.nowTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.nowTitle {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.nowDetail {
-  margin: 0;
-  font-size: 0.84rem;
-  color: var(--ink-secondary);
-  line-height: 1.45;
-}
-
-/* How I Work Bridge Strip */
-.bridgeGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.bridgeCard {
-  padding: 1.35rem 1.4rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-
-.bridgeTitle {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.bridgeBody {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--ink-secondary);
+  color: var(--ink-primary);
 }
 
 /* Section Frame & Headers */
 .sectionPanel {
-  border-radius: var(--frame-radius);
-  padding: clamp(1.5rem, 3.8vw, 3.25rem);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.sectionPanel::before {
+  display: none;
 }
 
 .sectionHeader {
@@ -155,69 +78,93 @@
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 1rem var(--gutter);
   align-items: end;
-  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--hairline);
+  margin-bottom: 2rem;
+}
+
+.sectionCenter :global(.display-heading) {
+  font-size: clamp(2.25rem, 4.2vw, 3rem);
 }
 
 .sectionLeft {
   grid-column: span 3;
   display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: 0.4rem;
 }
 
 .sectionCenter {
-  grid-column: span 6;
+  grid-column: span 5;
 }
 
 .sectionRight {
-  grid-column: span 3;
+  grid-column: span 4;
   color: var(--ink-secondary);
   font-size: var(--text-small);
+  line-height: 1.55;
 }
 
 /* Closing Contact CTA */
 .ctaBox {
-  border-radius: var(--frame-radius);
-  padding: clamp(1.75rem, 4.5vw, 3.75rem);
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-  gap: 2rem;
-  align-items: end;
+  padding: 3rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.ctaBox :global(.display-heading) {
+  font-size: clamp(3rem, 6vw, 4rem);
+}
+
+.ctaBox::before {
+  display: none;
+}
+
+.ctaBox > div:first-child {
+  text-align: center;
 }
 
 .ctaLead {
-  margin: 1rem 0 0;
+  margin: 1rem auto 0;
   color: var(--ink-secondary);
-  max-width: 50ch;
+  max-width: 48ch;
 }
 
 .ctaActions {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.85rem;
+  flex-wrap: wrap;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 @media (max-width: 960px) {
-  .heroTopRow,
-  .heroBottomRow,
-  .ctaBox {
-    grid-template-columns: 1fr;
-  }
-  .heroVisualSlot {
-    width: min(100%, 390px);
-    margin-right: 0;
-    justify-self: center;
-  }
-  .bridgeGrid {
-    grid-template-columns: 1fr;
-  }
+  .approachGutter,
+  .approachParagraph,
   .sectionLeft,
   .sectionCenter,
   .sectionRight {
     grid-column: 1 / -1;
   }
+
   .ctaActions {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 760px) {
+  .sectionLeft {
     align-items: flex-start;
   }
 }

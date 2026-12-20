@@ -71,7 +71,7 @@ export const Hero: React.FC = () => {
   }, []);
 
   return (
-    <section ref={heroRef} className={styles.hero} aria-label="Introduction">
+    <section id="top" ref={heroRef} className={styles.hero} aria-label="Introduction">
       <HeroBackdrop />
       <div ref={entranceRef} className={styles.content}>
         <div className={styles.composition}>

@@ -7,7 +7,14 @@ import styles from "./PhotoStack.module.css";
 export const PhotoStack: React.FC = () => {
   const wrap = useRef<HTMLDivElement | null>(null);
   const stage = useRef<HTMLDivElement | null>(null);
-  const bounds = useRef<DOMRect>({ left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 } as DOMRect);
+  const bounds = useRef<DOMRect>({
+    left: 0,
+    top: 0,
+    right: 0,
+    bottom: 0,
+    width: 0,
+    height: 0,
+  } as DOMRect);
   const animatable = useRef<ReturnType<typeof createAnimatable> | null>(null);
   const scope = useRef<ReturnType<typeof createScope> | null>(null);
   const inView = useRef(true);
@@ -16,11 +23,19 @@ export const PhotoStack: React.FC = () => {
     if (!stage.current || !wrap.current) return;
     scope.current = createScope({ root: wrap.current }).add(() => {
       animatable.current = createAnimatable(stage.current!, {
-        rotateX: { duration: MOTION.duration.micro, ease: createMotionSpring() },
-        rotateY: { duration: MOTION.duration.micro, ease: createMotionSpring() },
+        rotateX: {
+          duration: MOTION.duration.micro,
+          ease: createMotionSpring(),
+        },
+        rotateY: {
+          duration: MOTION.duration.micro,
+          ease: createMotionSpring(),
+        },
       });
     });
-    const measure = () => { if (stage.current) bounds.current = stage.current.getBoundingClientRect(); };
+    const measure = () => {
+      if (stage.current) bounds.current = stage.current.getBoundingClientRect();
+    };
     measure();
     const resize = new ResizeObserver(measure);
     resize.observe(stage.current);
@@ -39,7 +54,9 @@ export const PhotoStack: React.FC = () => {
       }
     };
     window.addEventListener("abm-motion-change", motionChanged);
-    const visibilityChanged = () => { if (document.hidden) motionChanged(); };
+    const visibilityChanged = () => {
+      if (document.hidden) motionChanged();
+    };
     document.addEventListener("visibilitychange", visibilityChanged);
     return () => {
       resize.disconnect();
@@ -58,13 +75,28 @@ export const PhotoStack: React.FC = () => {
         ref={stage}
         className={styles.stage}
         onPointerMove={(event) => {
-          if (!motionAllowed() || !inView.current || document.hidden || event.pointerType !== "mouse") return;
+          if (
+            !motionAllowed() ||
+            !inView.current ||
+            document.hidden ||
+            event.pointerType !== "mouse"
+          )
+            return;
           const rect = bounds.current;
           if (!rect.width || !rect.height) return;
-          animatable.current?.rotateX?.(-((event.clientY - rect.top) / rect.height - 0.5) * MOTION.threshold.tilt);
-          animatable.current?.rotateY?.(((event.clientX - rect.left) / rect.width - 0.5) * MOTION.threshold.tilt);
+          animatable.current?.rotateX?.(
+            -((event.clientY - rect.top) / rect.height - 0.5) *
+              MOTION.threshold.tilt,
+          );
+          animatable.current?.rotateY?.(
+            ((event.clientX - rect.left) / rect.width - 0.5) *
+              MOTION.threshold.tilt,
+          );
         }}
-        onPointerLeave={() => { animatable.current?.rotateX?.(0); animatable.current?.rotateY?.(0); }}
+        onPointerLeave={() => {
+          animatable.current?.rotateX?.(0);
+          animatable.current?.rotateY?.(0);
+        }}
       >
         {hero.images.map((image, index) => (
           <div
@@ -78,10 +110,19 @@ export const PhotoStack: React.FC = () => {
             }}
             aria-hidden={index !== 0}
           >
-            <img src={image.src} alt={index === 0 ? image.alt : ""} width="600" height="460" loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} />
+            <img
+              src={image.src}
+              alt={index === 0 ? image.alt : ""}
+              width="600"
+              height="460"
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchPriority={index === 0 ? "high" : "auto"}
+            />
             <div className={styles.cardTop}>
               <span>({image.index})</span>
-              <span className={styles.cornerPlus} aria-hidden="true">+</span>
+              <span className={styles.cornerPlus} aria-hidden="true">
+                +
+              </span>
             </div>
           </div>
         ))}
