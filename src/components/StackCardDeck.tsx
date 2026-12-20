@@ -105,10 +105,15 @@ const StackCardItem: React.FC<{ project: ProjectItem; index: number; total: numb
             ) : project.programming ? (
               <pre className={styles.visualCode}>
                 <code>
-                  {project.programming.endpoints
-                    .slice(0, 3)
-                    .map((ep) => `${ep.method.padEnd(6)} ${ep.path}`)
-                    .join('\n')}
+                  {project.programming.endpoints.length > 0
+                    ? project.programming.endpoints
+                        .slice(0, 3)
+                        .map((ep) => `${ep.method.padEnd(6)} ${ep.path}`)
+                        .join('\n')
+                    : project.programming.codeSnippet.code
+                        .split('\n')
+                        .slice(0, 6)
+                        .join('\n')}
                 </code>
               </pre>
             ) : (

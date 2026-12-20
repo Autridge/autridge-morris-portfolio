@@ -253,43 +253,45 @@ export const CaseStudy: React.FC<CaseStudyProps> = ({ project }) => {
             </section>
           </Reveal>
 
-          <Reveal delayMs={90}>
-            <section className={styles.sectionGrid} aria-labelledby="cs-endpoints">
-              <div className={styles.gutterCol}>
-                <span className="index-marker">03 / API CONTRACT</span>
-                <span className="eyebrow">Endpoints</span>
-              </div>
-              <div className={styles.bodyCol}>
-                <GlassPanel elevation="base" scrim className={styles.blockCard}>
-                  <h2 id="cs-endpoints" className={styles.blockTitle}>
-                    Key Endpoints
-                  </h2>
-                  <div className={styles.endpointTableWrap}>
-                    <table className={styles.endpointTable}>
-                      <thead>
-                        <tr>
-                          <th scope="col">Method</th>
-                          <th scope="col">Path</th>
-                          <th scope="col">Responsibility</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {project.programming.endpoints.map((ep) => (
-                          <tr key={`${ep.method}-${ep.path}`}>
-                            <td>
-                              <span className={styles.methodPill}>{ep.method}</span>
-                            </td>
-                            <td style={{ fontFamily: 'var(--font-mono)', fontSize: '0.82rem' }}>{ep.path}</td>
-                            <td style={{ color: 'var(--ink-secondary)' }}>{ep.summary}</td>
+          {project.programming.endpoints.length > 0 && (
+            <Reveal delayMs={90}>
+              <section className={styles.sectionGrid} aria-labelledby="cs-endpoints">
+                <div className={styles.gutterCol}>
+                  <span className="index-marker">03 / API CONTRACT</span>
+                  <span className="eyebrow">Endpoints</span>
+                </div>
+                <div className={styles.bodyCol}>
+                  <GlassPanel elevation="base" scrim className={styles.blockCard}>
+                    <h2 id="cs-endpoints" className={styles.blockTitle}>
+                      Key Endpoints
+                    </h2>
+                    <div className={styles.endpointTableWrap}>
+                      <table className={styles.endpointTable}>
+                        <thead>
+                          <tr>
+                            <th scope="col">Method</th>
+                            <th scope="col">Path</th>
+                            <th scope="col">Responsibility</th>
                           </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </GlassPanel>
-              </div>
-            </section>
-          </Reveal>
+                        </thead>
+                        <tbody>
+                          {project.programming.endpoints.map((ep) => (
+                            <tr key={`${ep.method}-${ep.path}`}>
+                              <td>
+                                <span className={styles.methodPill}>{ep.method}</span>
+                              </td>
+                              <td style={{ fontFamily: 'var(--font-mono)', fontSize: '0.82rem' }}>{ep.path}</td>
+                              <td style={{ color: 'var(--ink-secondary)' }}>{ep.summary}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </GlassPanel>
+                </div>
+              </section>
+            </Reveal>
+          )}
 
           <Reveal delayMs={120}>
             <section className={styles.sectionGrid} aria-labelledby="cs-prog-outcome">

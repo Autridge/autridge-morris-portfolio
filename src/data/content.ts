@@ -214,14 +214,14 @@ export const DISCIPLINES: DisciplineItem[] = [
     title: "Frontend Engineering",
     track: "Programming",
     summary:
-      "Accessible, responsive React and TypeScript interfaces that honor every pixel of the visual system without sacrificing Lighthouse speed or semantics.",
+      "React and TypeScript interfaces that connect service discovery, multi-step booking, pricing, and customer workflows.",
     exampleWork:
-      "Dual-Track Design Portfolio · Interactive Web Clients [PLACEHOLDER]",
+      "Politely Handled Booking · EMW Cleaning Service",
     categories: [
       "React & TypeScript",
       "CSS Architecture",
       "Motion Systems",
-      "WCAG AA Accessibility",
+      "Client-side Form Validation",
       "Responsive Grids",
     ],
     accentHue: "#9e7bff",
@@ -232,15 +232,15 @@ export const DISCIPLINES: DisciplineItem[] = [
     title: "Backend & APIs",
     track: "Programming",
     summary:
-      "My deepest engineering strength. Modular NestJS services, Node.js/Express APIs, and strongly-typed Java systems engineered for clarity, testability, and throughput.",
-    exampleWork: "[PLACEHOLDER: FLAGSHIP NESTJS / JAVA API SERVICE]",
+      "Node.js and Express APIs with validated submissions, MongoDB persistence, protected operator workflows, and Stripe payment integrations.",
+    exampleWork: "NWA Second Stage Transition · Politely Handled Booking",
     categories: [
-      "NestJS",
       "Node.js & Express",
-      "Java",
-      "REST Architecture",
-      "Auth & RBAC",
-      "Data Modeling",
+      "Zod Validation",
+      "MongoDB & Mongoose",
+      "Stripe Checkout & Webhooks",
+      "Rate Limits & Access Control",
+      "Supabase & Edge Functions",
     ],
     accentHue: "#38c7b8",
   },
@@ -445,91 +445,69 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
-    slug: "nestjs-modular-api",
+    slug: "politely-handled-booking",
     index: "02",
-    title: "[PROJECT TITLE: NestJS Core API]",
+    title: "Politely Handled Booking Platform",
     track: "Programming",
-    year: "[YEAR]",
-    hook: "A modular NestJS and TypeScript backend built around clean domain boundaries, typed DTO validation, and predictable REST contracts.",
+    year: "Unlisted",
+    hook: "A guided salon booking flow connects service selection, appointment availability, and online deposits.",
     shortDescription:
-      "Placeholder Programming case study showcasing my primary backend stack (NestJS, Node.js, TypeScript). Swap in your real service name, endpoints, and GitHub link in src/data/content.ts.",
-    tags: ["NestJS", "TypeScript", "REST API", "Backend"],
-    tools: ["NestJS", "Node.js", "TypeScript", "PostgreSQL", "Docker"],
+      "A React and TypeScript booking experience built with Redux Toolkit, Supabase, and Stripe. The flow covers service options, appointment selection, customer details, and deposit payment.",
+    tags: ["React", "TypeScript", "Supabase", "Stripe", "Booking"],
+    tools: ["React", "TypeScript", "Redux Toolkit", "Supabase", "Stripe"],
     accentGradient: ["#143e47", "#1d3666"],
-    rightsStatus: "[PLACEHOLDER]",
-    repoUrl: "[YOUR GITHUB REPO URL]",
-    liveUrl: "[OPTIONAL LIVE API DOCS URL]",
+    rightsStatus: "Verified",
+    repoUrl: "https://github.com/Autridge/PolitelyHandled--Website",
+    liveUrl: "https://www.politelyhandled.com/",
     programming: {
       problem:
-        "[PLACEHOLDER — Describe the real engineering bottleneck: e.g., fragmented endpoints, inconsistent auth guards, or slow query paths that required a structured NestJS architecture.]",
+        "Customers need to choose a service and add-ons, find an available appointment, enter their details, and pay a deposit in one clear flow.",
       architecture:
-        "Feature-isolated NestJS modules (`AuthModule`, `UsersModule`, `CatalogModule`, `AuditModule`) communicating through typed service interfaces, global validation pipes, and centralized exception filters.",
+        "A React Router booking page coordinates a multi-step flow through Redux Toolkit. Supabase supplies service and booking data, while a Supabase Edge Function creates Stripe PaymentIntents and Stripe Elements handles payment. The client calculates available slots from existing bookings and configured business hours.",
       outcome:
-        "[PLACEHOLDER — Replace with real verified outcomes: e.g., OpenAPI specification, test coverage, deployment setup, or team handoff result.]",
+        "The repository implements a live service-to-payment booking flow with Supabase persistence. No usage or conversion metrics are published in the repository.",
       codeSnippet: {
-        filename: "src/modules/orders/orders.controller.ts",
+        filename: "src/store/index.ts",
         language: "typescript",
-        code: `@Controller('v1/orders')
-@UseGuards(JwtAuthGuard, RolesGuard)
-export class OrdersController {
-  constructor(private readonly ordersService: OrdersService) {}
+        code: `const { data, error } = await bookingsTable()
+  .insert({
+    client_name: payload.clientName,
+    service_id: payload.serviceId,
+    appointment_date: payload.appointmentDate,
+    appointment_time: payload.appointmentTime,
+    deposit_amount: payload.depositAmount ?? 25.0,
+    deposit_paid: true,
+    status: "confirmed",
+  })
+  .select()
+  .single();
 
-  @Post()
-  @Roles(Role.ADMIN, Role.OPERATOR)
-  create(@Body() dto: CreateOrderDto, @CurrentUser() actor: AuthActor) {
-    return this.ordersService.createTransactional(dto, actor.id);
-  }
-
-  @Get(':id')
-  findOne(@Param('id', ParseUUIDPipe) id: string) {
-    return this.ordersService.findByIdOrThrow(id);
-  }
-}`,
+if (error) return rejectWithValue(error);
+return data;`,
       },
       moduleGraph: [
         {
-          name: "AppModule",
-          role: "Root composition & config",
-          connectsTo: ["AuthModule", "CoreDomainModule", "AuditModule"],
+          name: "Booking Route",
+          role: "Multi-step customer flow",
+          connectsTo: ["Redux Booking State", "Stripe Elements"],
         },
         {
-          name: "AuthModule",
-          role: "JWT + RBAC Guards",
-          connectsTo: ["UsersModule"],
+          name: "Redux Booking State",
+          role: "Service, date, and customer data",
+          connectsTo: ["Supabase Data", "Booking Route"],
         },
         {
-          name: "CoreDomainModule",
-          role: "Controllers, DTOs, Services",
-          connectsTo: ["DatabaseModule", "AuditModule"],
+          name: "Supabase Data",
+          role: "Services and booking records",
+          connectsTo: ["Supabase Edge Function"],
         },
         {
-          name: "DatabaseModule",
-          role: "Transactional repository layer",
-          connectsTo: [],
+          name: "Supabase Edge Function",
+          role: "Creates Stripe PaymentIntent",
+          connectsTo: ["Stripe Elements"],
         },
       ],
-      endpoints: [
-        {
-          method: "POST",
-          path: "/api/v1/auth/login",
-          summary: "Issues signed access & refresh token pair",
-        },
-        {
-          method: "GET",
-          path: "/api/v1/orders",
-          summary: "Cursor-paginated query with filter validation",
-        },
-        {
-          method: "POST",
-          path: "/api/v1/orders",
-          summary: "Idempotent transactional resource creation",
-        },
-        {
-          method: "PATCH",
-          path: "/api/v1/orders/:id/status",
-          summary: "Role-gated state transition with audit entry",
-        },
-      ],
+      endpoints: [],
     },
   },
   {
@@ -570,72 +548,64 @@ export class OrdersController {
     },
   },
   {
-    slug: "java-service-engine",
+    slug: "nwa-second-stage-transition",
     index: "04",
-    title: "[PROJECT TITLE: Java Service Engine]",
+    title: "NWA Second Stage Transition",
     track: "Programming",
-    year: "[YEAR]",
-    hook: "Strongly-typed Java backend service focused on clean domain modeling, concurrency safety, and clear operational boundaries.",
+    year: "2026",
+    hook: "A nonprofit platform connects community support workflows, protected administration, and Stripe donations.",
     shortDescription:
-      "Placeholder case study representing my Java backend work. Replace with your real Java project, architecture notes, and repository link in src/data/content.ts.",
-    tags: ["Java", "Backend", "API Design"],
-    tools: ["Java", "REST", "SQL", "Docker"],
+      "A React and TypeScript nonprofit website backed by an Express and MongoDB API for public submissions, private operator workflows, and Stripe Checkout donations.",
+    tags: ["React", "TypeScript", "Express", "MongoDB", "Stripe"],
+    tools: ["React", "TypeScript", "Redux Toolkit", "Express", "Mongoose", "Stripe"],
     accentGradient: ["#2b2654", "#163f4f"],
-    rightsStatus: "[PLACEHOLDER]",
-    repoUrl: "[YOUR GITHUB REPO URL]",
+    rightsStatus: "Verified",
+    repoUrl: "https://github.com/Autridge/NWA-Transition",
+    liveUrl: "https://www.nwasecondstagetransition.org/",
     programming: {
       problem:
-        "[PLACEHOLDER — Describe the real problem solved in Java (data integrity, service orchestration, scheduling, or reporting pipeline).]",
+        "The organization needs accessible public forms for support and participation, while keeping operational data private and accepting donations through a trusted payment flow.",
       architecture:
-        "Layered controller → service → repository separation with immutable request/response records, explicit domain exceptions, and deterministic integration tests.",
+        "A React and TypeScript client calls an Express API backed by Mongoose. Zod schemas validate submissions; shared rate limits protect public forms, and private operator routes have additional access controls. Donations use Stripe-hosted Checkout with signed webhook confirmation, and the API is exposed through a serverless adapter.",
       outcome:
-        "[PLACEHOLDER — Insert verified outcome or architecture benchmark.]",
+        "The deployed site provides public contact, assessment, volunteer, event registration, and donation flows. Payment records are confirmed by signed Stripe webhooks; no traffic or donation metrics are published.",
       codeSnippet: {
-        filename: "src/main/java/com/autridge/ledger/LedgerService.java",
-        language: "java",
-        code: `public final class LedgerService {
-  private final LedgerRepository repository;
+        filename: "server/routes/assessments.js",
+        language: "javascript",
+        code: `import { submissions } from '../services/submissions.js';
+import { validate, assessmentInput } from '../middleware/validation.js';
 
-  public LedgerEntry post(PostEntryCommand cmd) {
-    Objects.requireNonNull(cmd, "command must not be null");
-    LedgerEntry entry = LedgerEntry.create(cmd.accountId(), cmd.amount(), cmd.currency());
-    return repository.saveAndFlush(entry);
-  }
-}`,
+router.post('/', validate(assessmentInput), submissions.assessment);`,
       },
       moduleGraph: [
         {
-          name: "ApiController",
-          role: "HTTP boundary & validation",
-          connectsTo: ["DomainService"],
+          name: "React Client",
+          role: "Public service and donation UI",
+          connectsTo: ["Express API"],
         },
         {
-          name: "DomainService",
-          role: "Business invariants",
-          connectsTo: ["RepositoryPort", "EventPublisher"],
+          name: "Express API",
+          role: "Routes, validation, rate limits",
+          connectsTo: ["MongoDB", "Stripe Checkout"],
         },
         {
-          name: "RepositoryPort",
-          role: "Relational persistence",
+          name: "MongoDB",
+          role: "Mongoose application records",
           connectsTo: [],
+        },
+        {
+          name: "Stripe Checkout",
+          role: "Hosted donation payment flow",
+          connectsTo: ["MongoDB"],
         },
       ],
       endpoints: [
-        {
-          method: "GET",
-          path: "/api/health",
-          summary: "Liveness & readiness check",
-        },
-        {
-          method: "POST",
-          path: "/api/v1/entries",
-          summary: "Validates and commits domain record",
-        },
-        {
-          method: "GET",
-          path: "/api/v1/entries/:id",
-          summary: "Retrieves immutable audit record",
-        },
+        { method: "POST", path: "/api/contacts", summary: "Validates and routes public contact submissions" },
+        { method: "POST", path: "/api/assessments", summary: "Validates assessment requests" },
+        { method: "POST", path: "/api/event-registrations", summary: "Validates event registrations" },
+        { method: "POST", path: "/api/volunteers", summary: "Validates volunteer submissions" },
+        { method: "POST", path: "/api/donations/checkout", summary: "Creates a Stripe-hosted donation checkout" },
+        { method: "POST", path: "/api/donations/webhook", summary: "Processes signed Stripe payment events" },
       ],
     },
   },
@@ -677,67 +647,60 @@ export class OrdersController {
     },
   },
   {
-    slug: "express-realtime-fullstack",
+    slug: "emw-cleaning-service",
     index: "06",
-    title: "[PROJECT TITLE: Full-Stack Web App]",
+    title: "EMW Cleaning Service Website",
     track: "Programming",
-    year: "[YEAR]",
-    hook: "Node.js + Express backend paired with a TypeScript React frontend—designed and built end-to-end.",
+    year: "Unlisted",
+    hook: "A responsive service website organizes cleaning options, pricing information, and a guided quote request interface.",
     shortDescription:
-      "Placeholder full-stack case study showing how design tokens, React components, and an Express API work together as one coherent product.",
-    tags: ["Node.js", "Express", "React", "Full-Stack"],
-    tools: ["Node.js", "Express", "React", "TypeScript"],
+      "A React and TypeScript marketing site built with Vite and Tailwind. Service and pricing content are centralized, and service selection can prefill the quote form.",
+    tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Marketing Site"],
+    tools: ["React", "TypeScript", "Vite", "Tailwind CSS", "Anime.js"],
     accentGradient: ["#193b47", "#352654"],
-    rightsStatus: "[PLACEHOLDER]",
-    repoUrl: "[YOUR GITHUB REPO URL]",
+    rightsStatus: "Verified",
+    repoUrl: "https://github.com/Autridge/EMW-Cleaning-Service",
+    liveUrl: "https://www.emwcleaningllc.com/",
     programming: {
-      problem: "[PLACEHOLDER — Describe the product goal and user workflow.]",
-      architecture:
-        "Express REST API with schema validation middleware, structured logging, and a typed React client consuming shared TypeScript response contracts.",
-      outcome:
-        "[PLACEHOLDER — Replace with real shipped outcome or client feedback.]",
+      problem: "Visitors need to understand the cleaning services and pricing, then prepare a quote request with the relevant service selected.",
+      architecture: "A single-page React application composes service, pricing, and contact sections from reusable components. Shared content and pricing data live in dedicated modules; App state passes a selected service into QuoteForm. The form validates in the browser and displays local confirmation state.",
+      outcome: "The repository contains the responsive marketing site and client-side quote interface. The quote form currently validates locally and displays a confirmation state; it does not send or persist a request to a backend.",
       codeSnippet: {
-        filename: "server/src/routes/projects.router.ts",
+        filename: "src/components/QuoteForm.tsx",
         language: "typescript",
-        code: `router.get('/projects', async (req, res, next) => {
-  try {
-    const filter = parseTrackFilter(req.query.track);
-    const items = await projectRepo.list({ track: filter });
-    res.status(200).json({ count: items.length, data: items });
-  } catch (error) {
-    next(error);
+        code: `const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+  const validationErrors = validate();
+  if (Object.keys(validationErrors).length > 0) {
+    setErrors(validationErrors);
+    return;
   }
-});`,
+  setSubmitted(true);
+};`,
       },
       moduleGraph: [
         {
-          name: "React Client",
-          role: "Typed UI + Design Tokens",
-          connectsTo: ["Express API"],
+          name: "App State",
+          role: "Selected service context",
+          connectsTo: ["Page Sections", "QuoteForm"],
         },
         {
-          name: "Express API",
-          role: "Validation + Routing",
-          connectsTo: ["Service Layer"],
+          name: "Page Sections",
+          role: "Services, pricing, and content",
+          connectsTo: ["Content & Pricing Data"],
         },
         {
-          name: "Service Layer",
-          role: "Business Rules + Storage",
+          name: "Content & Pricing Data",
+          role: "Centralized site copy and plan metadata",
+          connectsTo: ["Page Sections"],
+        },
+        {
+          name: "QuoteForm",
+          role: "Client-side validation and state",
           connectsTo: [],
         },
       ],
-      endpoints: [
-        {
-          method: "GET",
-          path: "/api/projects",
-          summary: "Lists records filtered by category or track",
-        },
-        {
-          method: "POST",
-          path: "/api/inquiries",
-          summary: "Validated submission endpoint with rate limit",
-        },
-      ],
+      endpoints: [],
     },
   },
 ];
