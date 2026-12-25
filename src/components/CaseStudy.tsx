@@ -41,6 +41,11 @@ export const CaseStudy: React.FC<CaseStudyProps> = ({ project }) => {
               View on Behance
             </MetalButton>
           )}
+          {project.externalLinks?.map((link) => (
+            <MetalButton key={link.url} href={link.url} intent="primary" trailing="arrow" neighborRefs={[headerRef]}>
+              {link.label}
+            </MetalButton>
+          ))}
           {project.repoUrl && !project.repoUrl.startsWith('[') && (
             <MetalButton href={project.repoUrl} intent="primary" trailing="arrow" neighborRefs={[headerRef]}>
               View Repository
