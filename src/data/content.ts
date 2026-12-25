@@ -1,4 +1,4 @@
-export type Track = "Graphics" | "Programming";
+export type Track = "Programming" | "Graphics";
 export type MetalPreset = "chromatic" | "silver" | "gold";
 
 export interface HeroStackImage {
@@ -126,7 +126,7 @@ export const SITE_CONFIG = {
   fullName: "Autridge B. Morris",
   roleLine: "Backend Engineer & Graphic Designer",
   tagline:
-    "A graphic designer who engineers, and a backend engineer who designs.",
+    "A backend engineer who designs, and a graphic designer who engineers.",
   heroSubcopy:
     "I build reliable backends and thoughtful brand identities, bringing structure to systems and clarity to visuals.",
   availability: {
@@ -192,26 +192,8 @@ export const HOW_I_WORK = [
 
 export const DISCIPLINES: DisciplineItem[] = [
   {
-    id: "graphic-brand",
-    index: "(01)",
-    title: "Graphic & Brand Design",
-    track: "Graphics",
-    summary:
-      "Identity systems built to hold together from a 16px favicon to a city-wide poster campaign. Clear mark geometry, strict grids, and usable brand books.",
-    exampleWork: "ND1 PROJECT · Monrovia Art Project [CONFIRM RIGHTS]",
-    categories: [
-      "Brand Identity",
-      "Logo Design",
-      "Visual Systems",
-      "Typography",
-      "Guidelines",
-      "Posters & Collateral",
-    ],
-    accentHue: "#5c8dff",
-  },
-  {
     id: "frontend-eng",
-    index: "(02)",
+    index: "(01)",
     title: "Frontend Engineering",
     track: "Programming",
     summary:
@@ -229,7 +211,7 @@ export const DISCIPLINES: DisciplineItem[] = [
   },
   {
     id: "backend-apis",
-    index: "(03)",
+    index: "(02)",
     title: "Backend & APIs",
     track: "Programming",
     summary:
@@ -244,6 +226,24 @@ export const DISCIPLINES: DisciplineItem[] = [
       "Supabase & Edge Functions",
     ],
     accentHue: "#38c7b8",
+  },
+  {
+    id: "graphic-brand",
+    index: "(03)",
+    title: "Graphic & Brand Design",
+    track: "Graphics",
+    summary:
+      "Identity systems built to hold together from a 16px favicon to a city-wide poster campaign. Clear mark geometry, strict grids, and usable brand books.",
+    exampleWork: "ND1 PROJECT · Monrovia Art Project [CONFIRM RIGHTS]",
+    categories: [
+      "Brand Identity",
+      "Logo Design",
+      "Visual Systems",
+      "Typography",
+      "Guidelines",
+      "Posters & Collateral",
+    ],
+    accentHue: "#5c8dff",
   },
   {
     id: "design-systems",
@@ -262,6 +262,7 @@ export const DISCIPLINES: DisciplineItem[] = [
     ],
     accentHue: "#e4b872",
   },
+
 ];
 
 export const APPROACH_COPY = {
@@ -410,8 +411,196 @@ export const TECH_STACK: StackItem[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
-    slug: "zurie",
+    slug: "politely-handled-booking",
     index: "01",
+    title: "Politely Handled Booking Platform",
+    track: "Programming",
+    year: "Unlisted",
+    hook: "A guided salon booking flow connects service selection, appointment availability, and online deposits.",
+    shortDescription:
+      "A React and TypeScript booking experience built with Redux Toolkit, Supabase, and Stripe. The flow covers service options, appointment selection, customer details, and deposit payment.",
+    tags: ["React", "TypeScript", "Supabase", "Stripe", "Booking"],
+    tools: ["React", "TypeScript", "Redux Toolkit", "Supabase", "Stripe"],
+    accentGradient: ["#143e47", "#1d3666"],
+    coverImage: "/images/politelyHandledHeroPage.png",
+    rightsStatus: "Verified",
+    repoUrl: "https://github.com/Autridge/PolitelyHandled--Website",
+    liveUrl: "https://www.politelyhandled.com/",
+    programming: {
+      problem:
+        "Customers need to choose a service and add-ons, find an available appointment, enter their details, and pay a deposit in one clear flow.",
+      architecture:
+        "A React Router booking page coordinates a multi-step flow through Redux Toolkit. Supabase supplies service and booking data, while a Supabase Edge Function creates Stripe PaymentIntents and Stripe Elements handles payment. The client calculates available slots from existing bookings and configured business hours.",
+      outcome:
+        "The repository implements a live service-to-payment booking flow with Supabase persistence. No usage or conversion metrics are published in the repository.",
+      codeSnippet: {
+        filename: "src/store/index.ts",
+        language: "typescript",
+        code: `const { data, error } = await bookingsTable()
+  .insert({
+    client_name: payload.clientName,
+    service_id: payload.serviceId,
+    appointment_date: payload.appointmentDate,
+    appointment_time: payload.appointmentTime,
+    deposit_amount: payload.depositAmount ?? 25.0,
+    deposit_paid: true,
+    status: "confirmed",
+  })
+  .select()
+  .single();
+
+if (error) return rejectWithValue(error);
+return data;`,
+      },
+      moduleGraph: [
+        {
+          name: "Booking Route",
+          role: "Multi-step customer flow",
+          connectsTo: ["Redux Booking State", "Stripe Elements"],
+        },
+        {
+          name: "Redux Booking State",
+          role: "Service, date, and customer data",
+          connectsTo: ["Supabase Data", "Booking Route"],
+        },
+        {
+          name: "Supabase Data",
+          role: "Services and booking records",
+          connectsTo: ["Supabase Edge Function"],
+        },
+        {
+          name: "Supabase Edge Function",
+          role: "Creates Stripe PaymentIntent",
+          connectsTo: ["Stripe Elements"],
+        },
+      ],
+      endpoints: [],
+    },
+  },
+  {
+    slug: "nwa-second-stage-transition",
+    index: "02",
+    title: "NWA Second Stage Transition",
+    track: "Programming",
+    year: "2026",
+    hook: "A nonprofit platform connects community support workflows, protected administration, and Stripe donations.",
+    shortDescription:
+      "A React and TypeScript nonprofit website backed by an Express and MongoDB API for public submissions, private operator workflows, and Stripe Checkout donations.",
+    tags: ["React", "TypeScript", "Express", "MongoDB", "Stripe"],
+    tools: ["React", "TypeScript", "Redux Toolkit", "Express", "Mongoose", "Stripe"],
+    accentGradient: ["#2b2654", "#163f4f"],
+    coverImage: "/images/nwaHeroPage.png",
+    rightsStatus: "Verified",
+    repoUrl: "https://github.com/Autridge/NWA-Transition",
+    liveUrl: "https://www.nwasecondstagetransition.org/",
+    programming: {
+      problem:
+        "The organization needs accessible public forms for support and participation, while keeping operational data private and accepting donations through a trusted payment flow.",
+      architecture:
+        "A React and TypeScript client calls an Express API backed by Mongoose. Zod schemas validate submissions; shared rate limits protect public forms, and private operator routes have additional access controls. Donations use Stripe-hosted Checkout with signed webhook confirmation, and the API is exposed through a serverless adapter.",
+      outcome:
+        "The deployed site provides public contact, assessment, volunteer, event registration, and donation flows. Payment records are confirmed by signed Stripe webhooks; no traffic or donation metrics are published.",
+      codeSnippet: {
+        filename: "server/routes/assessments.js",
+        language: "javascript",
+        code: `import { submissions } from '../services/submissions.js';
+import { validate, assessmentInput } from '../middleware/validation.js';
+
+router.post('/', validate(assessmentInput), submissions.assessment);`,
+      },
+      moduleGraph: [
+        {
+          name: "React Client",
+          role: "Public service and donation UI",
+          connectsTo: ["Express API"],
+        },
+        {
+          name: "Express API",
+          role: "Routes, validation, rate limits",
+          connectsTo: ["MongoDB", "Stripe Checkout"],
+        },
+        {
+          name: "MongoDB",
+          role: "Mongoose application records",
+          connectsTo: [],
+        },
+        {
+          name: "Stripe Checkout",
+          role: "Hosted donation payment flow",
+          connectsTo: ["MongoDB"],
+        },
+      ],
+      endpoints: [
+        { method: "POST", path: "/api/contacts", summary: "Validates and routes public contact submissions" },
+        { method: "POST", path: "/api/assessments", summary: "Validates assessment requests" },
+        { method: "POST", path: "/api/event-registrations", summary: "Validates event registrations" },
+        { method: "POST", path: "/api/volunteers", summary: "Validates volunteer submissions" },
+        { method: "POST", path: "/api/donations/checkout", summary: "Creates a Stripe-hosted donation checkout" },
+        { method: "POST", path: "/api/donations/webhook", summary: "Processes signed Stripe payment events" },
+      ],
+    },
+  },
+  {
+    slug: "emw-cleaning-service",
+    index: "03",
+    title: "EMW Cleaning Service Website",
+    track: "Programming",
+    year: "Unlisted",
+    hook: "A responsive service website organizes cleaning options, pricing information, and a guided quote request interface.",
+    shortDescription:
+      "A React and TypeScript marketing site built with Vite and Tailwind. Service and pricing content are centralized, and service selection can prefill the quote form.",
+    tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Marketing Site"],
+    tools: ["React", "TypeScript", "Vite", "Tailwind CSS", "Anime.js"],
+    accentGradient: ["#193b47", "#352654"],
+    coverImage: "/images/emwHeroPage.png",
+    rightsStatus: "Verified",
+    repoUrl: "https://github.com/Autridge/EMW-Cleaning-Service",
+    liveUrl: "https://www.emwcleaningllc.com/",
+    programming: {
+      problem: "Visitors need to understand the cleaning services and pricing, then prepare a quote request with the relevant service selected.",
+      architecture: "A single-page React application composes service, pricing, and contact sections from reusable components. Shared content and pricing data live in dedicated modules; App state passes a selected service into QuoteForm. The form validates in the browser and displays local confirmation state.",
+      outcome: "The repository contains the responsive marketing site and client-side quote interface. The quote form currently validates locally and displays a confirmation state; it does not send or persist a request to a backend.",
+      codeSnippet: {
+        filename: "src/components/QuoteForm.tsx",
+        language: "typescript",
+        code: `const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+  const validationErrors = validate();
+  if (Object.keys(validationErrors).length > 0) {
+    setErrors(validationErrors);
+    return;
+  }
+  setSubmitted(true);
+};`,
+      },
+      moduleGraph: [
+        {
+          name: "App State",
+          role: "Selected service context",
+          connectsTo: ["Page Sections", "QuoteForm"],
+        },
+        {
+          name: "Page Sections",
+          role: "Services, pricing, and content",
+          connectsTo: ["Content & Pricing Data"],
+        },
+        {
+          name: "Content & Pricing Data",
+          role: "Centralized site copy and plan metadata",
+          connectsTo: ["Page Sections"],
+        },
+        {
+          name: "QuoteForm",
+          role: "Client-side validation and state",
+          connectsTo: [],
+        },
+      ],
+      endpoints: [],
+    },
+  },
+  {
+    slug: "zurie",
+    index: "04",
     title: "ZURIE",
     track: "Graphics",
     year: "Unlisted",
@@ -525,75 +714,8 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
-    slug: "politely-handled-booking",
-    index: "02",
-    title: "Politely Handled Booking Platform",
-    track: "Programming",
-    year: "Unlisted",
-    hook: "A guided salon booking flow connects service selection, appointment availability, and online deposits.",
-    shortDescription:
-      "A React and TypeScript booking experience built with Redux Toolkit, Supabase, and Stripe. The flow covers service options, appointment selection, customer details, and deposit payment.",
-    tags: ["React", "TypeScript", "Supabase", "Stripe", "Booking"],
-    tools: ["React", "TypeScript", "Redux Toolkit", "Supabase", "Stripe"],
-    accentGradient: ["#143e47", "#1d3666"],
-    coverImage: "/images/politelyHandledHeroPage.png",
-    rightsStatus: "Verified",
-    repoUrl: "https://github.com/Autridge/PolitelyHandled--Website",
-    liveUrl: "https://www.politelyhandled.com/",
-    programming: {
-      problem:
-        "Customers need to choose a service and add-ons, find an available appointment, enter their details, and pay a deposit in one clear flow.",
-      architecture:
-        "A React Router booking page coordinates a multi-step flow through Redux Toolkit. Supabase supplies service and booking data, while a Supabase Edge Function creates Stripe PaymentIntents and Stripe Elements handles payment. The client calculates available slots from existing bookings and configured business hours.",
-      outcome:
-        "The repository implements a live service-to-payment booking flow with Supabase persistence. No usage or conversion metrics are published in the repository.",
-      codeSnippet: {
-        filename: "src/store/index.ts",
-        language: "typescript",
-        code: `const { data, error } = await bookingsTable()
-  .insert({
-    client_name: payload.clientName,
-    service_id: payload.serviceId,
-    appointment_date: payload.appointmentDate,
-    appointment_time: payload.appointmentTime,
-    deposit_amount: payload.depositAmount ?? 25.0,
-    deposit_paid: true,
-    status: "confirmed",
-  })
-  .select()
-  .single();
-
-if (error) return rejectWithValue(error);
-return data;`,
-      },
-      moduleGraph: [
-        {
-          name: "Booking Route",
-          role: "Multi-step customer flow",
-          connectsTo: ["Redux Booking State", "Stripe Elements"],
-        },
-        {
-          name: "Redux Booking State",
-          role: "Service, date, and customer data",
-          connectsTo: ["Supabase Data", "Booking Route"],
-        },
-        {
-          name: "Supabase Data",
-          role: "Services and booking records",
-          connectsTo: ["Supabase Edge Function"],
-        },
-        {
-          name: "Supabase Edge Function",
-          role: "Creates Stripe PaymentIntent",
-          connectsTo: ["Stripe Elements"],
-        },
-      ],
-      endpoints: [],
-    },
-  },
-  {
     slug: "foster-brand-guideline",
-    index: "03",
+    index: "05",
     title: "Foster Brand Guideline",
     track: "Graphics",
     year: "Unlisted",
@@ -729,71 +851,8 @@ return data;`,
     },
   },
   {
-    slug: "nwa-second-stage-transition",
-    index: "04",
-    title: "NWA Second Stage Transition",
-    track: "Programming",
-    year: "2026",
-    hook: "A nonprofit platform connects community support workflows, protected administration, and Stripe donations.",
-    shortDescription:
-      "A React and TypeScript nonprofit website backed by an Express and MongoDB API for public submissions, private operator workflows, and Stripe Checkout donations.",
-    tags: ["React", "TypeScript", "Express", "MongoDB", "Stripe"],
-    tools: ["React", "TypeScript", "Redux Toolkit", "Express", "Mongoose", "Stripe"],
-    accentGradient: ["#2b2654", "#163f4f"],
-    coverImage: "/images/nwaHeroPage.png",
-    rightsStatus: "Verified",
-    repoUrl: "https://github.com/Autridge/NWA-Transition",
-    liveUrl: "https://www.nwasecondstagetransition.org/",
-    programming: {
-      problem:
-        "The organization needs accessible public forms for support and participation, while keeping operational data private and accepting donations through a trusted payment flow.",
-      architecture:
-        "A React and TypeScript client calls an Express API backed by Mongoose. Zod schemas validate submissions; shared rate limits protect public forms, and private operator routes have additional access controls. Donations use Stripe-hosted Checkout with signed webhook confirmation, and the API is exposed through a serverless adapter.",
-      outcome:
-        "The deployed site provides public contact, assessment, volunteer, event registration, and donation flows. Payment records are confirmed by signed Stripe webhooks; no traffic or donation metrics are published.",
-      codeSnippet: {
-        filename: "server/routes/assessments.js",
-        language: "javascript",
-        code: `import { submissions } from '../services/submissions.js';
-import { validate, assessmentInput } from '../middleware/validation.js';
-
-router.post('/', validate(assessmentInput), submissions.assessment);`,
-      },
-      moduleGraph: [
-        {
-          name: "React Client",
-          role: "Public service and donation UI",
-          connectsTo: ["Express API"],
-        },
-        {
-          name: "Express API",
-          role: "Routes, validation, rate limits",
-          connectsTo: ["MongoDB", "Stripe Checkout"],
-        },
-        {
-          name: "MongoDB",
-          role: "Mongoose application records",
-          connectsTo: [],
-        },
-        {
-          name: "Stripe Checkout",
-          role: "Hosted donation payment flow",
-          connectsTo: ["MongoDB"],
-        },
-      ],
-      endpoints: [
-        { method: "POST", path: "/api/contacts", summary: "Validates and routes public contact submissions" },
-        { method: "POST", path: "/api/assessments", summary: "Validates assessment requests" },
-        { method: "POST", path: "/api/event-registrations", summary: "Validates event registrations" },
-        { method: "POST", path: "/api/volunteers", summary: "Validates volunteer submissions" },
-        { method: "POST", path: "/api/donations/checkout", summary: "Creates a Stripe-hosted donation checkout" },
-        { method: "POST", path: "/api/donations/webhook", summary: "Processes signed Stripe payment events" },
-      ],
-    },
-  },
-  {
     slug: "fresh-farm-agri-tech",
-    index: "05",
+    index: "06",
     title: "Fresh Farm — Agri-Tech Brand & Landing Page",
     track: "Graphics",
     year: "2023",
@@ -979,64 +1038,7 @@ router.post('/', validate(assessmentInput), submissions.assessment);`,
       credits: [],
     },
   },
-  {
-    slug: "emw-cleaning-service",
-    index: "06",
-    title: "EMW Cleaning Service Website",
-    track: "Programming",
-    year: "Unlisted",
-    hook: "A responsive service website organizes cleaning options, pricing information, and a guided quote request interface.",
-    shortDescription:
-      "A React and TypeScript marketing site built with Vite and Tailwind. Service and pricing content are centralized, and service selection can prefill the quote form.",
-    tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Marketing Site"],
-    tools: ["React", "TypeScript", "Vite", "Tailwind CSS", "Anime.js"],
-    accentGradient: ["#193b47", "#352654"],
-    coverImage: "/images/emwHeroPage.png",
-    rightsStatus: "Verified",
-    repoUrl: "https://github.com/Autridge/EMW-Cleaning-Service",
-    liveUrl: "https://www.emwcleaningllc.com/",
-    programming: {
-      problem: "Visitors need to understand the cleaning services and pricing, then prepare a quote request with the relevant service selected.",
-      architecture: "A single-page React application composes service, pricing, and contact sections from reusable components. Shared content and pricing data live in dedicated modules; App state passes a selected service into QuoteForm. The form validates in the browser and displays local confirmation state.",
-      outcome: "The repository contains the responsive marketing site and client-side quote interface. The quote form currently validates locally and displays a confirmation state; it does not send or persist a request to a backend.",
-      codeSnippet: {
-        filename: "src/components/QuoteForm.tsx",
-        language: "typescript",
-        code: `const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-  e.preventDefault();
-  const validationErrors = validate();
-  if (Object.keys(validationErrors).length > 0) {
-    setErrors(validationErrors);
-    return;
-  }
-  setSubmitted(true);
-};`,
-      },
-      moduleGraph: [
-        {
-          name: "App State",
-          role: "Selected service context",
-          connectsTo: ["Page Sections", "QuoteForm"],
-        },
-        {
-          name: "Page Sections",
-          role: "Services, pricing, and content",
-          connectsTo: ["Content & Pricing Data"],
-        },
-        {
-          name: "Content & Pricing Data",
-          role: "Centralized site copy and plan metadata",
-          connectsTo: ["Page Sections"],
-        },
-        {
-          name: "QuoteForm",
-          role: "Client-side validation and state",
-          connectsTo: [],
-        },
-      ],
-      endpoints: [],
-    },
-  },
+
 ];
 
 export const TIMELINE_ENTRIES: TimelineEntry[] = [
@@ -1219,7 +1221,7 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
 
 export const ABOUT_COPY = {
   headline: "Two crafts, one system of thought.",
-  lead: "I am Autridge B. Morris—a graphic designer who engineers, and a backend engineer who designs. Originally from Monrovia, Liberia and based in Kigali, Rwanda, I work across brand identity and server-side architecture.",
+  lead: "I am Autridge B. Morris—a backend engineer who designs, and a graphic designer who engineers. Originally from Monrovia, Liberia and based in Kigali, Rwanda, I work across server-side architecture and brand identity.",
   paragraphs: [
     "Most teams treat visual design and backend engineering as opposite ends of a hallway. In practice, both are exercises in structure: defining clear primitives, enforcing constraints, and removing noise until only what works remains.",
     "On the engineering side, my deepest strength is backend architecture—NestJS, Node.js, Express, and Java—paired with fluent TypeScript and JavaScript across full-stack React builds. On the design side, I build logos, visual identities, posters, and brand guidelines meant to survive real production.",

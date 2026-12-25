@@ -14,7 +14,7 @@ import styles from './WorkPage.module.css';
 type Filter = 'All' | Track;
 
 export const WorkPage: React.FC = () => {
-  usePageMeta(`Work — ${SITE_CONFIG.fullName}`, 'Graphics and Programming projects by Autridge B. Morris.');
+  usePageMeta(`Work — ${SITE_CONFIG.fullName}`, 'Programming and Graphics projects by Autridge B. Morris.');
   const [filter, setFilter] = useState<Filter>('All');
 
   const items = useMemo(
@@ -39,7 +39,7 @@ export const WorkPage: React.FC = () => {
           </div>
 
           <div className={styles.filterRow} role="group" aria-label="Filter archive by track">
-            {(['All', 'Graphics', 'Programming'] as Filter[]).map((track) => {
+            {(['All', 'Programming', 'Graphics'] as Filter[]).map((track) => {
               const active = filter === track;
               const btn = (
                 <button

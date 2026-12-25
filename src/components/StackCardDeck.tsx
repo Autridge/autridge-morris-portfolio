@@ -142,7 +142,7 @@ export const StackCardDeck: React.FC = () => {
   return (
     <div>
       <div className={styles.filterBar} role="group" aria-label="Filter projects by track">
-        {(['All', 'Graphics', 'Programming'] as FilterTrack[]).map((option) => {
+        {(['All', 'Programming', 'Graphics'] as FilterTrack[]).map((option) => {
           const active = filter === option;
           const btn = (
             <button

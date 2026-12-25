@@ -12,7 +12,7 @@ export const ContactPage: React.FC = () => {
   const formPanelRef = useRef<HTMLDivElement | null>(null);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [track, setTrack] = useState('Both (Design + Engineering)');
+  const [track, setTrack] = useState('Both (Engineering + Design)');
   const [brief, setBrief] = useState('');
   const [status, setStatus] = useState<string>('');
 
@@ -117,7 +117,7 @@ export const ContactPage: React.FC = () => {
                 >
                   <option>Backend / API Engineering (NestJS, Node, Java)</option>
                   <option>Graphic &amp; Brand Identity</option>
-                  <option>Both (Design + Engineering)</option>
+                  <option>Both (Engineering + Design)</option>
                 </select>
               </div>
 
