@@ -184,11 +184,13 @@ export const CaseStudy: React.FC<CaseStudyProps> = ({ project }) => {
                     {project.graphics.outcome}
                   </p>
                   <hr className="hairline" style={{ marginBlock: '1.25rem' }} />
-                  <ul style={{ margin: 0, paddingLeft: '1.1rem', color: 'var(--ink-muted)', fontSize: '0.86rem' }}>
-                    {project.graphics.credits.map((credit) => (
-                      <li key={credit}>{credit}</li>
-                    ))}
-                  </ul>
+                  {project.graphics.credits.length > 0 && (
+                    <ul style={{ margin: 0, paddingLeft: '1.1rem', color: 'var(--ink-muted)', fontSize: '0.86rem' }}>
+                      {project.graphics.credits.map((credit) => (
+                        <li key={credit}>{credit}</li>
+                      ))}
+                    </ul>
+                  )}
                 </GlassPanel>
               </div>
             </section>
