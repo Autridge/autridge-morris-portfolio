@@ -56,15 +56,129 @@
   }
 }
 
-@media (max-width: 640px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .cell:hover,
   .cell:hover .iconWrap {
     transform: none;
+  }
+}
+
+.mobileGroups {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mobileGroup {
+  min-width: 0;
+}
+
+.groupHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.5rem;
+  min-width: 0;
+}
+
+.groupLabel,
+.groupCount {
+  margin: 0;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.groupLabel {
+  letter-spacing: 0.08em;
+}
+
+.groupCount {
+  flex: 0 0 auto;
+  opacity: 0.82;
+}
+
+.groupRule {
+  flex: 1 1 auto;
+  min-width: 1rem;
+  height: 1px;
+  background: var(--hairline);
+}
+
+.chipList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chipItem {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 36px;
+  max-width: 100%;
+  padding: 0.42rem 0.72rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-primary);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.chip[data-proficiency='Specialty']::after,
+.chip[data-proficiency='Fluent']::after {
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  content: '';
+}
+
+.chipIcon {
+  display: inline-flex;
+  flex: 0 0 18px;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+}
+
+.chipIcon > svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+[data-theme='light'] .chip {
+  background: rgba(15, 20, 30, 0.04);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .chip {
+    background: var(--surface-fallback);
+  }
+}
+
+@media (prefers-contrast: more) {
+  .chip {
+    background: var(--surface-fallback);
+    border-color: var(--glass-border-strong);
   }
 }
