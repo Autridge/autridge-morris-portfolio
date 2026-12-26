@@ -234,7 +234,7 @@ export const DISCIPLINES: DisciplineItem[] = [
     track: "Graphics",
     summary:
       "Identity systems built to hold together from a 16px favicon to a city-wide poster campaign. Clear mark geometry, strict grids, and usable brand books.",
-    exampleWork: "ND1 PROJECT · Monrovia Art Project [CONFIRM RIGHTS]",
+    exampleWork: "ZURIE · Foster Brand Guideline · Fresh Farm / Agri-Tech",
     categories: [
       "Brand Identity",
       "Logo Design",
