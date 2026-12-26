@@ -3,27 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Autridge B. Morris — Graphic Designer &amp; Backend Engineer</title>
+    <title>Autridge B. Morris — Backend Engineer &amp; Graphic Designer</title>
     <link rel="canonical" href="https://www.autridge.me/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
     <meta
       name="description"
-      content="Portfolio of Autridge B. Morris — a graphic designer who engineers, and a backend engineer who designs. NestJS, Node.js, Java, TypeScript, and brand identity systems."
+      content="Autridge B. Morris is a Backend Engineer and Graphic Designer based in Kigali, Rwanda, building with NestJS, Node.js, Java, TypeScript, and brand identity systems."
     />
     <meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Autridge B. Morris — Graphic Designer &amp; Backend Engineer" />
+    <meta property="og:site_name" content="Autridge B. Morris" />
+    <meta property="og:title" content="Autridge B. Morris — Backend Engineer &amp; Graphic Designer" />
     <meta
       property="og:description"
-      content="A graphic designer who engineers, and a backend engineer who designs. Branding, visual systems, NestJS, Node.js, and Java APIs."
+      content="Autridge B. Morris is a Backend Engineer and Graphic Designer based in Kigali, Rwanda, building with NestJS, Node.js, Java, TypeScript, and brand identity systems."
     />
     <meta property="og:url" content="https://www.autridge.me/" />
     <meta property="og:image" content="https://www.autridge.me/images/hero-2.jpeg" />
     <meta property="og:image:alt" content="Autridge B. Morris" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Autridge B. Morris — Backend Engineer &amp; Graphic Designer" />
+    <meta
+      name="twitter:description"
+      content="Autridge B. Morris is a Backend Engineer and Graphic Designer based in Kigali, Rwanda, building with NestJS, Node.js, Java, TypeScript, and brand identity systems."
+    />
     <meta name="twitter:image" content="https://www.autridge.me/images/hero-2.jpeg" />
 
     <!-- Fonts: Editorial Grotesk Display + Clean Sans + Technical Mono -->
@@ -54,40 +60,90 @@
       })();
     </script>
 
-    <!-- Structured Data: Person JSON-LD -->
+    <!-- Structured Data: linked WebSite and Person entities -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Autridge B. Morris",
-        "image": "https://www.autridge.me/images/hero-2.jpeg",
-        "email": "mailto:talktoautridge@gmail.com",
-        "jobTitle": "Backend Engineer & Graphic Designer",
-        "description": "A graphic designer who engineers, and a backend engineer who designs.",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Kigali",
-          "addressCountry": "RW"
-        },
-        "sameAs": [
-          "https://www.behance.net/autridgemorris"
-        ],
-        "knowsAbout": [
-          "NestJS",
-          "Node.js",
-          "Express",
-          "Java",
-          "TypeScript",
-          "JavaScript",
-          "Graphic Design",
-          "Brand Identity",
-          "Visual Systems"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://www.autridge.me/#website",
+            "url": "https://www.autridge.me/",
+            "name": "Autridge B. Morris",
+            "description": "Autridge B. Morris is a Backend Engineer and Graphic Designer based in Kigali, Rwanda, building with NestJS, Node.js, Java, TypeScript, and brand identity systems.",
+            "publisher": { "@id": "https://www.autridge.me/#person" },
+            "about": { "@id": "https://www.autridge.me/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://www.autridge.me/#person",
+            "name": "Autridge B. Morris",
+            "alternateName": ["Autridge Morris", "Autridge"],
+            "url": "https://www.autridge.me/",
+            "mainEntityOfPage": "https://www.autridge.me/",
+            "image": "https://www.autridge.me/images/hero-2.jpeg",
+            "email": "mailto:talktoautridge@gmail.com",
+            "jobTitle": "Backend Engineer & Graphic Designer",
+            "description": "Autridge B. Morris is a Backend Engineer and Graphic Designer based in Kigali, Rwanda, building with NestJS, Node.js, Java, TypeScript, and brand identity systems.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Kigali",
+              "addressCountry": "RW"
+            },
+            "sameAs": [
+              "https://www.behance.net/autridgemorris",
+              "https://linkedin.com/in/autridge-morris-75b99125b"
+            ],
+            "knowsAbout": [
+              "NestJS",
+              "Node.js",
+              "Express",
+              "Java",
+              "Spring Boot",
+              "TypeScript",
+              "JavaScript",
+              "React",
+              "PostgreSQL",
+              "MongoDB",
+              "Docker",
+              "Figma",
+              "Typography",
+              "Illustrator",
+              "Photoshop",
+              "CorelDRAW",
+              "AI Prompting",
+              "Backend & APIs",
+              "Graphic & Brand Design",
+              "Brand Identity",
+              "Brand Guidelines",
+              "Visual Systems",
+              "Design Systems"
+            ]
+          }
         ]
       }
     </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>Autridge B. Morris — Backend Engineer &amp; Graphic Designer</h1>
+        <p>
+          Based in Kigali, Rwanda, Autridge builds backend services with NestJS, Node.js, Java, and TypeScript, and creates thoughtful brand identity systems.
+        </p>
+        <nav aria-label="Main navigation">
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/work">Work and projects</a></li>
+            <li><a href="/experience">Experience</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </nav>
+        <p><a href="mailto:talktoautridge@gmail.com">talktoautridge@gmail.com</a></p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
