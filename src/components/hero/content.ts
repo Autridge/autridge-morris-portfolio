@@ -11,14 +11,14 @@ export const hero = {
     {
       id: "hero-01",
       index: "01",
-      src: "/images/hero-1.jpeg",
+      src: "/images/Hero-4.png",
       alt: "Autridge B. Morris — portrait frame 01",
       gradient: ["#23488a", "#162442"] as const,
     },
     {
       id: "hero-02",
       index: "02",
-      src: "/images/hero-2.jpeg",
+      src: "/images/hero-1.jpeg",
       alt: "Autridge B. Morris — creative work frame 02",
       gradient: ["#583082", "#1f1c3d"] as const,
     },
