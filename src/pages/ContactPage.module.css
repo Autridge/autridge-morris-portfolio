@@ -18,6 +18,13 @@
   gap: 1rem;
 }
 
+.status {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
 .field {
   display: flex;
   flex-direction: column;
