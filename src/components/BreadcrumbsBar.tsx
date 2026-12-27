@@ -179,7 +179,7 @@ export const BreadcrumbsBar: React.FC = () => {
   const crumbs = useMemo(() => getCrumbs(pathname), [pathname]);
   const isHome = pathname === "/";
   const isAbout = pathname === "/about";
-  const showPrimaryNav = isHome || isAbout;
+  const showPrimaryNav = true;
   const cleanWordmark = useMemo(
     () =>
       SITE_CONFIG.wordmark
