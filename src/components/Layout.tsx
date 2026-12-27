@@ -20,6 +20,27 @@ export const Layout: React.FC<LayoutProps> = ({
   backdropGlyphs,
 }) => {
   const { pathname } = useLocation();
+  const [progress, setProgress] = React.useState(0);
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+      });
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -27,6 +48,7 @@ export const Layout: React.FC<LayoutProps> = ({
 
   return (
     <div className={styles.shell}>
+      <div className={styles.progress} aria-hidden="true" style={{ transform: `scaleX(${progress})` }} />
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -53,7 +75,7 @@ export const Layout: React.FC<LayoutProps> = ({
           className={styles.footerPanel}
         >
           <div className={styles.footerBrand}>
-            <p className={styles.footerTitle}>{SITE_CONFIG.fullName}.</p>
+            <p className={styles.footerTitle}>{SITE_CONFIG.fullName}<span aria-hidden="true">▪</span></p>
             <p className={styles.footerNote}>{SITE_CONFIG.tagline}</p>
           </div>
 

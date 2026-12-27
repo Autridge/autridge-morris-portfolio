@@ -80,7 +80,7 @@ export const WorkPage: React.FC = () => {
                     <span className="index-marker">
                       ({project.index}) · {project.track}
                     </span>
-                    <span className="index-marker">{project.year}</span>
+                    {project.year.toLowerCase() !== 'unlisted' && <span className="index-marker">{project.year}</span>}
                   </div>
 
                   <div className="glass-art-frame">

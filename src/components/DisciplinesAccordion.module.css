@@ -1,216 +1,136 @@
-.list {
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--hairline);
+  padding: clamp(1.6rem, 2.7vw, 2.45rem);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  border-radius: 16px;
+  background: #0d0d10;
+  transition: border-color 180ms ease;
 }
 
-.row {
-  border-bottom: 1px solid var(--hairline);
+.card:hover {
+  border-color: rgba(255, 255, 255, 0.16);
 }
 
-.trigger {
-  width: 100%;
-  background: transparent;
-  border: 0;
-  padding: clamp(1.25rem, 2.4vw, 1.85rem) 0;
-  display: grid;
-  grid-template-columns: 72px 1fr 44px;
-  align-items: center;
-  gap: 1rem;
-  text-align: left;
-  cursor: pointer;
-  color: var(--ink-primary);
-}
-
-.triggerTitle {
-  font-family: var(--font-display);
-  font-size: clamp(1.2rem, 2.3vw, 1.8rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-  transition:
-    transform var(--dur-med) var(--ease-out-expo),
-    color var(--dur-fast) ease;
-}
-
-.trigger:hover .triggerTitle {
-  transform: translateX(4px);
-}
-
-.plusCircle {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid var(--glass-border);
-  background: var(--glass-bg-subtle);
-  display: inline-grid;
-  place-items: center;
-  font-family: var(--font-mono);
-  font-size: 1.15rem;
-  transition:
-    background-color var(--dur-fast) ease,
-    border-color var(--dur-fast) ease,
-    transform 360ms var(--ease-out-expo);
-}
-
-.plusIcon {
-  display: inline-block;
-  line-height: 1;
-  transition: transform 360ms var(--ease-out-expo);
-}
-
-.plusIconOpen {
-  transform: rotate(45deg);
-}
-
-.trigger:hover .plusCircle {
-  background: var(--glass-bg-elevated);
-  border-color: var(--glass-border-strong);
-}
-
-/* Smooth GPU-friendly Grid Row Collapse/Expand */
-.panelShell {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition:
-    grid-template-rows 440ms var(--ease-out-expo),
-    opacity 320ms var(--ease-out-expo);
-}
-
-.panelShellOpen {
-  grid-template-rows: 1fr;
-  opacity: 1;
-}
-
-.panelOverflow {
-  overflow: hidden;
-}
-
-.panel {
-  padding: 0.75rem 0 2rem 72px;
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 1.5rem 2.5rem;
-  align-items: start;
-  transform: translate3d(0, -8px, 0);
-  transition: transform 440ms var(--ease-out-expo);
-}
-
-.panelShellOpen .panel {
-  transform: translate3d(0, 0, 0);
-}
-
-.leadBlock {
+.meta {
   display: flex;
-  gap: 1.15rem;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--ink-primary);
+  font: 400 0.7rem/1 var(--font-mono);
+  letter-spacing: 0.1em;
 }
 
-.thumbStack {
-  position: relative;
-  width: 86px;
-  height: 64px;
-  margin: 8px 8px 6px 8px;
-  flex-shrink: 0;
+.track {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.36rem 0.64rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.02);
+  color: rgba(245, 245, 245, 0.86);
+  font: 400 0.68rem/1 var(--font-mono);
+  letter-spacing: 0.09em;
 }
 
-.thumbCard {
-  position: absolute;
-  inset: 0;
-  border-radius: 12px;
-  border: 1px solid var(--glass-border-strong);
-  display: grid;
-  place-items: center;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #ffffff;
-  transition: transform 520ms var(--ease-out-expo);
+.card h3 {
+  margin: 1.65rem 0 0.95rem;
+  color: var(--ink-primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.05vw, 1.72rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
 }
 
-.thumbBack {
-  transform: translate(-5px, 3px) rotate(-5deg);
-  opacity: 0.55;
-}
-
-.thumbFront {
-  transform: translate(4px, -2px) rotate(2deg);
-}
-
-.panelShellOpen .thumbFront {
-  transform: translate(4px, -2px) rotate(2.5deg);
-}
-
-.summary {
-  margin: 0 0 0.65rem;
+.card p {
+  margin: 0;
+  max-width: 46ch;
   color: var(--ink-secondary);
-  font-size: 0.96rem;
+  font-family: var(--font-sans);
+  font-size: 0.93rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.62;
 }
 
 .example {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-micro);
-  color: var(--ink-muted);
+  display: grid;
+  gap: 0.48rem;
+  margin-top: 1.9rem;
 }
 
-.catBlock {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.65rem;
-}
-
-.catLabel {
-  font-family: var(--font-mono);
-  font-size: var(--text-micro);
-  color: var(--ink-muted);
+.example span {
+  color: var(--ink-primary);
+  font: 400 0.68rem/1 var(--font-mono);
+  letter-spacing: 0.11em;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 
-.pillWrap {
+.example strong {
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+
+.card ul {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-start;
-  align-items: center;
-  gap: 0.45rem;
-  width: 100%;
+  gap: 0.6rem;
+  list-style: none;
+  margin: 1.45rem 0 0;
+  padding: 0;
 }
 
-.pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.35rem 0.75rem;
-  border-radius: var(--pill-radius);
-  background: var(--glass-bg-elevated);
-  border: 1px solid var(--glass-border);
+.card li {
+  padding: 0.48rem 0.86rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.02);
+  color: rgba(245, 245, 245, 0.82);
+  font-family: var(--font-sans);
   font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--ink-primary);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+:global([data-theme='light']) .card {
+  border-color: var(--hairline);
+  background: var(--surface-elevated);
+}
+
+:global([data-theme='light']) .card:hover {
+  border-color: var(--hairline-strong);
+}
+
+:global([data-theme='light']) .track,
+:global([data-theme='light']) .card li {
+  border-color: var(--hairline);
+  background: rgba(9, 9, 11, 0.03);
+  color: var(--ink-secondary);
 }
 
 @media (max-width: 760px) {
-  .trigger {
-    grid-template-columns: 48px 1fr 44px;
-  }
-  .panel {
-    padding-left: 0;
+  .grid {
     grid-template-columns: 1fr;
+    gap: 1rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .trigger:hover .triggerTitle,
-  .plusIconOpen,
-  .panel {
-    transform: none;
-  }
-  .panelShell,
-  .panel,
-  .plusIcon,
-  .thumbCard {
+  .card {
     transition: none;
   }
 }

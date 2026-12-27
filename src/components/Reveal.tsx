@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { motionAllowed } from './hero/motion.config';
 
 export type RevealDirection = 'up' | 'left' | 'right' | 'scale';
 
@@ -21,17 +22,17 @@ export interface RevealProps {
 export const Reveal: React.FC<RevealProps> = ({
   children,
   delayMs = 0,
-  durationMs = 700,
+  durationMs = 480,
   direction = 'up',
-  distance = 20,
+  distance = 16,
   className = '',
 }) => {
   const ref = useRef<HTMLDivElement | null>(null);
   const reducedMotion = usePrefersReducedMotion();
-  const [revealed, setRevealed] = useState<boolean>(reducedMotion);
+  const [revealed, setRevealed] = useState<boolean>(reducedMotion || !motionAllowed());
 
   useEffect(() => {
-    if (reducedMotion) {
+    if (reducedMotion || !motionAllowed()) {
       setRevealed(true);
       return;
     }
@@ -44,6 +45,10 @@ export const Reveal: React.FC<RevealProps> = ({
     document.documentElement.setAttribute('data-reveal-ready', 'true');
     const el = ref.current;
     if (!el) return;
+    const onMotionChange = (event: Event) => {
+      if (!(event as CustomEvent<boolean>).detail) setRevealed(true);
+    };
+    window.addEventListener('abm-motion-change', onMotionChange);
 
     const rect = el.getBoundingClientRect();
     if (rect.top < window.innerHeight * 0.96) {
@@ -61,7 +66,7 @@ export const Reveal: React.FC<RevealProps> = ({
           }
         }
       },
-      { rootMargin: '0px 0px -6% 0px', threshold: 0.06 }
+      { rootMargin: '0px 0px -12% 0px', threshold: 0.12 }
     );
 
     observer.observe(el);
@@ -71,6 +76,7 @@ export const Reveal: React.FC<RevealProps> = ({
     }, 1200);
 
     return () => {
+      window.removeEventListener('abm-motion-change', onMotionChange);
       observer.disconnect();
       window.clearTimeout(safetyTimer);
     };

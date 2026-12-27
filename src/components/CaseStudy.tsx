@@ -24,7 +24,7 @@ export const CaseStudy: React.FC<CaseStudyProps> = ({ project }) => {
             </span>
             {project.track} Track
           </span>
-          <span className="index-marker">{project.year}</span>
+          {project.year.toLowerCase() !== 'unlisted' && <span className="index-marker">{project.year}</span>}
           {project.rightsStatus !== 'Verified' && (
             <span className="index-marker" style={{ color: 'var(--accent-warm)' }}>
               {project.rightsStatus}
@@ -32,29 +32,19 @@ export const CaseStudy: React.FC<CaseStudyProps> = ({ project }) => {
           )}
         </div>
 
-        <h1 className="display-heading">{project.title}.</h1>
+        <h1 className={`display-heading ${styles.caseTitle}`}>{project.title}<span aria-hidden="true">▪</span></h1>
         <p className={styles.hook}>{project.hook}</p>
 
         <div className={styles.actionRow}>
-          {project.externalUrl && (
-            <MetalButton href={project.externalUrl} intent="primary" trailing="arrow" neighborRefs={[headerRef]}>
-              View on Behance
-            </MetalButton>
-          )}
+          {project.externalUrl && <a href={project.externalUrl} target="_blank" rel="noreferrer noopener">View project ↗</a>}
           {project.externalLinks?.map((link) => (
-            <MetalButton key={link.url} href={link.url} intent="primary" trailing="arrow" neighborRefs={[headerRef]}>
-              {link.label}
-            </MetalButton>
+            <a key={link.url} href={link.url} target="_blank" rel="noreferrer noopener">{link.label} ↗</a>
           ))}
           {project.repoUrl && !project.repoUrl.startsWith('[') && (
-            <MetalButton href={project.repoUrl} intent="primary" trailing="arrow" neighborRefs={[headerRef]}>
-              View Repository
-            </MetalButton>
+            <a href={project.repoUrl} target="_blank" rel="noreferrer noopener">Repository ↗</a>
           )}
           {project.liveUrl && !project.liveUrl.startsWith('[') && (
-            <MetalButton href={project.liveUrl} intent="secondary" trailing="arrow" neighborRefs={[headerRef]}>
-              Live Demo
-            </MetalButton>
+            <a href={project.liveUrl} target="_blank" rel="noreferrer noopener">Live site ↗</a>
           )}
           <MetalButton to="/work" intent="secondary" trailing="none">
             All projects
@@ -63,6 +53,8 @@ export const CaseStudy: React.FC<CaseStudyProps> = ({ project }) => {
 
         <RegistrationMarks count={4} />
       </GlassPanel>
+
+      {project.coverImage && <figure className={styles.coverFrame}><img src={project.coverImage} alt={`${project.title} project visual`} loading="lazy" /></figure>}
 
       {/* ==================== GRAPHICS CASE STUDY (ND1 TEMPLATE) ==================== */}
       {project.graphics && (

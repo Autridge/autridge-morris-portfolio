@@ -1,0 +1,14 @@
+.page { width: min(100%, 1360px); margin-inline: auto; padding: 2rem clamp(1.25rem, 7vw, 7.5rem) 5rem; }
+.back { display: inline-flex; min-height: 44px; align-items: center; color: var(--ink-secondary); font-size: .86rem; text-decoration: none; }
+.grid { display: grid; grid-template-columns: minmax(260px, .85fr) 1.15fr; align-items: center; gap: clamp(2rem, 8vw, 8rem); padding-top: 2rem; }
+.portrait { max-width: 450px; justify-self: center; }
+.portrait img { width: 100%; max-height: 670px; object-fit: cover; mask-image: radial-gradient(ellipse 82% 78% at 50% 45%, #000 55%, transparent 100%); }
+.copy { max-width: 700px; }
+.eyebrow { color: var(--ink-muted); font: .72rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.copy h1 { margin: .65rem 0 1.2rem; font-size: clamp(2.6rem, 6vw, 5rem); line-height: .98; letter-spacing: -.06em; }
+.copy h1 span, .cta span { color: var(--accent-lime); }
+.lead { color: var(--ink-primary); font-size: clamp(1.1rem, 1.7vw, 1.35rem); line-height: 1.5; }
+.body { margin-top: 2rem; color: var(--ink-secondary); line-height: 1.7; }
+.body p { margin: 0 0 1rem; }
+.cta { display: inline-flex; align-items: center; min-height: 48px; margin-top: 1.5rem; padding: .75rem 1rem; border-radius: 5px; background: var(--accent-lime); color: #09090b; font-weight: 700; text-decoration: none; }
+@media (max-width: 760px) { .page { padding-top: .5rem; } .grid { display: flex; flex-direction: column; align-items: stretch; gap: .5rem; } .portrait { width: min(100%, 320px); align-self: center; } }

@@ -11,6 +11,9 @@ html {
   background-color: var(--backdrop-base);
 }
 
+html:not([data-motion='off']) { scroll-behavior: smooth; }
+html[data-motion='off'] { scroll-behavior: auto; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -28,6 +31,25 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+}
+
+section[id] { scroll-margin-top: 6rem; }
+@media (max-width: 860px) { section[id] { scroll-margin-top: 4.5rem; } }
+
+/* Editorial surfaces stay matte; only the navigation and mobile dock use blur. */
+.glass-panel, .glass-panel--elevated, .glass-panel--subtle, .glass-panel--opaque-stack, .glass-art-frame {
+  background: var(--surface-elevated) !important;
+  border-color: var(--hairline) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.glass-panel::before, .glass-panel::after, .glass-art-frame::before { display: none !important; }
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible { outline-color: var(--accent-lime); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
 img,
