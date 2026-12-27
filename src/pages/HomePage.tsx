@@ -1,5 +1,4 @@
 import React from "react";
-import { Link } from 'react-router-dom';
 import {
   APPROACH_COPY,
   DISCIPLINES,
@@ -17,6 +16,7 @@ import { Reveal } from "../components/Reveal";
 import { StackCardDeck } from "../components/StackCardDeck";
 import { StackStrip } from "../components/StackStrip";
 import { SectionHeader } from "../components/SectionHeader";
+import { ClosingCta } from "../components/ClosingCta";
 import styles from "./HomePage.module.css";
 
 export const HomePage: React.FC = () => {
@@ -118,36 +118,8 @@ export const HomePage: React.FC = () => {
           <ExperienceTimeline />
         </section>
 
-        {/* 6. CLOSING CONTACT CTA */}
-        <Reveal direction="scale" distance={16}>
-          <section id="contact" aria-labelledby="contact-cta-heading">
-            <div className={styles.ctaBox}>
-              <div>
-                <span className="eyebrow">
-                  (06) Next build
-                </span>
-                <h2
-                  id="contact-cta-heading"
-                  className="display-heading"
-                  style={{ marginTop: "0.75rem" }}
-                >
-                  Let's build<span className={styles.limePeriod}>▪</span>
-                </h2>
-                <p className={styles.ctaLead}>{SITE_CONFIG.heroSubcopy}</p>
-              </div>
-
-              <div className={styles.ctaActions}>
-                <a className={styles.emailLink} href={`mailto:${SITE_CONFIG.contact.email}`}>{SITE_CONFIG.contact.email} →</a>
-                <div className={styles.secondaryLinks}>
-                  <a href={SITE_CONFIG.contact.behance} target="_blank" rel="noreferrer noopener">Behance ↗</a>
-                  <a href={SITE_CONFIG.contact.linkedin} target="_blank" rel="noreferrer noopener">LinkedIn ↗</a>
-                  <Link to="/about">About →</Link>
-                </div>
-              </div>
-            </div>
-          </section>
-        </Reveal>
       </div>
+      <ClosingCta />
     </Layout>
   );
 };

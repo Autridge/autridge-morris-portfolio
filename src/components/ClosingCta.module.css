@@ -1,0 +1,199 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: clamp(4.5rem, 8.5vw, 7.5rem) 0 clamp(4rem, 7vw, 6.5rem);
+  scroll-margin-top: calc(var(--nav-h, 64px) + 1.5rem);
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 38% 58% at 6% 58%,
+    rgba(210, 216, 220, 0.085) 0%,
+    rgba(165, 170, 174, 0.03) 45%,
+    transparent 74%
+  );
+  pointer-events: none;
+}
+
+:global([data-theme="light"]) .section::before {
+  background: radial-gradient(
+    ellipse 38% 58% at 6% 58%,
+    rgba(9, 9, 11, 0.04) 0%,
+    transparent 72%
+  );
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: min(100%, 1360px);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3.7vw, 3.4rem);
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--ink-primary);
+  font: 400 0.7rem/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: clamp(1.4rem, 2.6vw, 2.25rem) 0 0;
+  color: var(--ink-primary);
+  font-family: var(--font-display);
+  font-size: clamp(3.6rem, 11vw, 9.75rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
+}
+
+.limePeriod {
+  display: inline-block;
+  width: 0.145em;
+  height: 0.145em;
+  margin-left: 0.045em;
+  vertical-align: baseline;
+  background: var(--accent-lime);
+}
+
+.lead {
+  max-width: 34ch;
+  margin: clamp(2rem, 4vw, 3.25rem) 0 0;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: clamp(1.05rem, 1.65vw, 1.35rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+  max-width: 100%;
+  margin-top: clamp(2.1rem, 3.6vw, 3rem);
+}
+
+.emailLink {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  max-width: 100%;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--accent-lime);
+  color: var(--ink-primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3.1vw, 2.55rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  text-decoration: none;
+  word-break: break-word;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.emailLink:hover,
+.emailLink:focus-visible {
+  color: var(--accent-lime);
+}
+
+.emailLink:focus-visible {
+  outline: 2px solid var(--accent-lime);
+  outline-offset: 6px;
+  border-radius: 2px;
+}
+
+.arrow {
+  display: inline-block;
+  transition: transform 200ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.emailLink:hover .arrow,
+.emailLink:focus-visible .arrow {
+  transform: translateX(5px);
+}
+
+.secondaryLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.secondaryLinks a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 36px;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.secondaryLinks a:hover,
+.secondaryLinks a:focus-visible {
+  color: var(--ink-primary);
+}
+
+.secondaryLinks a:focus-visible {
+  outline: 2px solid var(--accent-lime);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+:global([data-theme="light"]) .emailLink {
+  border-bottom-color: var(--accent-lime);
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 4rem 0 3.5rem;
+  }
+
+  .heading {
+    font-size: clamp(3.1rem, 15vw, 4.5rem);
+  }
+
+  .lead {
+    max-width: 32ch;
+    font-size: 1.02rem;
+  }
+
+  .emailLink {
+    padding-bottom: 0.5rem;
+    font-size: clamp(1.2rem, 5.4vw, 1.65rem);
+  }
+
+  .actions {
+    gap: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emailLink,
+  .arrow,
+  .secondaryLinks a {
+    transition: none;
+  }
+
+  .emailLink:hover .arrow,
+  .emailLink:focus-visible .arrow {
+    transform: none;
+  }
+}
