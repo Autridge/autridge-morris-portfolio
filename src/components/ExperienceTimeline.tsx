@@ -185,9 +185,10 @@ export const ExperienceTimeline: React.FC = () => {
     );
     if (targetNode) {
       animate(targetNode, {
-        scale: [1, 1.45, 1.15],
-        duration: 400,
-        ease: "outBack",
+        translateY: [8, 0],
+        opacity: [0.55, 1],
+        duration: 220,
+        ease: "outExpo",
       });
     }
 

@@ -3,122 +3,132 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 0;
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  border-radius: 16px;
+  background: #0d0d10;
+  overflow: clip;
 }
 
 /* --------------------------------------------------------------------------
-   Top Headbar
+   Top Headbar (Unified inside cockpit frame)
    -------------------------------------------------------------------------- */
 .metroHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem 1.25rem;
-  border-radius: var(--pill-radius);
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--glass-border);
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: transparent;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
 }
 
 .headerLeft {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.7rem;
+  min-width: 0;
 }
 
 .headerDot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent-primary, #6366f1);
-  box-shadow: 0 0 10px var(--accent-primary, #6366f1);
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  background: var(--accent-lime);
+  flex-shrink: 0;
 }
 
 .headerCode {
-  color: var(--ink-secondary);
-  font-weight: 500;
+  color: var(--ink-primary);
+  font-weight: 400;
 }
 
 .headerRight {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.15rem;
+  flex-shrink: 0;
 }
 
 .stationCounter {
-  color: var(--ink-muted);
+  color: var(--ink-primary);
+  font-weight: 400;
 }
 
 .stepControls {
   display: flex;
-  gap: 0.35rem;
+  gap: 0.45rem;
 }
 
 .stepBtn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
-  border: 1px solid var(--glass-border);
-  background: rgba(255, 255, 255, 0.05);
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.02);
   color: var(--ink-primary);
   cursor: pointer;
   font-family: var(--font-mono);
-  transition: all 0.18s ease;
+  font-size: 0.85rem;
+  font-weight: 400;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
 }
 
 .stepBtn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: var(--glass-border-strong);
+  background: var(--surface-subtle);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.stepBtn:focus-visible {
+  outline: 2px solid var(--accent-lime);
+  outline-offset: 2px;
 }
 
 .stepBtn:disabled {
-  opacity: 0.3;
+  opacity: 0.28;
   cursor: not-allowed;
 }
 
 /* --------------------------------------------------------------------------
-   HORIZONTAL TRANSIT BADGE STRIP (SUBWAY LINE RIBBON)
+   HORIZONTAL TRANSIT BADGE STRIP (MOBILE SUBWAY LINE RIBBON)
    -------------------------------------------------------------------------- */
 .badgeStripTrack {
   position: relative;
   width: 100%;
-  padding: 0.65rem 0.25rem;
+  padding: 0.7rem 0.35rem;
   overflow: hidden;
-  border-radius: var(--pill-radius);
-  background: var(--glass-bg-subtle);
-  border: 1px solid var(--hairline);
-  display: none; /* Appears on mobile/compact screens */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.015);
+  display: none;
 }
 
-/* Continuous Subway Rail Line running through the badges */
 .subwayRailBar {
   position: absolute;
   top: 50%;
-  left: 12px;
-  right: 12px;
-  height: 3px;
+  left: 14px;
+  right: 14px;
+  height: 2px;
   transform: translateY(-50%);
-  background: var(--hairline);
-  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
   pointer-events: none;
   z-index: 0;
 }
 
 .subwayRailActiveBeam {
   height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(
-    90deg,
-    var(--accent-primary),
-    var(--accent-secondary)
-  );
-  box-shadow: 0 0 10px var(--accent-primary);
-  transition: width 400ms var(--ease-out-expo);
+  background: var(--accent-lime);
+  transition: width 360ms var(--ease-out-expo);
 }
 
 .badgeStripScroll {
@@ -126,7 +136,7 @@
   z-index: 1;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 0.25rem 0.5rem;
+  padding: 0.2rem 0.5rem;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
@@ -141,120 +151,115 @@
   padding: 0;
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.55rem;
 }
 
 .badgeStationItem {
   flex-shrink: 0;
 }
 
-/* Station Badge - Authentic Metro Station Format: ● Oct '26: The Gym */
 .metroBadge {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  min-height: 32px;
+  min-height: 36px;
   padding: 0.35rem 0.75rem;
-  border-radius: var(--pill-radius);
-  border: 1px solid var(--glass-border);
-  background: var(--card-opaque-base);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0d0d10;
   color: var(--ink-secondary);
   font-family: var(--font-sans);
   font-size: 0.78rem;
-  font-weight: 500;
+  font-weight: 400;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
   transition:
-    transform 220ms var(--ease-out-expo),
-    border-color var(--dur-fast) ease,
-    color var(--dur-fast) ease,
-    background-color var(--dur-fast) ease;
+    border-color 160ms ease,
+    color 160ms ease,
+    background-color 160ms ease;
 }
 
 .metroBadge:hover {
   color: var(--ink-primary);
-  border-color: var(--glass-border-strong);
-  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.22);
 }
 
 .metroBadgeActive {
-  background: var(--glass-bg-elevated);
-  border-color: var(--accent-primary);
+  background: var(--surface-subtle);
+  border-color: var(--accent-lime);
   color: var(--ink-primary);
-  box-shadow: 0 0 16px rgba(130, 177, 255, 0.35);
-  transform: scale(1.04);
 }
 
 .badgeDot {
-  font-size: 0.7rem;
+  font-size: 0.65rem;
   line-height: 1;
   color: var(--ink-muted);
-  transition:
-    color var(--dur-fast) ease,
-    transform var(--dur-fast) ease;
 }
 
 .metroBadgeActive .badgeDot {
-  transform: scale(1.25);
+  color: var(--accent-lime) !important;
 }
 
 .badgeDotPulse {
   animation: pulse-ring 2s infinite ease-out;
 }
 
+@keyframes pulse-ring {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
 .badgeTimeText {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
+  font-size: 0.7rem;
+  font-weight: 400;
   color: var(--ink-muted);
 }
 
 .metroBadgeActive .badgeTimeText {
-  color: var(--accent-primary);
+  color: var(--accent-lime);
 }
 
 .badgeStationName {
-  font-weight: 600;
+  font-weight: 400;
   color: inherit;
 }
 
-/* Track Line Accent Colors */
-.dotProgramming {
-  color: #38bdf8 !important;
-}
-
-.dotGraphics {
-  color: #c084fc !important;
-}
-
+.dotProgramming,
+.dotGraphics,
 .dotEducation {
-  color: #fbbf24 !important;
+  color: var(--accent-lime) !important;
 }
 
 /* --------------------------------------------------------------------------
-   DESKTOP TWO-COLUMN GRID
+   DESKTOP TWO-COLUMN SPLIT (LEFT SPINE RAIL | RIGHT DETAIL STAGE)
    -------------------------------------------------------------------------- */
 .metroGrid {
   display: grid;
-  grid-template-columns: 360px 1fr;
-  gap: 2rem;
-  align-items: flex-start;
-  min-height: 560px;
+  grid-template-columns: clamp(320px, 37%, 420px) minmax(0, 1fr);
+  gap: 0;
+  align-items: stretch;
+  min-height: 580px;
 }
 
 .spineRail {
   position: relative;
   min-width: 0;
   overflow: visible;
-  padding: 0.75rem 0.5rem 0.75rem 0;
+  padding: 1.5rem 1.15rem 1.75rem 1rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .spineSvg {
   position: absolute;
   top: 0;
-  left: 0;
+  left: 1rem;
   width: 40px;
   height: 100%;
   pointer-events: none;
@@ -262,16 +267,16 @@
 }
 
 .spineTrackMuted {
-  stroke: rgba(255, 255, 255, 0.12);
-  stroke-width: 2px;
-  stroke-linecap: round;
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 1.5px;
+  stroke-linecap: butt;
 }
 
 .spinePulseActive {
-  stroke: var(--accent-primary, #6366f1);
-  stroke-width: 3px;
-  stroke-linecap: round;
-  filter: drop-shadow(0 0 6px var(--accent-primary, #6366f1));
+  stroke: var(--accent-lime);
+  stroke-width: 2px;
+  stroke-linecap: butt;
+  filter: none;
 }
 
 .stationList {
@@ -280,7 +285,7 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.35rem;
 }
 
 .stationItem {
@@ -293,52 +298,69 @@
   position: relative;
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr);
-  align-items: center;
+  align-items: start;
   width: 100%;
   min-width: 0;
-  padding: 0.8rem 0.75rem 0.8rem 0;
+  padding: 0.85rem 0.95rem 0.85rem 0;
   background: transparent;
   border: 1px solid transparent;
-  border-radius: 16px;
+  border-radius: 10px;
   cursor: pointer;
   text-align: left;
   transition:
-    background 0.18s ease,
-    border-color 0.18s ease,
-    transform var(--dur-fast) ease;
+    background-color 160ms ease,
+    border-color 160ms ease;
 }
 
 .stationBtn:hover {
-  background: rgba(255, 255, 255, 0.04);
-  transform: translateX(2px);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.stationBtn:focus-visible {
+  outline: 2px solid var(--accent-lime);
+  outline-offset: 2px;
 }
 
 .stationBtnActive {
-  background: rgba(255, 255, 255, 0.07);
-  border-color: rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.035);
+  border-color: rgba(255, 255, 255, 0.11);
 }
 
 .nodeHolder {
   display: flex;
   align-items: center;
   justify-content: center;
+  padding-top: 0.25rem;
 }
 
+/* Default (below active station): hollow muted gray square */
 .nodeMarker {
   width: 10px;
   height: 10px;
-  border-radius: 50%;
-  background: var(--ink-muted);
-  border: 2px solid var(--surface-base, #0b0f19);
-  transition: all 0.25s ease;
+  border-radius: 1px;
+  background: #0d0d10;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  box-sizing: border-box;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    transform 200ms ease;
 }
 
+/* Stations above active stop: hollow acid-lime square matching reference */
+.stationItem:has(~ .stationItem .stationBtnActive) .nodeMarker {
+  background: #0d0d10;
+  border-color: var(--accent-lime);
+}
+
+/* Active stop: solid filled acid-lime square */
 .stationBtnActive .nodeMarker {
-  background: var(--accent-primary, #6366f1);
-  box-shadow: 0 0 10px var(--accent-primary, #6366f1);
+  background: var(--accent-lime);
+  border-color: var(--accent-lime);
+  box-shadow: none;
 }
 
+/* Active / In-progress indicator preserved in acid-lime */
 .inProgressRing {
   position: relative;
   display: inline-flex;
@@ -352,7 +374,7 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  border: 1px dashed var(--accent-primary, #6366f1);
+  border: 1px dashed var(--accent-lime);
   animation: spinSlow 7s linear infinite;
 }
 
@@ -362,81 +384,89 @@
   }
 }
 
+/* Reference order: Role title on top, uppercase mono timeframe directly beneath */
 .stationMeta {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 0.26rem;
   padding-left: 0.35rem;
   min-width: 0;
 }
 
+.stationTitle {
+  order: 1;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: rgba(245, 245, 245, 0.56);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  transition: color 160ms ease;
+}
+
+.stationBtn:hover .stationTitle {
+  color: rgba(245, 245, 245, 0.82);
+}
+
+.stationBtnActive .stationTitle {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
 .stationMetaTop {
+  order: 2;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 0.5rem;
 }
 
 .stationYear {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--ink-secondary);
-  font-weight: 500;
-}
-
-.miniTrackBadge {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  padding: 0.1rem 0.35rem;
-  border-radius: 4px;
-  letter-spacing: 0.06em;
-  font-weight: 600;
-}
-
-.lineProgramming {
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.25);
-}
-
-.lineGraphics {
-  color: #c084fc;
-  background: rgba(192, 132, 252, 0.12);
-  border: 1px solid rgba(192, 132, 252, 0.25);
-}
-
-.lineEducation {
-  color: #fbbf24;
-  background: rgba(251, 191, 36, 0.12);
-  border: 1px solid rgba(251, 191, 36, 0.25);
-}
-
-.stationTitle {
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--ink-primary);
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-}
-
-.stationOrg {
-  font-size: 0.74rem;
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--ink-muted);
-  line-height: 1.4;
-  overflow-wrap: anywhere;
+}
+
+.stationBtnActive .stationYear {
+  color: var(--ink-secondary);
+}
+
+/* Hide rail-cluttering chips & org subtitles (org renders prominently in right stage) */
+.miniTrackBadge,
+.stationOrg {
+  display: none;
+}
+
+.lineProgramming,
+.lineGraphics,
+.lineEducation {
+  color: var(--ink-primary);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 /* --------------------------------------------------------------------------
-   Focal Stage Card
+   Focal Stage Panel (Flush right half — no nested card chrome)
    -------------------------------------------------------------------------- */
 .stageCol {
   position: sticky;
-  top: 5rem;
+  top: 5.5rem;
+  align-self: start;
+  min-width: 0;
 }
 
 .stageCard {
-  border-radius: var(--card-radius);
-  padding: clamp(1.5rem, 3.2vw, 2.2rem);
-  min-height: 520px;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  padding: clamp(2rem, 3.6vw, 3.25rem);
+  min-height: 540px;
   display: flex;
   flex-direction: column;
 }
@@ -444,68 +474,84 @@
 .stageInner {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.55rem;
   height: 100%;
 }
 
 .stageTop {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: flex-start;
-  gap: 1.5rem;
-  border-bottom: 1px solid var(--glass-border);
-  padding-bottom: 1.25rem;
+  gap: 1.15rem;
+  border-bottom: none;
+  padding-bottom: 0;
 }
 
 .stageIdentity {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.7rem;
+  width: 100%;
 }
 
 .stageBadgeRow {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
 }
 
 .stageTrackPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.72rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--ink-primary);
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  padding: 0.25rem 0.65rem;
-  border-radius: var(--pill-radius);
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1;
 }
 
+/* Active / In-progress indicator badge preserved in acid-lime */
 .liveTag {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
+  padding: 0.38rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid rgba(200, 255, 0, 0.28);
+  background: rgba(200, 255, 0, 0.08);
+  color: var(--accent-lime);
   font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #34d399;
-  padding: 0.2rem 0.6rem;
-  border-radius: var(--pill-radius);
-  background: rgba(52, 211, 153, 0.12);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1;
 }
 
 .liveDot {
   width: 6px;
   height: 6px;
-  border-radius: 50%;
-  background: #34d399;
-  box-shadow: 0 0 8px #34d399;
+  border-radius: 1px;
+  background: var(--accent-lime);
+  box-shadow: 0 0 8px rgba(200, 255, 0, 0.45);
+  flex-shrink: 0;
 }
 
 .entryTitle {
+  margin: 0.35rem 0 0;
   font-family: var(--font-display);
-  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
-  font-weight: 700;
+  font-size: clamp(1.75rem, 2.9vw, 2.65rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
   color: var(--ink-primary);
-  line-height: 1.2;
+  line-height: 1.12;
 }
 
 .orgLocationRow {
@@ -513,69 +559,76 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem;
-  font-size: 0.92rem;
-  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 400;
+  color: var(--ink-primary);
+  line-height: 1.45;
 }
 
 .orgName {
-  font-weight: 600;
+  font-weight: 400;
   color: var(--ink-primary);
 }
 
 .bulletSep {
-  opacity: 0.4;
+  opacity: 0.45;
 }
 
 .locName {
-  color: var(--ink-muted);
+  color: rgba(245, 245, 245, 0.82);
 }
 
+/* Inline mono TIMEFRAME directly below org/location matching reference */
 .dateBadge {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  text-align: right;
-  gap: 0.2rem;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0.65rem;
+  text-align: left;
   flex-shrink: 0;
 }
 
-.dateLabel {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  color: var(--ink-muted);
-  letter-spacing: 0.08em;
-}
-
+.dateLabel,
 .dateValue {
   font-family: var(--font-mono);
-  font-size: 0.88rem;
-  color: var(--ink-primary);
-  font-weight: 600;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
   white-space: nowrap;
 }
 
 .summaryText {
-  font-size: 1.02rem;
-  line-height: 1.6;
+  margin: 0;
+  max-width: 56ch;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 400;
+  line-height: 1.65;
   color: var(--ink-secondary);
 }
 
+/* Unboxed Deliverables & Impact list directly on surface */
 .highlightsBox {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  padding: 1.25rem;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid var(--glass-border);
+  gap: 1rem;
+  margin-top: 0.25rem;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
 }
 
 .highlightsTitle {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  color: var(--ink-muted);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
 }
 
 .highlightsList {
@@ -584,22 +637,33 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.85rem;
 }
 
 .highlightItem {
   display: flex;
   align-items: flex-start;
-  gap: 0.65rem;
-  font-size: 0.92rem;
-  line-height: 1.5;
+  gap: 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.52;
   color: var(--ink-primary);
+  max-width: 58ch;
 }
 
+/* Crisp 6x6 acid-lime square bullet regardless of glyph inside TSX */
 .highlightBullet {
-  color: var(--accent-primary, #6366f1);
-  font-family: var(--font-mono);
-  font-weight: 700;
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-top: 0.52rem;
+  border-radius: 1px;
+  background: var(--accent-lime);
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  overflow: hidden;
   flex-shrink: 0;
 }
 
@@ -608,50 +672,107 @@
   justify-content: space-between;
   align-items: center;
   margin-top: auto;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--glass-border);
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
   color: var(--ink-muted);
 }
 
 .footerHint {
   color: var(--ink-muted);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
+  font-weight: 400;
 }
 
 .stationIndexTag {
-  color: var(--accent-primary);
+  color: var(--accent-lime);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
+  font-size: 0.7rem;
+  font-weight: 400;
 }
 
 .mobileHint {
   display: none;
 }
+
 .desktopHint {
   display: inline;
 }
 
 /* --------------------------------------------------------------------------
-   RESPONSIVE: MOBILE & COMPACT VIEWPORTS (< 860px)
-   - Left rail hides.
-   - Horizontal Transit Badge Strip appears directly above the card stage.
+   LIGHT THEME OVERRIDES
+   -------------------------------------------------------------------------- */
+:global([data-theme="light"]) .metroWrapper {
+  border-color: var(--hairline);
+  background: var(--surface-elevated);
+}
+
+:global([data-theme="light"]) .metroHeader,
+:global([data-theme="light"]) .spineRail,
+:global([data-theme="light"]) .badgeStripTrack,
+:global([data-theme="light"]) .stageFooter {
+  border-color: var(--hairline);
+}
+
+:global([data-theme="light"]) .nodeMarker,
+:global([data-theme="light"])
+  .stationItem:has(~ .stationItem .stationBtnActive)
+  .nodeMarker {
+  background: var(--surface-elevated);
+}
+
+:global([data-theme="light"]) .nodeMarker {
+  border-color: rgba(9, 9, 11, 0.24);
+}
+
+:global([data-theme="light"]) .spineTrackMuted {
+  stroke: rgba(9, 9, 11, 0.14);
+}
+
+:global([data-theme="light"]) .stationTitle {
+  color: var(--ink-secondary);
+}
+
+:global([data-theme="light"]) .stationBtnActive {
+  background: rgba(9, 9, 11, 0.045);
+  border-color: var(--hairline-strong);
+}
+
+:global([data-theme="light"]) .stepBtn,
+:global([data-theme="light"]) .stageTrackPill,
+:global([data-theme="light"]) .metroBadge {
+  border-color: var(--hairline);
+  background: rgba(9, 9, 11, 0.03);
+}
+
+:global([data-theme="light"]) .liveTag {
+  border-color: rgba(77, 124, 15, 0.35);
+  background: rgba(77, 124, 15, 0.1);
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE: MOBILE & COMPACT VIEWPORTS (<= 860px)
    -------------------------------------------------------------------------- */
 @media (max-width: 860px) {
+  .metroHeader {
+    padding: 0.85rem 1.1rem;
+    font-size: 0.66rem;
+  }
+
   .badgeStripTrack {
-    display: block; /* Turns on the authentic subway ribbon */
+    display: block;
   }
 
   .spineRail {
-    display: none; /* Hide the vertical desktop rail on mobile */
+    display: none;
   }
 
   .metroGrid {
     grid-template-columns: 1fr;
-    gap: 1rem;
     min-height: auto;
   }
 
@@ -660,24 +781,12 @@
   }
 
   .stageCard {
-    padding: 1.35rem;
+    padding: 1.5rem 1.25rem;
     min-height: auto;
   }
 
-  .stageTop {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
-    padding-bottom: 1rem;
-  }
-
-  .dateBadge {
-    align-items: flex-start;
-    text-align: left;
-  }
-
   .entryTitle {
-    font-size: 1.25rem;
+    font-size: 1.45rem;
   }
 
   .summaryText {
@@ -685,13 +794,30 @@
   }
 
   .highlightItem {
-    font-size: 0.86rem;
+    font-size: 0.88rem;
   }
 
   .mobileHint {
     display: inline;
   }
+
   .desktopHint {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stepBtn,
+  .subwayRailActiveBeam,
+  .metroBadge,
+  .stationBtn,
+  .nodeMarker,
+  .stationTitle {
+    transition: none;
+  }
+
+  .inProgressRing::after,
+  .badgeDotPulse {
+    animation: none;
   }
 }
