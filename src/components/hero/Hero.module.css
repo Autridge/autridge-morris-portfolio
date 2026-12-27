@@ -1,151 +1,333 @@
 .hero {
+  min-height: min(820px, calc(100svh - 0.5rem));
   position: relative;
   isolation: isolate;
-  display: flex;
-  align-items: center;
-  width: 100%;
-  min-height: calc(100vh - var(--nav-h) - 2rem);
-  min-height: calc(100svh - var(--nav-h) - 2rem);
-  padding-block: clamp(1rem, 2.5vh, 1.5rem);
+  overflow: clip;
+  background: var(--backdrop-base);
+}
+
+/* Tight lower-left atmospheric glow anchored behind subheading & CTA */
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 34% 36% at 2% 96%,
+    rgba(220, 224, 226, 0.17) 0%,
+    rgba(165, 170, 174, 0.07) 42%,
+    transparent 74%
+  );
+  pointer-events: none;
+}
+
+:global([data-theme="light"]) .hero::before {
+  background: radial-gradient(
+    ellipse 34% 36% at 2% 96%,
+    rgba(9, 9, 11, 0.05) 0%,
+    transparent 70%
+  );
 }
 
 .content {
   position: relative;
-  z-index: 1;
-  width: min(100%, 1120px);
+  width: min(100%, 1360px);
+  min-height: min(820px, calc(100svh - 0.5rem));
   margin-inline: auto;
-  padding-inline: clamp(20px, 7vw, 120px);
+  padding: 5.5rem clamp(1.25rem, 3.7vw, 3.4rem) 2rem;
+  display: flex;
+  flex-direction: column;
 }
 
-.composition {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(1.25rem, 2.6vw, 2.25rem);
+.utility {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
+  gap: 1rem;
+  min-height: 40px;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--ink-primary);
+  font: 400 0.68rem var(--font-mono);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
 }
 
 .copy {
-  grid-column: 1 / span 6;
-  min-width: 0;
-  max-width: 560px;
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: clamp(0.45rem, 1vw, 0.75rem);
+  padding-top: clamp(3.4rem, 5.4vw, 4.75rem);
 }
 
-.roleLine {
-  margin-bottom: 0.4rem;
+.headlineRule {
+  align-self: stretch;
+  height: 1px;
+  margin-top: clamp(1.85rem, 3.2vw, 2.65rem);
+  background: var(--hairline);
 }
 
 .subheading {
-  max-width: 100%;
-  margin: 0.2rem 0 0.15rem;
+  max-width: 38ch;
+  margin: 1.35rem 0 0;
   color: var(--ink-primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.85vw, 1.48rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.42;
+}
+
+.cta {
+  width: auto;
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 1.35rem;
+  padding: 0 1.4rem;
+  border: 1px solid var(--accent-lime);
+  border-radius: 14px;
+  background: var(--accent-lime);
+  color: #080909;
   font-family: var(--font-sans);
-  font-size: clamp(0.96rem, 1.15vw, 1.08rem);
-  font-style: normal;
-  line-height: 1.45;
-  text-wrap: balance;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    transform 180ms var(--ease-out-expo),
+    filter 180ms ease;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 0.25rem;
+.cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
 }
 
+/* Scaled-back portrait showing shoulders/t-shirt with seamless 4-edge blend */
 .visual {
-  grid-column: 9 / span 4;
-  width: min(100%, 360px);
-  justify-self: end;
+  position: absolute;
+  z-index: 1;
+  top: 5rem;
+  right: 0;
+  bottom: 0;
+  width: min(52%, 700px);
+  pointer-events: none;
+  mix-blend-mode: lighten;
+}
+
+:global([data-theme="light"]) .visual {
+  mix-blend-mode: normal;
+}
+
+.visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      var(--backdrop-base) 0%,
+      rgba(9, 9, 11, 0.22) 22%,
+      rgba(9, 9, 11, 0.16) 78%,
+      var(--backdrop-base) 100%
+    ),
+    linear-gradient(
+      180deg,
+      var(--backdrop-base) 0%,
+      rgba(9, 9, 11, 0.14) 16%,
+      transparent 88%,
+      var(--backdrop-base) 100%
+    );
+}
+
+:global([data-theme="light"]) .visual::after {
+  background:
+    linear-gradient(
+      90deg,
+      var(--backdrop-base) 0%,
+      transparent 28%,
+      transparent 82%,
+      var(--backdrop-base) 100%
+    ),
+    linear-gradient(
+      180deg,
+      var(--backdrop-base) 0%,
+      transparent 16%,
+      transparent 90%,
+      var(--backdrop-base) 100%
+    );
+}
+
+.visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 36% 72%;
+  filter: brightness(0.92) contrast(1.06);
+  -webkit-mask-image:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 20%,
+      #000 80%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      #000 12%,
+      #000 96%,
+      transparent 100%
+    );
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 20%,
+      #000 80%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      #000 12%,
+      #000 96%,
+      transparent 100%
+    );
+  mask-composite: intersect;
 }
 
 .bottomControls {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 44px;
+  position: absolute;
+  right: clamp(1.25rem, 3.7vw, 3.4rem);
+  bottom: 1.35rem;
+  z-index: 2;
+  display: flex;
   align-items: center;
   gap: 1rem;
-  margin-top: clamp(0.7rem, 1.6vw, 1.2rem);
+  color: var(--ink-primary);
+  font: 400 0.68rem var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
 }
 
-.bottomControls > :first-child {
-  min-width: 0;
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
 }
 
-@media (min-width: 961px) {
-  .subheading {
-    white-space: nowrap;
-  }
+.status::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--accent-lime);
+  flex-shrink: 0;
 }
 
-@media (max-width: 960px) {
-  .hero {
-    align-items: flex-start;
-  }
-  .composition {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+.motionControl {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.motionControl:focus-within {
+  position: fixed;
+  inset: auto 1rem 4rem auto;
+  z-index: 5;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+}
+
+.desktopBreak {
+  display: initial;
+}
+
+@media (max-width: 900px) {
+  .visual {
+    width: 58%;
+    opacity: 0.78;
+    right: -2vw;
   }
   .copy {
-    grid-column: 1 / span 6;
-  }
-  .visual {
-    grid-column: 9 / span 4;
+    padding-top: 4rem;
   }
 }
 
 @media (max-width: 760px) {
-  .hero {
-    min-height: auto;
-    padding-block: 0.5rem 1.25rem;
+  .hero,
+  .content {
+    min-height: 680px;
   }
-  .composition {
-    display: flex;
+  .content {
+    padding: 5rem 1.25rem 1.5rem;
+  }
+  .utility {
+    align-items: flex-start;
     flex-direction: column;
-    align-items: stretch;
-    gap: 1rem;
-  }
-  .copy {
-    width: 100%;
-    max-width: none;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 54px;
+    font-size: 0.6rem;
   }
   .visual {
-    align-self: center;
-    justify-self: center;
+    top: 7.5rem;
+    right: -10%;
+    width: 84%;
+    opacity: 0.58;
+  }
+  .copy {
+    padding-top: 3.6rem;
+  }
+  .headlineRule {
+    margin-top: 1.65rem;
   }
   .subheading {
-    max-width: 38ch;
-    font-size: 1rem;
+    max-width: 31ch;
+    margin-top: 1.2rem;
+    font-size: 1.1rem;
   }
-  .actions {
-    width: 100%;
-    align-items: stretch;
-    flex-direction: column;
-    gap: 0.55rem;
-  }
-  .actions :global(a) {
-    width: 100%;
+  .desktopBreak {
+    display: none;
   }
   .bottomControls {
-    margin-top: 0.6rem;
+    right: 1.25rem;
+    bottom: 0.9rem;
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 420px) {
+  .hero,
   .content {
-    padding-inline: 20px;
+    min-height: 650px;
   }
-  .composition {
-    gap: 0.8rem;
+  .copy {
+    padding-top: 3rem;
   }
-  .subheading {
-    font-size: 0.96rem;
+  .visual {
+    width: 94%;
+    right: -16%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .subheading {
-    text-decoration: none;
+  .cta {
+    transition: none;
   }
 }

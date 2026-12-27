@@ -1,99 +1,83 @@
 import React, { useEffect, useRef } from "react";
-import { animate, createScope, stagger } from "animejs";
-import { hero as HERO_CONTENT, isHeroValue } from "./content";
-import { usePointerField } from "./usePointerField";
-import { MOTION, motionAllowed } from "./motion.config";
-import { HeroBackdrop } from "./HeroBackdrop";
+import { animate, stagger } from "animejs";
+import { SITE_CONFIG } from "../../data/content";
+import { motionAllowed } from "./motion.config";
 import { HeroName } from "./HeroName";
-import { MetalButton } from "../MetalButton";
 import { MotionToggle } from "./MotionToggle";
-import { PhotoStack } from "./PhotoStack";
-import { RegistrationMarks } from "../RegistrationMarks";
 import styles from "./Hero.module.css";
 
 export const Hero: React.FC = () => {
-  const heroRef = useRef<HTMLElement | null>(null);
-  const letterRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  const { pointer, rects } = usePointerField(letterRefs, heroRef);
-  const entranceRef = useRef<HTMLDivElement | null>(null);
-  const entranceScope = useRef<ReturnType<typeof createScope> | null>(null);
-  const subheading = HERO_CONTENT.subheadingOptions.find(isHeroValue);
-  const cvPath = isHeroValue(HERO_CONTENT.cvUrl) ? HERO_CONTENT.cvUrl : null;
+  const root = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    const root = entranceRef.current;
-    if (!root || !motionAllowed()) return;
-    let disposed = false;
-    let revealed = false;
-    const reveal = () => {
-      revealed = true;
-      root.querySelectorAll<HTMLElement>("[data-hero-enter]").forEach((target) => {
-        target.style.opacity = "1";
-        target.style.transform = "none";
-      });
-    };
-    const revealTimeout = window.setTimeout(reveal, 1200);
-    const firstImage = root.querySelector<HTMLImageElement>("[data-hero-photo] img");
-    const imageReady = firstImage?.decode().catch(() => undefined) ?? Promise.resolve();
-    void Promise.all([document.fonts.ready, imageReady]).then(() => {
-      if (disposed || revealed || !motionAllowed()) return;
-      try {
-        entranceScope.current = createScope({ root }).add(() => {
-          const targets = root.querySelectorAll("[data-hero-enter]");
-          if (targets.length) {
-            animate(targets, {
-              opacity: [0, 1],
-              y: [MOTION.distance.entranceY, 0],
-              duration: MOTION.duration.entrance,
-              delay: stagger(MOTION.stagger.entrance),
-              ease: MOTION.ease.out,
-              onComplete: reveal,
-            });
-          }
-        });
-      } catch {
-        reveal();
-      }
+    const node = root.current;
+    if (!node || !motionAllowed()) return;
+    const targets = node.querySelectorAll<HTMLElement>("[data-hero-enter]");
+    const portrait = node.querySelector<HTMLElement>("[data-hero-visual]");
+    animate(targets, {
+      opacity: [0, 1],
+      y: [16, 0],
+      duration: 500,
+      delay: stagger(50),
+      ease: "out(4)",
     });
-    const stopEntrance = (event: Event) => {
-      if ((event as CustomEvent<boolean>).detail) return;
-      entranceScope.current?.revert();
-      entranceScope.current = null;
-    };
-    window.addEventListener("abm-motion-change", stopEntrance);
-    return () => {
-      disposed = true;
-      window.clearTimeout(revealTimeout);
-      window.removeEventListener("abm-motion-change", stopEntrance);
-      entranceScope.current?.revert();
-      entranceScope.current = null;
-    };
+    if (portrait) {
+      animate(portrait, {
+        opacity: [0, 1],
+        duration: 680,
+        ease: "out(3)",
+      });
+    }
   }, []);
 
   return (
-    <section id="top" ref={heroRef} className={styles.hero} aria-label="Introduction">
-      <HeroBackdrop />
-      <div ref={entranceRef} className={styles.content}>
-        <div className={styles.composition}>
-          <div className={styles.copy}>
-            <span className={`eyebrow ${styles.roleLine}`} data-hero-enter>
-              <span className="eyebrow-dot" aria-hidden="true"><span className="eyebrow-dot__plus" /></span>
-              {HERO_CONTENT.roleLine}
-            </span>
-            <div data-hero-enter><HeroName pointer={pointer} letterRefs={letterRefs} rects={rects.current} /></div>
-            {subheading && <p className={styles.subheading} data-hero-enter>{subheading}</p>}
-            <div className={styles.actions} data-hero-enter>
-              <MetalButton href="#selected-work-heading" target="_self" intent="primary" trailing="arrow">See the work</MetalButton>
-              {cvPath && <MetalButton href={cvPath} intent="secondary" trailing="arrow">Download CV</MetalButton>}
-            </div>
+    <section
+      id="top"
+      ref={root}
+      className={styles.hero}
+      aria-label="Introduction"
+    >
+      <div className={styles.content}>
+        <div className={styles.utility}>
+          <span>Software Engineer + Graphic Designer</span>
+          <span>{SITE_CONFIG.availability.location}</span>
+        </div>
+        <div className={styles.copy}>
+          <div data-hero-enter>
+            <HeroName />
           </div>
-          <div className={styles.visual}>
-            <PhotoStack />
-          </div>
+          <div
+            className={styles.headlineRule}
+            aria-hidden="true"
+            data-hero-enter
+          />
+          <p className={styles.subheading} data-hero-enter>
+            I ship backend-first software, shape the
+            <br className={styles.desktopBreak} /> interface, and polish with
+            design.
+          </p>
+          <a className={styles.cta} data-hero-enter href="#work">
+            See the work
+          </a>
+        </div>
+        <div className={styles.visual} data-hero-visual>
+          <img
+            src="/images/hero-3.jpeg"
+            alt={`${SITE_CONFIG.fullName} portrait`}
+            loading="eager"
+            decoding="async"
+            {...({
+              fetchpriority: "high",
+            } as React.ImgHTMLAttributes<HTMLImageElement>)}
+          />
         </div>
         <div className={styles.bottomControls}>
-          <RegistrationMarks count={4} />
-          <MotionToggle />
+          <span className={styles.status}>
+            {SITE_CONFIG.availability.badge}
+          </span>
+          <span className={styles.motionControl}>
+            <MotionToggle />
+          </span>
         </div>
       </div>
     </section>
