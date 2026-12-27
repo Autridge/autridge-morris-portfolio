@@ -737,6 +737,10 @@
   color: var(--ink-secondary);
 }
 
+:global([data-theme="light"]) .locName {
+  color: var(--ink-secondary);
+}
+
 :global([data-theme="light"]) .stationBtnActive {
   background: rgba(9, 9, 11, 0.045);
   border-color: var(--hairline-strong);

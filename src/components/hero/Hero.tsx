@@ -57,7 +57,7 @@ export const Hero: React.FC = () => {
             <br className={styles.desktopBreak} /> interface, and polish with
             design.
           </p>
-          <div data-hero-enter>
+          <div className={styles.ctaWrap} data-hero-enter>
             <MetalButton to="/#work" intent="primary" trailing="arrow">
               See the work
             </MetalButton>

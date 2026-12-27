@@ -82,6 +82,10 @@
   line-height: 1.42;
 }
 
+.ctaWrap {
+  margin-top: 1.25rem;
+}
+
 /* Scaled-back portrait showing shoulders/t-shirt with seamless 4-edge blend */
 .visual {
   position: absolute;
@@ -95,6 +99,7 @@
 }
 
 :global([data-theme="light"]) .visual {
+  display: none;
   mix-blend-mode: normal;
 }
 
@@ -244,10 +249,10 @@
 @media (max-width: 760px) {
   .hero,
   .content {
-    min-height: 680px;
+    min-height: max(560px, calc(100svh - 3.75rem));
   }
   .content {
-    padding: 5rem 1.25rem 1.5rem;
+    padding: 4.25rem 1.25rem 1.5rem;
   }
   .utility {
     align-items: flex-start;
@@ -264,7 +269,7 @@
     opacity: 0.58;
   }
   .copy {
-    padding-top: 3.6rem;
+    padding-top: 2.25rem;
   }
   .headlineRule {
     margin-top: 1.65rem;
@@ -286,10 +291,10 @@
 @media (max-width: 420px) {
   .hero,
   .content {
-    min-height: 650px;
+    min-height: max(540px, calc(100svh - 3.75rem));
   }
   .copy {
-    padding-top: 3rem;
+    padding-top: 1.75rem;
   }
   .visual {
     width: 94%;
