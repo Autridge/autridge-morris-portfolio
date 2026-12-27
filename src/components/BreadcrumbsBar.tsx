@@ -436,6 +436,7 @@ export const BreadcrumbsBar: React.FC = () => {
           )}
 
           <div className={styles.desktopRight}>
+            <ThemeToggle />
             <MetalButton
               to="/contact"
               intent="primary"
