@@ -10,8 +10,12 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@datadog/browser-rum": "^7.22.0",
+    "@datadog/browser-rum-react": "^7.22.0",
     "@emotion/react": "^11.13.3",
     "@emotion/styled": "^11.13.0",
+    "@fontsource/aileron": "^6.0.0",
+    "@fontsource/fragment-mono": "^6.0.0",
     "@mui/lab": "^6.0.0-beta.14",
     "@mui/material": "^6.1.7",
     "animejs": "^5.0.0",
