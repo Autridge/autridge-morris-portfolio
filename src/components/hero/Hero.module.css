@@ -82,35 +82,6 @@
   line-height: 1.42;
 }
 
-.cta {
-  width: auto;
-  min-height: 46px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  margin-top: 1.35rem;
-  padding: 0 1.4rem;
-  border: 1px solid var(--accent-lime);
-  border-radius: 14px;
-  background: var(--accent-lime);
-  color: #080909;
-  font-family: var(--font-sans);
-  font-size: 0.86rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  text-decoration: none;
-  transition:
-    transform 180ms var(--ease-out-expo),
-    filter 180ms ease;
-}
-
-.cta:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.04);
-}
-
 /* Scaled-back portrait showing shoulders/t-shirt with seamless 4-edge blend */
 .visual {
   position: absolute;
@@ -323,11 +294,5 @@
   .visual {
     width: 94%;
     right: -16%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cta {
-    transition: none;
   }
 }

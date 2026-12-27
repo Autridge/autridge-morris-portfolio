@@ -4,6 +4,7 @@ import { SITE_CONFIG } from "../../data/content";
 import { motionAllowed } from "./motion.config";
 import { HeroName } from "./HeroName";
 import { MotionToggle } from "./MotionToggle";
+import { MetalButton } from "../MetalButton";
 import styles from "./Hero.module.css";
 
 export const Hero: React.FC = () => {
@@ -56,9 +57,11 @@ export const Hero: React.FC = () => {
             <br className={styles.desktopBreak} /> interface, and polish with
             design.
           </p>
-          <a className={styles.cta} data-hero-enter href="#work">
-            See the work
-          </a>
+          <div data-hero-enter>
+            <MetalButton to="/#work" intent="primary" trailing="arrow">
+              See the work
+            </MetalButton>
+          </div>
         </div>
         <div className={styles.visual} data-hero-visual>
           <img

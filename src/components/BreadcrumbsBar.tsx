@@ -442,6 +442,7 @@ export const BreadcrumbsBar: React.FC = () => {
               trailing="none"
               className={styles.hireButton}
               ariaLabel="Hire me"
+              disableFx
             >
               Hire me
             </MetalButton>

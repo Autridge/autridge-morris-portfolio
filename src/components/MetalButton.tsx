@@ -10,6 +10,8 @@ interface BaseProps {
   neighborRefs?: Array<React.RefObject<HTMLElement | null>>;
   className?: string;
   ariaLabel?: string;
+  /** Skip the optional WebGL wrapper for controls that must render immediately. */
+  disableFx?: boolean;
 }
 
 type ButtonVariant = BaseProps & {
@@ -42,6 +44,7 @@ export const MetalButton: React.FC<MetalButtonProps> = (props) => {
     neighborRefs,
     className = '',
     ariaLabel,
+    disableFx = false,
   } = props;
 
   const classes = [styles.btn, intent === 'primary' ? styles.primary : styles.secondary, className]
@@ -92,6 +95,8 @@ export const MetalButton: React.FC<MetalButtonProps> = (props) => {
       </button>
     );
   }
+
+  if (disableFx) return host;
 
   return (
     <MetalSurface
