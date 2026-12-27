@@ -5,6 +5,13 @@
   pointer-events: none;
 }
 
+:global([data-modal-open='true']) .header,
+:global([data-modal-open='true']) .mobileDock {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 /* Matches Hero .content width and horizontal gutter so edges align flush */
 .desktopWrap {
   box-sizing: border-box;
