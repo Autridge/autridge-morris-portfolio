@@ -139,6 +139,7 @@ export const SITE_CONFIG = {
   },
   contact: {
     email: "talktoautridge@gmail.com",
+    formSubmitToken: "bc5d92ec52096a62a09861abac235dd2",
     behance: "https://www.behance.net/autridgemorris",
     linkedin: "https://linkedin.com/in/autridge-morris-75b99125b",
   },

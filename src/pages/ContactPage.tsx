@@ -29,7 +29,7 @@ export const ContactPage: React.FC = () => {
 
     try {
       const response = await fetch(
-        `https://formsubmit.co/ajax/${SITE_CONFIG.contact.email}`,
+        `https://formsubmit.co/ajax/${SITE_CONFIG.contact.formSubmitToken}`,
         {
           method: "POST",
           headers: {
