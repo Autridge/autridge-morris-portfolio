@@ -27,7 +27,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 0.45rem;
-  padding-block: .9rem;
+  padding-block: 0.9rem;
   border-bottom: 1px solid var(--hairline);
 }
 

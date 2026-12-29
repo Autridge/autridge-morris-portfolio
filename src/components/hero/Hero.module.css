@@ -235,6 +235,16 @@
   display: initial;
 }
 
+@media (max-width: 860px) {
+  .hero {
+    margin-top: calc(-1 * (var(--nav-h) + 2rem));
+    margin-bottom: 0;
+  }
+  .content {
+    padding-top: 4.5rem;
+  }
+}
+
 @media (max-width: 900px) {
   .visual {
     width: 58%;
@@ -252,7 +262,7 @@
     min-height: max(560px, calc(100svh - 3.75rem));
   }
   .content {
-    padding: 4.25rem 1.25rem 1.5rem;
+    padding: 4.5rem 1.25rem 1.5rem;
   }
   .utility {
     align-items: flex-start;
