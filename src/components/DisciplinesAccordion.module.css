@@ -127,10 +127,33 @@
     grid-template-columns: 1fr;
     gap: 1rem;
   }
+
+  .card {
+    position: sticky;
+    top: calc(5.5rem + (var(--card-index, 0) * 12px));
+    z-index: calc(10 + var(--card-index, 0));
+    animation: card-enter 280ms var(--ease-out-expo) both;
+  }
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .card {
     transition: none;
+    animation: none;
   }
+}
+
+:global([data-motion='off']) .card {
+  animation: none;
 }
