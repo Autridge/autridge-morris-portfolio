@@ -462,10 +462,7 @@ export const BreadcrumbsBar: React.FC = () => {
             <span>{cleanWordmark}</span>
             <span className={styles.wordmarkDot} aria-hidden="true" />
           </Link>
-          <span
-            className={styles.mobileStatusDot}
-            aria-label={SITE_CONFIG.availability.badge}
-          />
+
           {!isHome && (
             <nav className={styles.mobileBreadcrumb} aria-label="Breadcrumb">
               <ol>
