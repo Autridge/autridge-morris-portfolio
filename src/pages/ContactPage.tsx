@@ -1,4 +1,5 @@
 import React, { useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { SITE_CONFIG } from "../data/content";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { GlassPanel } from "../components/GlassPanel";
@@ -81,18 +82,23 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <Layout backdropGlyphs={["@", "+"]}>
+    <Layout backdropGlyphs={["@", "+"]} showNavigation={false}>
       <div className="container">
-        <div style={{ marginBottom: "1.75rem" }}>
-          <span className="eyebrow">
-            <span className="eyebrow-dot" aria-hidden="true">
-              +
+        <div className={styles.pageHeader}>
+          <div>
+            <span className="eyebrow">
+              <span className="eyebrow-dot" aria-hidden="true">
+                +
+              </span>
+              Direct line
             </span>
-            Direct line
-          </span>
-          <h1 className="display-heading" style={{ marginTop: "0.6rem" }}>
-            Contact.
-          </h1>
+            <h1 className="display-heading" style={{ marginTop: "0.6rem" }}>
+              Contact.
+            </h1>
+          </div>
+          <Link to="/" className={styles.closeButton}>
+            Close
+          </Link>
         </div>
 
         <div className={styles.grid}>

@@ -11,6 +11,7 @@ export interface LayoutProps {
   backdropArtwork?: string;
   backdropColors?: [string, string];
   backdropGlyphs?: [string, string];
+  showNavigation?: boolean;
 }
 
 export const Layout: React.FC<LayoutProps> = ({
@@ -18,6 +19,7 @@ export const Layout: React.FC<LayoutProps> = ({
   backdropArtwork,
   backdropColors,
   backdropGlyphs,
+  showNavigation = true,
 }) => {
   const { pathname } = useLocation();
   const [progress, setProgress] = React.useState(0);
@@ -47,7 +49,7 @@ export const Layout: React.FC<LayoutProps> = ({
   }, [pathname]);
 
   return (
-    <div className={styles.shell}>
+    <div className={`${styles.shell} ${!showNavigation ? styles.shellWithoutNavigation : ""}`}>
       <div className={styles.progress} aria-hidden="true" style={{ transform: `scaleX(${progress})` }} />
       <a href="#main-content" className="skip-link">
         Skip to main content
@@ -59,7 +61,7 @@ export const Layout: React.FC<LayoutProps> = ({
         glyphs={backdropGlyphs}
       />
 
-      <BreadcrumbsBar />
+      {showNavigation && <BreadcrumbsBar />}
 
       <main id="main-content" className={styles.main} tabIndex={-1}>
         <div key={pathname} className="page-transition">
